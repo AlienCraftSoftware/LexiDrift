@@ -2,6 +2,14 @@
 
 Newest entry first.
 
+## 2026-12-30 - Charts for round 2
+
+`docs/promos/20261230_2/charts/`: ten interactive charts in one file, the first one comparing round 1 and round 2. New measurements, on the practice part:
+
+- The model alone tells a real word in the wrong place from a right one better than in round 1: AUC 0.88 instead of 0.82.
+- With ML on, the simple fixer does nearly all the work: it fixes 88 of 260 typos, the model 4 more, and it suggests the right word for 14.
+- All 28 saves of the three trainings are in one chart. The locked test was not run again.
+
 ## 2026-12-30 - Slides for round 2
 
 `docs/promos/20261230_2/`: what the locked test showed, and what it changed in the app. Round 1 stays as it was, and links to it.
