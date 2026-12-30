@@ -1,5 +1,5 @@
 # Made by ML/lexi.py. Do not edit. The app must refuse a model with another version.
-version = "0.0.1"
+version = "0.0.2"
 recipe = "bert-mini-tatoeba"
 lang = "en"
 made = "2026-12-30"

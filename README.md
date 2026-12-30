@@ -110,7 +110,7 @@ A Windows keyboard uses the same profile while you type anywhere. It is new and 
 
     .\install\windows\release.cmd
 
-makes `target\LexiDrift-0.0.1-x64.msi`, with the app and the keyboard. It needs [WiX 5](https://wixtoolset.org).
+makes `target\LexiDrift-0.0.2-x64.msi`, with the app and the keyboard. It needs [WiX 5](https://wixtoolset.org).
 The file is not signed, so Windows warns about an unknown maker. Your rounds stay when you uninstall.
 
 `cargo run -p lexidrift-release` makes a `.deb` on Linux, a `.dmg` on macOS and a `.pkg` on FreeBSD. On GitHub, the

@@ -2169,7 +2169,7 @@ checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
 
 [[package]]
 name = "lexidrift-bench"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "lexidrift-core",
  "lexidrift-link",
@@ -2179,7 +2179,7 @@ dependencies = [
 
 [[package]]
 name = "lexidrift-core"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -2187,7 +2187,7 @@ dependencies = [
 
 [[package]]
 name = "lexidrift-correct"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "lexidrift-core",
  "lexidrift-words",
@@ -2195,7 +2195,7 @@ dependencies = [
 
 [[package]]
 name = "lexidrift-desktop"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "iced",
  "iced_test",
@@ -2217,7 +2217,7 @@ dependencies = [
 
 [[package]]
 name = "lexidrift-i18n"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "craft-i18n",
  "lexidrift-core",
@@ -2225,7 +2225,7 @@ dependencies = [
 
 [[package]]
 name = "lexidrift-link"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "lexidrift-core",
  "serde_json",
@@ -2234,7 +2234,7 @@ dependencies = [
 
 [[package]]
 name = "lexidrift-logo"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "image",
  "resvg",
@@ -2243,7 +2243,7 @@ dependencies = [
 
 [[package]]
 name = "lexidrift-model"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "lexidrift-core",
  "libm",
@@ -2255,14 +2255,14 @@ dependencies = [
 
 [[package]]
 name = "lexidrift-readme"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "lexidrift-i18n",
 ]
 
 [[package]]
 name = "lexidrift-release"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "image",
  "serde_json",
@@ -2270,7 +2270,7 @@ dependencies = [
 
 [[package]]
 name = "lexidrift-synthetic"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "lexidrift-core",
  "lexidrift-words",
@@ -2278,7 +2278,7 @@ dependencies = [
 
 [[package]]
 name = "lexidrift-windows"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "lexidrift-core",
  "lexidrift-link",
@@ -2293,7 +2293,7 @@ dependencies = [
 
 [[package]]
 name = "lexidrift-words"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "lexidrift-core",
  "spellbook",

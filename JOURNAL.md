@@ -2,6 +2,12 @@
 
 Newest entry first.
 
+## 2026-12-30 - Version 0.0.2
+
+Asked by the owner. New since 0.0.1: common typos are fixed by default, the bigger model, suggestions for real words, and the simple rule and the model deciding
+together. The same model was marked for this version, without training. The app and the keyboard have to be of the same version: the answer that passes between them
+changed. A model that someone refined for 0.0.1 is not used until it is refined again. Nothing is published, and the new behaviour was not yet tried on a real keyboard.
+
 ## 2026-12-30 - Second locked test, passed: together they do less harm
 
 Until now the simple fixer goes first and the model never checks it. Tried on the practice part: add half of the model's score to the score of the fixer, and let
