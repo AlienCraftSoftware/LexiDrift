@@ -99,6 +99,10 @@ It changes little on purpose, because a wrong correction is worse than none:
 It asks Windows which words are real, on your computer. After two rounds it also tests itself: each part of your
 typing is corrected with only what was learned before it.
 
+**With ML (a trial, off by default), LexiDrift makes about a third fewer harmful changes:** 62 instead of 97, on new
+English texts, with the rules locked first. Not shown: that it also fixes more typos.
+[See the slides](docs/promos/20261230_2/ml_round2.pdf).
+
 ## In other programs
 
 A Windows keyboard uses the same profile while you type anywhere. It is new and only tried in tests.

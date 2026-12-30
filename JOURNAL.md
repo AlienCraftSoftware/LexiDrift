@@ -2,6 +2,11 @@
 
 Newest entry first.
 
+## 2026-12-30 - The README tells the ML result
+
+Asked by the owner: the front page did not mention the second locked test (97 to 62 harmful changes) or link to the slides. Now it does, with what is not shown.
+Only in the English README, below the part that `tools/readme` makes. No code changed.
+
 ## 2026-12-30 - Version 0.0.2
 
 Asked by the owner. New since 0.0.1: common typos are fixed by default, the bigger model, suggestions for real words, and the simple rule and the model deciding
