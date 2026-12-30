@@ -231,8 +231,8 @@
 @id	keyboard.add	Add
 @id	keyboard.remove	Remove
 @id	keyboard.privacy	What it keeps
-@id	keyboard.privacy_typing	Your typing is never saved or sent. Password boxes are left alone.
-@id	keyboard.privacy_words	Learning and Both save numbers for each day, and the word pairs you fixed, such as "teh" and "the", on this computer.
+@id	keyboard.privacy_typing	Nothing you type is sent anywhere. Password boxes are left alone.
+@id	keyboard.privacy_words	Learning and Both save numbers for each day, the word pairs you fixed, such as "teh" and "the", and fixes you took back, on this computer. More is kept only if you switch it on above.
 @id	keyboard.spelling_more	Uses the word lists of the languages you added to Windows. For others, put Hunspell files such as fa.aff and fa.dic in the "dictionaries" folder beside your rounds.
 @id	usage.title	Everyday typing
 @id	usage.today	Today
@@ -246,9 +246,30 @@
 @id	usage.taken_back	Taken back by you: {count}
 @id	usage.word	{typed} → {word} ({count})
 @id	usage.about	Counted by the LexiDrift keyboard in Learning and Both, apart from your rounds. Words count when you press Space.
+@id	speed.title	How fast LexiDrift is
+@id	speed.times	usually {usual}, nearly always {slow} ({count})
+@id	speed.under	under {ms} ms
+@id	speed.over	over {ms} ms
+@id	speed.about	The last 30 days. Only how often something took how long.
+@id	speed.keyboard	The keyboard, when you press Space
+@id	speed.asking	Asking the app about a word
+@id	speed.no_answer	Asking without an answer
+@id	speed.model	The model, for one word
+@id	speed.learning	The app learns from your rounds
+@id	speed.start	The app starts
 @id	usage.words	Misspelled words
 @id	usage.keep	Also keep the misspelled words, with a guess
 @id	usage.keep_more	Only in Learning and Both. This can include names. The words stay on this computer, and nothing is corrected with them yet.
+@id	model.title	How it decides
+@id	model.habits	My habits only
+@id	model.habits_about	Fixes only what you often get wrong.
+@id	model.ml	My habits + ML (trial)
+@id	model.ml_about	Also guesses from the sentence. It fixes more, and is wrong more often.
+@id	model.more	ML is machine learning: a small model on this computer. English only. It works while LexiDrift is open, also when it is only by the clock.
+@id	model.failed	The model could not start: {details}
+@id	model.sentences	Words around a correction
+@id	model.sentences_about	Also keep the words before it
+@id	model.sentences_more	Only in Learning and Both. This saves small parts of what you type on this computer, so the model can learn from your corrections later.
 @id	data.folder	Open the folder
 @id	data.folder_failed	The folder could not be opened: {details}
 @id	data.delete	Delete what the keyboard collected
@@ -295,6 +316,7 @@
 @id	pad.noticed	Would learn this
 @id	pad.own_mistake	One of your mistakes
 @id	pad.letter_habit	One of your letter habits
+@id	pad.model	The model, from the sentence
 @id	pad.word_list	Guess from the word list
 @id	pad.real_word	A real word
 @id	pad.nothing_fits	No fix found

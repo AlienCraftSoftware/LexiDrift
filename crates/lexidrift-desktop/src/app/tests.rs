@@ -2,6 +2,7 @@ use super::*;
 use iced::keyboard::{self, Key, Location, Modifiers, key, key::Physical};
 use lexidrift_core::analyze::MistakeKind;
 use lexidrift_core::keyboard::{KeyboardMode, Noticed};
+use lexidrift_core::speed::{Part, Speed};
 use std::time::Duration;
 
 mod pictures;
@@ -158,7 +159,7 @@ fn click_left_of(app: &mut App, name: &str) {
 /// `across` is counted from the left end of the text; 0 is the middle of the text.
 fn click_beside(app: &mut App, name: &str, across: f32) {
     // Tall enough to show every setting without scrolling.
-    let size = iced::Size::new(1000.0, 1400.0);
+    let size = iced::Size::new(1000.0, 1800.0);
     let mut screen =
         iced_test::Simulator::with_size(iced::Settings::default(), size, crate::screens::view(app));
     let found = screen.find(name).unwrap_or_else(|e| panic!("no button \"{name}\": {e}"));
@@ -276,7 +277,7 @@ struct Few;
 
 impl lexidrift_core::correct::Dictionary for Few {
     fn knows(&self, word: &str) -> bool {
-        ["the", "how", "hoe", "receive"].contains(&word)
+        ["the", "how", "hoe", "receive", "a", "letter", "from"].contains(&word)
     }
 
     fn suggest(&self, word: &str) -> Option<String> {
@@ -342,12 +343,19 @@ fn everyday_typing_stands_beside_the_rounds() {
     let mut kept = Noticed::default();
     kept.add("en", "recieve".into(), "receive".into(), 1);
     std::fs::write(dir.join("misspelled.json"), serde_json::to_string(&kept).unwrap()).unwrap();
+    let store = app.store.as_ref().unwrap();
+    assert_eq!(store.load_speed().total(Part::Start).count(), 1, "the start is timed");
+    let mut speed = Speed::default();
+    (0..3).for_each(|_| speed.add("2026-12-29", Part::Model, std::time::Duration::from_micros(700)));
+    store.add_speed(&speed).unwrap();
     open(&mut app);
     let mut screen = iced_test::simulator(crate::screens::view(&app));
     for text in [
         "Speed: 40 words, 200 characters a minute",
         "Speed: 30 words, 150 characters a minute",
         "Misspelled: 5",
+        "The model, for one word",
+        "usually under 1 ms, nearly always under 1 ms (3)",
         "recieve \u{2192} receive (1)",
     ] {
         assert!(screen.find(text).is_ok(), "{text}");
@@ -368,11 +376,12 @@ fn deleting_asks_first_and_leaves_the_rounds() {
     let mut noticed = Noticed::default();
     (1..=5).for_each(|day| noticed.add("en", "becuse".into(), "because".into(), day));
     std::fs::create_dir_all(dir.join("sessions")).unwrap();
-    let collected = ["noticed.json", "misspelled.json", "usage.json"];
+    let collected = ["noticed.json", "misspelled.json", "usage.json", "speed.json", "feedback.jsonl"];
     for name in collected {
         std::fs::write(dir.join(name), serde_json::to_string(&noticed).unwrap()).unwrap();
     }
     std::fs::write(dir.join("sessions").join("kept.txt"), "a round").unwrap();
+    std::fs::create_dir_all(dir.join("model").join("1")).unwrap();
     let mut app = App::new(dir.clone());
     let there = || collected.iter().filter(|name| dir.join(name).exists()).count();
     let fixes = || std::fs::read_to_string(dir.join("profile.json")).unwrap().contains("becuse");
@@ -381,12 +390,13 @@ fn deleting_asks_first_and_leaves_the_rounds() {
     let _ = app.update(Message::OpenKeyboard);
     let _ = app.update(Message::Keyboard(KeyboardChange::Mode(KeyboardMode::Both)));
     click(&mut app, app_text(id::DATA_DELETE));
-    assert_eq!(there(), 3, "it only asks");
+    assert_eq!(there(), collected.len(), "it only asks");
     click(&mut app, app_text(id::DATA_KEEP));
-    assert_eq!(there(), 3);
+    assert_eq!(there(), collected.len());
     click(&mut app, app_text(id::DATA_DELETE));
     click(&mut app, app_text(id::DATA_DELETE_YES));
     assert_eq!(there(), 0);
+    assert!(!dir.join("model").exists(), "what was refined on it knows it too");
     assert!(!fixes() && app.keyboards.is_empty(), "the corrections that came from it are gone too");
     assert!(dir.join("sessions").join("kept.txt").exists());
     assert_eq!(app.store.as_ref().unwrap().load_keyboard().mode, KeyboardMode::Both);
@@ -430,6 +440,32 @@ fn the_pad_does_what_the_keyboard_does_and_says_why() {
 
 fn app_text(text: Text) -> &'static str {
     Translator::new("en").text(text)
+}
+
+#[test]
+fn the_model_is_off_until_it_is_chosen() {
+    use lexidrift_core::correct::Reason;
+    let dir = std::env::temp_dir().join(format!("lexidrift-model-switch-{}", std::process::id()));
+    let mut app = with_pad(&dir);
+    assert!(app.model.is_none());
+    assert_eq!(pad_types(&mut app, "a letter frmo "), "a letter frmo ");
+    let _ = app.update(Message::OpenKeyboard);
+    click(&mut app, app_text(id::MODEL_ML));
+    assert!(app.model.is_some(), "{:?}", app.notice);
+    let saved = app.store.as_ref().unwrap().load_keyboard();
+    assert!(saved.use_model && !saved.keep_sentences);
+    click(&mut app, "Try it");
+    assert_eq!(pad_types(&mut app, "a letter frmo "), "a letter from ");
+    let Screen::Pad(pad) = &app.screen else { unreachable!() };
+    assert_eq!(pad.log[0].reason, Some(Reason::Model));
+    let _ = app.update(Message::OpenKeyboard);
+    click_left_of(&mut app, app_text(id::MODEL_SENTENCES_ABOUT));
+    click(&mut app, app_text(id::MODEL_HABITS));
+    assert!(app.model.is_none());
+    let saved = app.store.as_ref().unwrap().load_keyboard();
+    assert!(!saved.use_model && saved.keep_sentences);
+    drop(app);
+    std::fs::remove_dir_all(dir).unwrap();
 }
 
 #[test]

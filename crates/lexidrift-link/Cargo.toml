@@ -1,0 +1,18 @@
+[package]
+name = "lexidrift-link"
+description = "How the Windows keyboard asks the LexiDrift app about a word."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+lexidrift-core = { path = "../lexidrift-core" }
+serde_json.workspace = true
+windows = { version = "0.62", features = [
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Pipes",
+    "Win32_System_RemoteDesktop",
+    "Win32_System_Threading",
+] }

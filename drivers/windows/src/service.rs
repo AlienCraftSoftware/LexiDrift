@@ -3,15 +3,17 @@
 use crate::bubble::Bubble;
 use crate::counter::Counter;
 use crate::files::{Files, standard_folder};
+use crate::model::App;
 use crate::text::TextBox;
 use lexidrift_core::correct::{Dictionary, spelling};
 use lexidrift_core::keyboard::KeyboardMode;
-use lexidrift_core::live::{Act, Change, Live, last_word};
+use lexidrift_core::live::{Act, Change, Help, Live, last_word};
 use lexidrift_core::map::plain_word;
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::PathBuf;
+use std::time::Instant;
 use windows::Win32::Foundation::{LPARAM, WPARAM};
 use windows::Win32::Globalization::LCIDToLocaleName;
 use windows::Win32::UI::Input::KeyboardAndMouse::{
@@ -43,6 +45,7 @@ struct State {
     lists: HashMap<String, Option<Box<dyn Dictionary>>>,
     bubble: Bubble,
     counter: Counter,
+    model: App,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -63,6 +66,7 @@ impl Service {
         let program = program.as_deref().and_then(|p| p.file_name()).unwrap_or_default();
         let state = State {
             live: Live::default(),
+            model: App::new(folder.clone()),
             files: Files::new(folder),
             lists: HashMap::new(),
             bubble: Bubble::default(),
@@ -81,8 +85,9 @@ impl Service {
     fn change(&self, key: Key, text: &TextBox) -> Option<Change> {
         // Asking Windows about a word can let another key in. That one just types.
         let mut state = self.state.try_borrow_mut().ok()?;
-        let State { live, files, lists, bubble, counter } = &mut *state;
+        let State { live, files, lists, bubble, counter, model } = &mut *state;
         let (suggest, keep) = (files.settings().suggest, files.settings().keep_misspelled);
+        let (use_model, sentences) = (files.settings().use_model, files.settings().keep_sentences);
         let mode = files.settings().mode_in(&self.program);
         if mode == KeyboardMode::Off {
             return None;
@@ -102,7 +107,27 @@ impl Service {
                 // What a person learned counts in every country that writes the language.
                 let lang = tag.split('-').next()?;
                 let keyboard = files.keyboard(lang);
-                let done = live.on_space((mode, suggest), keyboard, list, &around.before, around.after);
+                let asks = if use_model { Some(&*model as _) } else { None };
+                let help = Help { lang, keyboard, dictionary: list, model: asks };
+                let done = live.on_space((mode, suggest), help, &around.before, around.after);
+                let took = model.took();
+                if mode.learns() {
+                    counter.time_space();
+                    if let Some((part, time)) = took {
+                        counter.time(part, time);
+                    }
+                }
+                if let Some(mut correction) = done.correction {
+                    // Words that are no words are in `noticed.json` already.
+                    let refused = correction.refused.is_some();
+                    let wanted = if done.noticed.is_some() { sentences } else { use_model };
+                    if !sentences {
+                        correction.before.clear();
+                    }
+                    if refused || wanted {
+                        let _ = files.correct(&correction);
+                    }
+                }
                 if let Some(word) = done.word
                     && counter.word(lang, &word, done.noticed.is_some())
                     && word.misspelled
@@ -139,6 +164,7 @@ impl Service {
             if goes_elsewhere(key) {
                 state.live.left();
                 state.counter.left();
+                state.model.forget();
             } else {
                 state.live.moved_on();
             }
@@ -195,7 +221,14 @@ impl Service {
 
     /// A fault in here must not take the other program down with it.
     fn safely(&self, context: Ref<ITfContext>, key: WPARAM, act: bool) -> BOOL {
-        let work = || self.key_down(context.as_ref(), key, act).is_some();
+        let work = || {
+            let started = Instant::now();
+            let done = self.key_down(context.as_ref(), key, act).is_some();
+            if let Ok(mut state) = self.state.try_borrow_mut() {
+                state.counter.handled(started.elapsed(), done && !act);
+            }
+            done
+        };
         catch_unwind(AssertUnwindSafe(work)).unwrap_or(false).into()
     }
 }

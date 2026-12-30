@@ -24,13 +24,17 @@ map.json
 keyboard.json
 noticed.json
 
-# Downloaded or trained models: too big for git. The endings catch a copy put anywhere else.
-/models/
+# Downloaded models and training saves: too big for git. The endings catch a copy put anywhere else, such as
+# a model refined on somebody's own typing, which must never be published.
+/ML/model/*
 *.safetensors
 *.gguf
 *.onnx
 *.pt
 *.pth
+# The one model that comes with the app. ML/lexi.py deploy makes it from published and made-up text only.
+!/ML/model/released/
+!/ML/model/released/model.safetensors
 
 # Private: secrets and personal settings.
 .env

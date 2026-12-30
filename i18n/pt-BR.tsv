@@ -248,8 +248,8 @@
 @id	keyboard.add	Adicionar
 @id	keyboard.remove	Remover
 @id	keyboard.privacy	O que ele guarda
-@id	keyboard.privacy_typing	O que você digita nunca é salvo nem enviado. Os campos de senha não são tocados.
-@id	keyboard.privacy_words	Aprender e Ambos salvam números de cada dia e os pares de palavras que você corrigiu, como "teh" e "the", neste computador.
+@id	keyboard.privacy_typing	Nada do que você digita é enviado. Os campos de senha não são tocados.
+@id	keyboard.privacy_words	Aprender e Ambos salvam números de cada dia, os pares de palavras que você corrigiu e as correções desfeitas, neste computador. Só guarda mais se você ativar acima.
 @id	keyboard.spelling_more	Usa as listas de palavras dos idiomas que você adicionou ao Windows. Para outros, coloque arquivos Hunspell como fa.aff e fa.dic na pasta "dictionaries", ao lado das suas rodadas.
 @id	usage.title	Digitação do dia a dia
 @id	usage.today	Hoje
@@ -263,9 +263,30 @@
 @id	usage.taken_back	Desfeitas por você: {count}
 @id	usage.word	{typed} → {word} ({count})
 @id	usage.about	Contado pelo teclado LexiDrift em Aprender e Ambos, separado das suas rodadas. A palavra conta quando você aperta Espaço.
+@id	speed.title	A velocidade do LexiDrift
+@id	speed.times	em geral {usual}, quase sempre {slow} ({count})
+@id	speed.under	menos de {ms} ms
+@id	speed.over	mais de {ms} ms
+@id	speed.about	Os últimos 30 dias. Só quantas vezes algo levou quanto tempo.
+@id	speed.keyboard	O teclado, ao apertar Espaço
+@id	speed.asking	Perguntar uma palavra ao aplicativo
+@id	speed.no_answer	Perguntar sem resposta
+@id	speed.model	O modelo, para uma palavra
+@id	speed.learning	O aplicativo aprende com suas rodadas
+@id	speed.start	O aplicativo inicia
 @id	usage.words	Palavras com erro
 @id	usage.keep	Guardar também as palavras com erro, com um palpite
 @id	usage.keep_more	Só em Aprender e Ambos. Pode incluir nomes. As palavras ficam neste computador e ainda não corrigem nada.
+@id	model.title	Como decide
+@id	model.habits	Só meus hábitos
+@id	model.habits_about	Corrige só o que você costuma errar.
+@id	model.ml	Meus hábitos + ML (teste)
+@id	model.ml_about	Também adivinha pela frase. Corrige mais e erra mais.
+@id	model.more	ML é aprendizado de máquina: um modelo pequeno neste computador. Só inglês. Funciona enquanto o LexiDrift está aberto, mesmo só ao lado do relógio.
+@id	model.failed	Não foi possível iniciar o modelo: {details}
+@id	model.sentences	Palavras em volta de uma correção
+@id	model.sentences_about	Guardar também as palavras anteriores
+@id	model.sentences_more	Só em Aprender e Ambos. Isso salva pequenas partes do que você digita neste computador, para o modelo aprender depois com suas correções.
 @id	data.folder	Abrir a pasta
 @id	data.folder_failed	Não foi possível abrir a pasta: {details}
 @id	data.delete	Apagar o que o teclado coletou
@@ -295,6 +316,7 @@
 @id	pad.noticed	Aprenderia isto
 @id	pad.own_mistake	Um dos seus erros
 @id	pad.letter_habit	Um dos seus hábitos com letras
+@id	pad.model	O modelo, pela frase
 @id	pad.word_list	Palpite da lista de palavras
 @id	pad.real_word	Uma palavra real
 @id	pad.nothing_fits	Nenhuma correção encontrada

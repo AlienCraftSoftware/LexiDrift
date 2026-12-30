@@ -6,8 +6,7 @@ use iced::widget::text_editor::{Action, Content, Cursor, Edit, Position};
 use iced::{Task, widget};
 use lexidrift_core::correct::{Dictionary, Reason, reason};
 use lexidrift_core::keyboard::KeyboardMode;
-use lexidrift_core::live::{Act, Change, Live, last_word};
-use lexidrift_core::profile::KeyboardProfile;
+use lexidrift_core::live::{Act, Change, Help, Live, Model, last_word};
 
 pub const PAD: &str = "pad";
 /// More would only push the latest ones around.
@@ -80,7 +79,9 @@ impl App {
         let keyboard = self.keyboards.iter().find(|k| k.lang == *lang);
         let list = self.word_lists.get(lang).and_then(|list| list.as_deref());
         if let Screen::Pad(pad) = &mut self.screen {
-            pad.change(change, keyboard, list);
+            let model = self.model.as_ref().map(|running| &*running.helper as &dyn Model);
+            let help = list.map(|dictionary| Help { lang, keyboard, dictionary, model });
+            pad.change(change, help);
         }
         widget::operation::focus(PAD)
     }
@@ -93,19 +94,14 @@ impl App {
 
 impl PadScreen {
     /// Follows the drivers: the same calls to [`Live`] for the same keys.
-    fn change(
-        &mut self,
-        change: PadChange,
-        keyboard: Option<&KeyboardProfile>,
-        list: Option<&dyn Dictionary>,
-    ) {
+    fn change(&mut self, change: PadChange, help: Option<Help>) {
         match change {
             PadChange::Mode(mode) => self.mode = mode,
             PadChange::Suggest => self.suggest = !self.suggest,
             PadChange::Clear => {
                 *self = Self { mode: self.mode, suggest: self.suggest, ..Self::default() };
             }
-            PadChange::Space => self.space(keyboard, list),
+            PadChange::Space => self.space(help),
             PadChange::Backspace => self.backspace(),
             PadChange::Tab => self.tab(),
             PadChange::Edit(action) => {
@@ -122,20 +118,21 @@ impl PadScreen {
         }
     }
 
-    fn space(&mut self, keyboard: Option<&KeyboardProfile>, list: Option<&dyn Dictionary>) {
+    fn space(&mut self, help: Option<Help>) {
         self.live.moved_on();
         self.offer = None;
         let insert = Action::Edit(Edit::Insert(' '));
-        let (Some(list), None) = (list, self.text.cursor().selection) else {
+        let (Some(help), None) = (help, self.text.cursor().selection) else {
             return self.text.perform(insert);
         };
         let (before, after) = self.around();
-        let done = self.live.on_space((self.mode, self.suggest), keyboard, list, &before, after);
+        let done = self.live.on_space((self.mode, self.suggest), help, &before, after);
         if let Some((typed, word)) = done.noticed {
             self.log(PadLine { typed, word: Some(word), did: Did::Noticed, reason: None });
         }
         let typed = last_word(&before).1.to_owned();
-        let (known, reason) = reason(keyboard, list, &typed);
+        let (known, reason) = reason(help.keyboard, help.dictionary, &typed);
+        let reason = if done.by_model { Reason::Model } else { reason };
         let (did, word) = match &done.act {
             Act::Fix(change) => (Did::Fixed, Some(change.insert.trim_end().to_owned())),
             Act::Offer(change) => (Did::Offered, Some(change.insert.trim_end().to_owned())),

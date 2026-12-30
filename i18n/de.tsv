@@ -248,8 +248,8 @@
 @id	keyboard.add	Hinzufügen
 @id	keyboard.remove	Entfernen
 @id	keyboard.privacy	Was sie behält
-@id	keyboard.privacy_typing	Was du tippst, wird nie gespeichert oder gesendet. Passwortfelder bleiben unberührt.
-@id	keyboard.privacy_words	Lernen und Beides speichern Zahlen für jeden Tag und die Wortpaare, die du korrigiert hast, etwa "teh" und "the", auf diesem Computer.
+@id	keyboard.privacy_typing	Nichts, was du tippst, wird irgendwohin gesendet. Passwortfelder bleiben unberührt.
+@id	keyboard.privacy_words	Lernen und Beides speichern Zahlen für jeden Tag, die Wortpaare, die du korrigiert hast, und zurückgenommene Korrekturen, auf diesem Computer. Mehr wird nur behalten, wenn du es oben einschaltest.
 @id	keyboard.spelling_more	Nutzt die Wortlisten der Sprachen, die du in Windows hinzugefügt hast. Für andere lege Hunspell-Dateien wie fa.aff und fa.dic in den Ordner "dictionaries" neben deinen Runden.
 @id	usage.title	Tippen im Alltag
 @id	usage.today	Heute
@@ -263,9 +263,30 @@
 @id	usage.taken_back	Von dir zurückgenommen: {count}
 @id	usage.word	{typed} → {word} ({count})
 @id	usage.about	Gezählt von der LexiDrift-Tastatur in Lernen und Beides, getrennt von deinen Runden. Ein Wort zählt, wenn du die Leertaste drückst.
+@id	speed.title	Wie schnell LexiDrift ist
+@id	speed.times	meist {usual}, fast immer {slow} ({count})
+@id	speed.under	unter {ms} ms
+@id	speed.over	über {ms} ms
+@id	speed.about	Die letzten 30 Tage. Nur, wie oft etwas wie lange dauerte.
+@id	speed.keyboard	Die Tastatur, wenn du die Leertaste drückst
+@id	speed.asking	Die App nach einem Wort fragen
+@id	speed.no_answer	Fragen ohne Antwort
+@id	speed.model	Das Modell, für ein Wort
+@id	speed.learning	Die App lernt aus deinen Runden
+@id	speed.start	Die App startet
 @id	usage.words	Falsch geschriebene Wörter
 @id	usage.keep	Auch die falsch geschriebenen Wörter behalten, mit einer Vermutung
 @id	usage.keep_more	Nur in Lernen und Beides. Das können auch Namen sein. Die Wörter bleiben auf diesem Computer, und noch wird nichts damit korrigiert.
+@id	model.title	Wie sie entscheidet
+@id	model.habits	Nur meine Gewohnheiten
+@id	model.habits_about	Korrigiert nur, was du oft falsch schreibst.
+@id	model.ml	Gewohnheiten + ML (Test)
+@id	model.ml_about	Rät auch aus dem Satz. Korrigiert mehr und irrt sich öfter.
+@id	model.more	ML ist maschinelles Lernen: ein kleines Modell auf diesem Computer. Nur für Englisch. Es arbeitet, solange LexiDrift offen ist, auch nur neben der Uhr.
+@id	model.failed	Das Modell ließ sich nicht starten: {details}
+@id	model.sentences	Wörter um eine Korrektur
+@id	model.sentences_about	Auch die Wörter davor behalten
+@id	model.sentences_more	Nur in Lernen und Beides. Das speichert kleine Teile deines Textes auf diesem Computer, damit das Modell später aus deinen Korrekturen lernen kann.
 @id	data.folder	Ordner öffnen
 @id	data.folder_failed	Der Ordner ließ sich nicht öffnen: {details}
 @id	data.delete	Gesammeltes der Tastatur löschen
@@ -295,6 +316,7 @@
 @id	pad.noticed	Würde es lernen
 @id	pad.own_mistake	Einer deiner Fehler
 @id	pad.letter_habit	Eine deiner Buchstaben-Gewohnheiten
+@id	pad.model	Das Modell, aus dem Satz
 @id	pad.word_list	Aus der Wortliste geraten
 @id	pad.real_word	Ein echtes Wort
 @id	pad.nothing_fits	Keine Korrektur gefunden

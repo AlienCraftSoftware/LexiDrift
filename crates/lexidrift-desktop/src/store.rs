@@ -3,6 +3,7 @@
 use lexidrift_core::keyboard::{KeyboardSettings, Noticed};
 use lexidrift_core::profile::Profile;
 use lexidrift_core::record::{Cue, Input, SCHEMA, Session, SessionHeader, Source, Trial};
+use lexidrift_core::speed::Speed;
 use lexidrift_core::theme::{Accent, ModeChoice};
 use lexidrift_core::usage::Usage;
 use lexidrift_i18n::AUTO;
@@ -11,6 +12,7 @@ use std::collections::BTreeMap;
 use std::fs::{self, File, OpenOptions};
 use std::io::{ErrorKind, Write};
 use std::path::{Path, PathBuf};
+use std::time::SystemTime;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -109,6 +111,16 @@ impl Store {
         serde_json::from_str(&text).unwrap_or_default()
     }
 
+    /// The corrections of corrections, one a line. The system keyboard adds them in the modes that learn.
+    pub fn load_feedback(&self) -> String {
+        fs::read_to_string(self.dir.join("feedback.jsonl")).unwrap_or_default()
+    }
+
+    /// When a correction was added last.
+    pub fn feedback_changed(&self) -> Option<SystemTime> {
+        fs::metadata(self.dir.join("feedback.jsonl")).and_then(|m| m.modified()).ok()
+    }
+
     /// Misspelled words the system keyboard kept, with a guess. Only when the person wants that.
     pub fn load_misspelled(&self) -> Noticed {
         let text = fs::read_to_string(self.dir.join("misspelled.json")).unwrap_or_default();
@@ -121,18 +133,42 @@ impl Store {
         serde_json::from_str(&text).unwrap_or_default()
     }
 
+    pub fn load_speed(&self) -> Speed {
+        let text = fs::read_to_string(self.speed_path()).unwrap_or_default();
+        serde_json::from_str(&text).unwrap_or_default()
+    }
+
+    /// Adds how long things took. Let go when the keyboard is writing: it is only a measurement.
+    pub fn add_speed(&self, more: &Speed) -> Option<()> {
+        let path = self.speed_path();
+        let turn = File::create(path.with_extension("lock")).ok()?;
+        turn.try_lock().ok()?;
+        let mut speed = self.load_speed();
+        speed.merge(more);
+        replace_json(&path, &speed).ok()
+    }
+
+    fn speed_path(&self) -> PathBuf {
+        self.dir.join("speed.json")
+    }
+
     /// Deletes everything the system keyboard collected. The rounds stay.
     pub fn forget_keyboard(&self) -> Result<(), String> {
-        for name in ["noticed", "misspelled", "usage"] {
-            let path = self.dir.join(format!("{name}.json"));
+        for file in ["noticed.json", "misspelled.json", "usage.json", "speed.json", "feedback.jsonl"] {
+            let path = self.dir.join(file);
             if !path.exists() {
                 continue;
             }
             // The keyboard takes the same turn before it writes.
-            let lock = self.dir.join(format!("{name}.lock"));
+            let lock = path.with_extension("lock");
             let turn = fs::File::create(&lock).map_err(|e| describe(&lock, &e))?;
             turn.lock().map_err(|e| describe(&lock, &e))?;
             fs::remove_file(&path).map_err(|e| describe(&path, &e))?;
+        }
+        // Models refined on those corrections know them too.
+        let own = self.dir.join("model");
+        if own.exists() {
+            fs::remove_dir_all(&own).map_err(|e| describe(&own, &e))?;
         }
         Ok(())
     }

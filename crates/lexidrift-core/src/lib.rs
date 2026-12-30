@@ -7,6 +7,7 @@
 pub mod align;
 pub mod analyze;
 pub mod correct;
+pub mod feedback;
 pub mod keyboard;
 pub mod layout;
 pub mod live;
@@ -16,6 +17,7 @@ pub mod profile;
 pub mod record;
 pub mod rng;
 pub mod score;
+pub mod speed;
 pub mod stats;
 pub mod text;
 pub mod theme;

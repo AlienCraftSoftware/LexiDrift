@@ -231,8 +231,8 @@
 @id	keyboard.add	أضف
 @id	keyboard.remove	احذف
 @id	keyboard.privacy	ما الذي تحفظه
-@id	keyboard.privacy_typing	لا تُحفظ كتابتك ولا تُرسل أبدًا. ولا تتدخل في خانات كلمات المرور.
-@id	keyboard.privacy_words	في وضعي التعلم وكلاهما تُحفظ أرقام لكل يوم، وأزواج الكلمات التي صححتها، مثل "teh" و"the"، على هذا الجهاز.
+@id	keyboard.privacy_typing	لا يُرسل شيء مما تكتبه إلى أي مكان. ولا تتدخل في خانات كلمات المرور.
+@id	keyboard.privacy_words	يحفظ الوضعان «تعلّم» و«كلاهما» أرقام كل يوم، وأزواج الكلمات التي صححتها، والتصحيحات التي تراجعت عنها، على هذا الحاسوب. ولا يُحفظ أكثر من ذلك إلا إذا شغّلته أعلاه.
 @id	keyboard.spelling_more	تستخدم قوائم كلمات اللغات التي أضفتها إلى Windows. وللغات الأخرى ضع ملفات Hunspell مثل fa.aff و fa.dic في مجلد "dictionaries" بجانب جولاتك.
 @id	usage.title	الكتابة اليومية
 @id	usage.today	اليوم
@@ -246,9 +246,30 @@
 @id	usage.taken_back	تراجعت عنها: {count}
 @id	usage.word	{typed} ← {word} ({count})
 @id	usage.about	تعدّها لوحة مفاتيح LexiDrift في وضعي التعلم وكلاهما، منفصلة عن جولاتك. تُحسب الكلمة عند ضغط المسافة.
+@id	speed.title	سرعة LexiDrift
+@id	speed.times	عادةً {usual}، وفي أغلب الأحيان {slow} ({count})
+@id	speed.under	أقل من {ms} ms
+@id	speed.over	أكثر من {ms} ms
+@id	speed.about	آخر 30 يومًا. فقط كم مرة استغرق الشيء كم من الوقت.
+@id	speed.keyboard	لوحة المفاتيح، عند الضغط على المسافة
+@id	speed.asking	سؤال التطبيق عن كلمة
+@id	speed.no_answer	سؤال بلا جواب
+@id	speed.model	النموذج، لكلمة واحدة
+@id	speed.learning	التطبيق يتعلم من جولاتك
+@id	speed.start	بدء التطبيق
 @id	usage.words	كلمات بها خطأ
 @id	usage.keep	احفظ أيضًا الكلمات الخاطئة مع تخمين للصواب
 @id	usage.keep_more	فقط في وضعي التعلم وكلاهما. قد يشمل ذلك أسماء. تبقى الكلمات على هذا الجهاز، ولا يُصحح بها شيء بعد.
+@id	model.title	كيف تقرر
+@id	model.habits	عاداتي فقط
+@id	model.habits_about	تصحح فقط ما تخطئ فيه كثيرًا.
+@id	model.ml	عاداتي + ML (تجربة)
+@id	model.ml_about	تخمّن أيضًا من الجملة. تصحح أكثر، وتخطئ أكثر.
+@id	model.more	تعلّم الآلة (ML) نموذج صغير على هذا الحاسوب. للإنجليزية فقط. يعمل ما دام LexiDrift مفتوحًا، حتى لو كان بجانب الساعة فقط.
+@id	model.failed	تعذر تشغيل النموذج: {details}
+@id	model.sentences	الكلمات حول التصحيح
+@id	model.sentences_about	احتفظ أيضًا بالكلمات التي قبله
+@id	model.sentences_more	في وضعي «تعلّم» و«كلاهما» فقط. يحفظ هذا أجزاء صغيرة مما تكتبه على هذا الحاسوب، ليتعلم النموذج من تصحيحاتك لاحقًا.
 @id	data.folder	افتح المجلد
 @id	data.folder_failed	تعذر فتح المجلد: {details}
 @id	data.delete	احذف ما جمعته لوحة المفاتيح
@@ -295,6 +316,7 @@
 @id	pad.noticed	كانت ستتعلمها
 @id	pad.own_mistake	من أخطائك المعتادة
 @id	pad.letter_habit	من عاداتك مع الحروف
+@id	pad.model	النموذج، من الجملة
 @id	pad.word_list	تخمين من قائمة الكلمات
 @id	pad.real_word	كلمة صحيحة
 @id	pad.nothing_fits	لا يوجد تصحيح

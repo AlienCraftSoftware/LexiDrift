@@ -7,10 +7,12 @@ use super::*;
 use image::{RgbImage, imageops};
 use lexidrift_core::correct::Dictionary;
 use lexidrift_core::score::Place;
+use lexidrift_core::speed::{Part, Speed};
 use lexidrift_core::usage::Counts;
 use std::collections::{BTreeSet, HashMap};
 use std::fs::File;
 use std::path::Path;
+use std::time::Duration;
 
 #[path = "../../../../lexidrift-core/tests/typist/mod.rs"]
 mod typist;
@@ -44,13 +46,13 @@ const PICTURES: [Picture; 15] = [
     Picture { name: "gauges-ar", lang: "ar", height: 620.0, show: gauges },
     Picture { name: "report", lang: "en", height: 1240.0, show: report },
     Picture { name: "report-ar", lang: "ar", height: 1240.0, show: report },
-    Picture { name: "reports", lang: "en", height: 760.0, show: reports },
-    Picture { name: "reports-ar", lang: "ar", height: 760.0, show: reports },
+    Picture { name: "reports", lang: "en", height: 900.0, show: reports },
+    Picture { name: "reports-ar", lang: "ar", height: 900.0, show: reports },
     Picture { name: "map", lang: "en", height: 860.0, show: map },
     Picture { name: "map-ar", lang: "ar", height: 860.0, show: map },
     Picture { name: "contrast", lang: "en", height: 760.0, show: contrast },
-    Picture { name: "keyboard", lang: "en", height: 1290.0, show: options },
-    Picture { name: "keyboard-ar", lang: "ar", height: 1290.0, show: options },
+    Picture { name: "keyboard", lang: "en", height: 1580.0, show: options },
+    Picture { name: "keyboard-ar", lang: "ar", height: 1580.0, show: options },
     Picture { name: "pad", lang: "en", height: 760.0, show: |app| pad(app, "teh hoe recieve ") },
     Picture {
         name: "pad-ar", lang: "ar", height: 760.0, show: |app| pad(app, "هدا كتاب مدرصة ")
@@ -93,7 +95,11 @@ fn reports(app: &mut App) {
     let Screen::Reports(list) = &mut app.screen else { panic!("the list should be open") };
     let mut total = counts;
     (0..4).for_each(|_| total += counts);
-    list.everyday = Some(Everyday { today: counts, total, misspelled: vec![] });
+    let mut speed = Speed::default();
+    for (part, ms, times) in [(Part::Keyboard, 3, 3_200), (Part::Asking, 2, 410), (Part::Model, 1, 410)] {
+        (0..times).for_each(|i| speed.add("2026-12-29", part, Duration::from_millis(ms + i / 370)));
+    }
+    list.everyday = Some(Everyday { today: counts, total, speed, misspelled: vec![] });
 }
 
 fn map(app: &mut App) {

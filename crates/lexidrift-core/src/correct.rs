@@ -118,6 +118,8 @@ pub enum Reason {
     OwnMistake,
     /// A letter habit explains it.
     LetterHabit,
+    /// The model chose it from the sentence.
+    Model,
     /// Only a guess from the word list.
     WordList,
     /// It is a word, so it stays.
@@ -158,7 +160,7 @@ fn undo(habit: &LetterHabit, typed: &[char]) -> Vec<String> {
 }
 
 /// Gives `word` the capitals of `typed`.
-fn like(typed: &str, word: &str) -> String {
+pub(crate) fn like(typed: &str, word: &str) -> String {
     let mut letters = typed.chars().filter(|c| c.is_alphabetic());
     let first = letters.next().is_some_and(char::is_uppercase);
     let mut rest = letters.peekable();

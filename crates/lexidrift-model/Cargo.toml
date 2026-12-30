@@ -1,0 +1,14 @@
+[package]
+name = "lexidrift-model"
+description = "Runs the small model that chooses the word someone meant. Trained in the folder ML."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+lexidrift-core = { path = "../lexidrift-core" }
+libm = "0.2"
+serde.workspace = true
+serde_json.workspace = true
+toml = { version = "1", default-features = false, features = ["parse", "serde", "std"] }
+unicode-normalization = "0.1"

@@ -17,6 +17,7 @@ voice = ["dep:tts"]
 [dependencies]
 lexidrift-core = { path = "../lexidrift-core" }
 lexidrift-i18n = { path = "../lexidrift-i18n" }
+lexidrift-model = { path = "../lexidrift-model" }
 lexidrift-words = { path = "../lexidrift-words" }
 iced = { version = "0.14", features = ["tokio", "canvas", "image-without-codecs"] }
 image = { version = "0.25", default-features = false, features = ["png"] }
@@ -26,6 +27,7 @@ tts = { version = "0.26", optional = true }
 jiff = "0.2"
 
 [target.'cfg(windows)'.dependencies]
+lexidrift-link = { path = "../lexidrift-link" }
 tray-icon = { version = "0.29", default-features = false }
 windows = { version = "0.62", features = [
     "Win32_Security",

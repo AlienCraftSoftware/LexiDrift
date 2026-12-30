@@ -2,6 +2,7 @@
 
 use crate::files::{Files, date};
 use lexidrift_core::live::Word;
+use lexidrift_core::speed::{Part, Speed};
 use lexidrift_core::usage::{Counts, Pace, Usage};
 use std::time::{Duration, Instant};
 
@@ -14,6 +15,9 @@ pub struct Counter {
     pace: Pace,
     /// Not saved yet.
     new: Usage,
+    new_speed: Speed,
+    /// A Space is being timed: Windows may ask about it first, and then again to do it.
+    space: Option<Duration>,
     /// Of the last word.
     lang: String,
 }
@@ -21,7 +25,15 @@ pub struct Counter {
 impl Default for Counter {
     fn default() -> Self {
         let now = Instant::now();
-        Self { started: now, saved: now, pace: Pace::default(), new: Usage::default(), lang: String::new() }
+        Self {
+            started: now,
+            saved: now,
+            pace: Pace::default(),
+            new: Usage::default(),
+            new_speed: Speed::default(),
+            space: None,
+            lang: String::new(),
+        }
     }
 }
 
@@ -59,6 +71,27 @@ impl Counter {
         self.new.add(&date(), &self.lang, counts);
     }
 
+    /// How long a part took.
+    pub fn time(&mut self, part: Part, time: Duration) {
+        self.new_speed.add(&date(), part, time);
+    }
+
+    /// The Space being pressed is to be timed.
+    pub fn time_space(&mut self) {
+        self.space.get_or_insert_default();
+    }
+
+    /// Handling a key took this long. With `again`, Windows comes back for the same press.
+    pub fn handled(&mut self, time: Duration, again: bool) {
+        if let Some(before) = self.space.take() {
+            if again {
+                self.space = Some(before + time);
+            } else {
+                self.time(Part::Keyboard, before + time);
+            }
+        }
+    }
+
     pub fn save_sometimes(&mut self, files: &Files) {
         if self.saved.elapsed() >= SAVE_EVERY {
             self.save(files);
@@ -69,6 +102,9 @@ impl Counter {
     pub fn save(&mut self, files: &Files) {
         if !self.new.days.is_empty() && files.count(&self.new).is_some() {
             self.new = Usage::default();
+        }
+        if !self.new_speed.days.is_empty() && files.time(&self.new_speed).is_some() {
+            self.new_speed = Speed::default();
         }
         self.saved = Instant::now();
     }

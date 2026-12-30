@@ -9,6 +9,12 @@ No word lists come with LexiDrift.
 
 <https://github.com/tauri-apps/tray-icon>, under MIT or Apache-2.0. Used unchanged for the icon by the clock.
 
+## BERT-Tiny
+
+The model in `ML/model/released` started from <https://huggingface.co/google/bert_uncased_L-2_H-128_A-2> by Google, under
+Apache-2.0 (`ML/model/released/LICENSE`). It was changed: trained further to choose between words, and stored in 16 bits.
+`vocab.txt` and `config.json` are unchanged.
+
 ## NoteCraft
 
 `crates/lexidrift-core/src/theme/` is adapted from `crates/ui-egui/src/theme.rs` in

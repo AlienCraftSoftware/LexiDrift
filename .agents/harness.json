@@ -51,6 +51,35 @@
           "hint": "add a dated entry to JOURNAL.md"
         }
       ]
+    },
+    {
+      "name": "ml",
+      "match": [
+        "ML/**/*.py",
+        "ML/**/*.toml",
+        "ML/*.txt",
+        "ML/model/released/**"
+      ],
+      "requires": [
+        {
+          "gate": "ml_tests",
+          "command_contains": [
+            "pytest",
+            "ML"
+          ],
+          "fresh": "after_change",
+          "hint": "python .agents/scripts/gate_ledger.py run --ledger .agents/records/gate-ledger.jsonl --gate ml_tests -- python -m pytest -q -p no:cacheprovider ML/tests"
+        },
+        {
+          "gate": "journal",
+          "kind": "file_touched",
+          "path_any": [
+            "JOURNAL.md"
+          ],
+          "must_contain_today": true,
+          "hint": "add a dated entry to JOURNAL.md"
+        }
+      ]
     }
   ]
 }

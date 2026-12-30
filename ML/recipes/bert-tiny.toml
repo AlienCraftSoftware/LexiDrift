@@ -1,0 +1,45 @@
+# Everything that decides how a model is made. For another base model or another way of training, copy this file.
+name = "bert-tiny"
+lang = "en"
+
+[base]
+from = "google/bert_uncased_L-2_H-128_A-2"
+revision = "30b0a37ccaaa32f332884b96992754e246e48c5f"
+licence = "Apache-2.0"
+
+[base.files] # name = SHA-256
+"config.json" = "508e1f01aae55d73355cbdd82609be2f43ba5a0d3428837adbe56cf8391f8b39"
+"vocab.txt" = "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+"model.safetensors" = "7fb69ad9f6866d8983183c930e33828f326470bf6ad8bbb2ad4ed957a92e9414"
+
+[model]
+shape = "fill_the_gap" # one of SHAPES in lexidrift_ml/model.py
+pieces = 48            # the most word pieces it reads
+candidates = 12        # the most words it chooses from
+
+[train]
+way = "right_word" # one of WAYS in lexidrift_ml/ways.py
+steps = 4000
+batch = 128
+rate = 1e-4
+seed = 1
+save_every = 1000
+
+[data]
+wrong = 0.5       # how often the word is typed wrong
+mixed_up = 0.25   # of those: how often it is another real word
+alone = 0.35      # how often a word comes without a sentence
+word_after = 0.3  # how often it also sees the next word
+rare = 0.1        # how often the word is right, but not in the list of words
+
+[gate] # how much better another word must be. Set after training, on sentences the model has not seen
+right_changes = 0.9       # at least this share of the changed words must become the right word
+real_word = 1.0           # for a real word, and only when the person has made that swap before
+rare_words_changed = 0.01 # at most this share of right words that are not in the list
+
+[refine] # learning from corrections, see RLHF/README.md
+way = "right_not_refused"
+steps = 300
+rate = 3e-5
+general = 0.5     # how much of each batch is ordinary training data, so that it does not forget
+fewest = 20       # corrections needed before it starts

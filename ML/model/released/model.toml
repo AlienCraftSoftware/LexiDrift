@@ -1,0 +1,32 @@
+# Made by ML/lexi.py. Do not edit. The app must refuse a model with another version.
+version = "0.0.1"
+recipe = "bert-tiny"
+lang = "en"
+made = "2026-12-29"
+
+[base]
+from = "google/bert_uncased_L-2_H-128_A-2"
+revision = "30b0a37ccaaa32f332884b96992754e246e48c5f"
+licence = "Apache-2.0"
+
+[model]
+shape = "fill_the_gap"
+pieces = 48
+candidates = 12
+
+[gate]
+not_a_word = 1.652982162475586
+real_word = 1.0
+
+[test]
+mistakes = 368
+fixed = 164
+wrong = 21
+right_words = 2728
+spoiled = 0
+milliseconds = 6.2
+
+[files]
+"model.safetensors" = "a6da634c7cbf7bf300124b930b6021100ba7438c992b7222c692160a3ed334b4"
+"config.json" = "508e1f01aae55d73355cbdd82609be2f43ba5a0d3428837adbe56cf8391f8b39"
+"vocab.txt" = "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"

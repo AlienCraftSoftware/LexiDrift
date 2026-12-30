@@ -26,7 +26,7 @@ It is a loop: what you fix teaches it what to fix next time.
 | Block | What happens | Code in `crates/lexidrift-core/src` |
 |---|---|---|
 | Input | The word before the cursor, when you press Space | `live.rs` |
-| Candidates | First your own mistakes, then your letter habits, such as `d` for `b` | `correct.rs` |
+| Candidates | First your own mistakes, then your letter habits, such as `d` for `b`. Last [the model](model.md), if you turned it on | `correct.rs`, `live.rs` |
 | Safety gate | Stops everything that is not sure enough. See below | `correct.rs`, `live.rs` |
 | Output | The word is fixed, a spelling is suggested, or nothing happens | `live.rs` |
 | Collection | Your practice rounds, and words you went back to and fixed | `record.rs`, `live.rs` |
@@ -37,7 +37,8 @@ The Windows keyboard only passes keys and text on to this code: [drivers/windows
 
 ## The safety gate
 
-A wrong fix is worse than none. So a word stays as you typed it when:
+A wrong fix is worse than none. These rules are for your habits; the model has [a gate of its own](model.md#5-the-gate). A word
+stays as you typed it when:
 
 - it is a real word, even if another one was meant
 - it holds digits or signs, like an address or a file name
@@ -74,6 +75,9 @@ They are in the `LexiDrift` folder in your home folder.
 |---|---|---|
 | `sessions` | Your practice rounds, key by key | the app |
 | `noticed.json` | Pairs such as `teh` and `the`, how often and on how many days. Never the text around them | the keyboard |
+| `feedback.jsonl` | Fixes you took back, and which word was right. [When and what](model-training.md#refining-with-corrections-rlhf) | the keyboard, in the modes that learn |
+| `speed.json` | How long things took, only as counts. [More](benchmarks.md#while-you-type) | the keyboard and the app |
+| `model` | Your own refined model, if you made one | `ML/lexi.py refine` |
 | `usage.json` | Numbers for each day: speed, misspelled words, and who fixed what. Never the text | the keyboard, in the modes that learn |
 | `misspelled.json` | Misspelled words with a guess, only if you want that. Nothing learns from them yet | the keyboard, in the modes that learn |
 | `profile.json` | What to fix | the app |

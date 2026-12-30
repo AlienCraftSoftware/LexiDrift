@@ -386,6 +386,9 @@ Altitude-neutral rules that apply regardless of task:
 | `install` | Adds LexiDrift to a system and takes it away: `install.cmd on` or `off`, then one folder for each system. The `install.cmd` in the main folder only starts that one. Packages are built into `target`, never committed |
 | `tools/release` | Makes the package for the system it runs on. Refuses files that hold folder names of this computer. `.github/workflows/packages.yml` runs it on GitHub, only by hand |
 | `drivers` | The system keyboards, one folder per system. They only pass on keys and text |
+| `crates/lexidrift-model` | Runs the model from `ML/model/released`, which is built in. Must give the same scores as `ML/lexidrift_ml`: change both together |
+| `crates/lexidrift-link` | How the keyboard asks the app about a word. It may never keep anyone waiting |
+| `tools/bench` | Speed of the model and the pipe, for `docs/systems/benchmarks.md`. Run it with `--release` |
 | `crates/lexidrift-words` | Real words and spelling: the computer's own list, then Hunspell files |
 | `crates/lexidrift-correct` | The script: corrects text with `profile.json` |
 | `crates/lexidrift-core/src/theme` | All colours. Nothing else names one |
@@ -397,6 +400,8 @@ Altitude-neutral rules that apply regardless of task:
 | `docs/howto/images` | Drawn by the test in `crates/lexidrift-desktop/src/app/tests/pictures.rs`, which fails when a screen has changed and says how to take them again. `bubble.png` is the exception: it is a picture of the Windows keyboard |
 | `.gitignore` | Keeps typing data, models, packages and secrets out. Anything new that is personal, big or made by a tool gets its line in the same change |
 | `tools/synthetic` | Makes `data/synthetic`: made-up typing to try changes on. Never edit its outputs, and never put real typing there |
+| `Cargo.toml` | The version of everything, in one place. The app, the packages and `ML` read it |
+| `ML` | Trains, tests and deploys the model, in Python because PyTorch is. Only `ML/model/released` is in git, made by `ML/lexi.py deploy`. Never put a model refined on real typing there |
 | `docs/science` | The research and the method. The papers are in `references`. A change to how it learns changes `method.md` too |
 | `docs/systems` | How each system is built, starting with a block diagram. Only what is built, no plans. A change to a block changes its page too |
 | `docs/brand/style.md` | Brand colours and rules. The skill `SKILLS/ld-style` points to it |
@@ -414,5 +419,6 @@ Policy: `.agents/harness.json`. The ledger is git-ignored because it records loc
 | Gate | Command | Status |
 |---|---|---|
 | Tests, web build of the core, journal | `.git/hooks/pre-commit` (per machine; copy from `.agents/scripts/pre-commit`) | Installed. Commits were made since; nobody checked whether it ran |
+| Tests of `ML`, when it changed | `python -m pytest ML/tests` through the ledger, by the same hook | Installed |
 | Same, at end of turn | `.claude/hooks/stop_gate.py` | Installed; not yet seen in a live session |
 | Look at the real window after a screen change, in English and Arabic | none | ADVISORY |

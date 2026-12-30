@@ -37,6 +37,8 @@ fn keyboard<'a>(app: &'a App, screen: &'a KeyboardScreen) -> Column<'a, Message>
     let modes = KeyboardMode::ALL.map(|mode| mode_line(ui, mode, screen.settings.mode == mode));
     let suggest = Message::Keyboard(KeyboardChange::Suggest);
     let tray = Message::Set(Setting::CloseToTray(!app.settings.close_to_tray));
+    let sentences = Message::Keyboard(KeyboardChange::KeepSentences);
+    let ways = [false, true].map(|model| way_line(ui, model, screen.settings.use_model == model));
     let keep = Message::Keyboard(KeyboardChange::KeepMisspelled);
     column![
         ui.section(
@@ -47,6 +49,10 @@ fn keyboard<'a>(app: &'a App, screen: &'a KeyboardScreen) -> Column<'a, Message>
             ]
         ),
         ui.section(words(id::KEYBOARD_MODE), modes.into()),
+        ui.section(
+            words(id::MODEL_TITLE),
+            ways.into_iter().chain([ui.small(words(id::MODEL_MORE)).into()]).collect()
+        ),
         ui.section(
             words(id::KEYBOARD_SUGGEST),
             vec![
@@ -59,6 +65,13 @@ fn keyboard<'a>(app: &'a App, screen: &'a KeyboardScreen) -> Column<'a, Message>
             vec![
                 ui.switch(words(id::USAGE_KEEP), screen.settings.keep_misspelled, keep),
                 ui.small(words(id::USAGE_KEEP_MORE)).into(),
+            ]
+        ),
+        ui.section(
+            words(id::MODEL_SENTENCES),
+            vec![
+                ui.switch(words(id::MODEL_SENTENCES_ABOUT), screen.settings.keep_sentences, sentences),
+                ui.small(words(id::MODEL_SENTENCES_MORE)).into(),
             ]
         ),
         ui.section(
@@ -99,12 +112,31 @@ fn data<'a>(ui: Ui, deleting: bool) -> Element<'a, Message> {
 
 /// A mode to choose, with what it does beside it.
 fn mode_line<'a>(ui: Ui, mode: KeyboardMode, chosen: bool) -> Element<'a, Message> {
-    let (name, about) = (mode_name(mode), about(mode));
-    let choose = Message::Keyboard(KeyboardChange::Mode(mode));
-    row![ui.choice(ui.words.text(name), chosen, choose).width(150), ui.body(ui.words.text(about)).width(Fill)]
-        .spacing(16)
-        .align_y(Center)
-        .into()
+    line(ui, (mode_name(mode), about(mode)), 150, chosen, KeyboardChange::Mode(mode))
+}
+
+/// Only the habits, or the model too.
+fn way_line<'a>(ui: Ui, model: bool, chosen: bool) -> Element<'a, Message> {
+    let texts =
+        if model { (id::MODEL_ML, id::MODEL_ML_ABOUT) } else { (id::MODEL_HABITS, id::MODEL_HABITS_ABOUT) };
+    line(ui, texts, 260, chosen, KeyboardChange::UseModel(model))
+}
+
+fn line<'a>(
+    ui: Ui,
+    (name, about): (Text, Text),
+    width: u32,
+    chosen: bool,
+    change: KeyboardChange,
+) -> Element<'a, Message> {
+    let choose = Message::Keyboard(change);
+    row![
+        ui.choice(ui.words.text(name), chosen, choose).width(width),
+        ui.body(ui.words.text(about)).width(Fill)
+    ]
+    .spacing(16)
+    .align_y(Center)
+    .into()
 }
 
 fn about(mode: KeyboardMode) -> Text {

@@ -1,0 +1,2 @@
+# These files are checked by hash, so git may not change their line endings.
+ML/model/released/** -text

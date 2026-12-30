@@ -4,6 +4,7 @@ mod frame;
 mod go;
 mod keys;
 mod map;
+mod model;
 mod pad;
 mod print;
 mod profile;
@@ -32,6 +33,7 @@ use lexidrift_core::map::Entry;
 use lexidrift_core::profile::KeyboardProfile;
 use lexidrift_core::record::{Cue, Source, Trial};
 use lexidrift_core::rng::Rng;
+use lexidrift_core::speed::Part;
 use lexidrift_core::theme::{Accent, Mode, ModeChoice, Theme};
 use lexidrift_i18n::{Text, Translator, id};
 use std::path::PathBuf;
@@ -104,6 +106,8 @@ pub struct App {
     pub keyboards: Vec<KeyboardProfile>,
     word_lists: profile::WordLists,
     tray: Option<Tray>,
+    /// `None` while it is switched off.
+    model: Option<model::Running>,
     session: Option<SessionFile>,
     /// When the app was started. Names this session until it is loaded again.
     session_id: u64,
@@ -142,6 +146,7 @@ impl Done {
 
 impl App {
     pub fn new(dir: PathBuf) -> Self {
+        let started = Instant::now();
         let mut notices = Vec::new();
         let folder = dir.clone();
         let store = Store::open(dir).map_err(|e| notices.push((id::NOTICE_CANNOT_SAVE, e))).ok();
@@ -179,6 +184,7 @@ impl App {
             word_lists: profile::word_lists(&layouts, &folder),
             keyboards: Vec::new(),
             tray: None,
+            model: None,
             store,
             settings,
             layouts,
@@ -197,7 +203,9 @@ impl App {
             system_mode: Mode::Light,
         };
         app.learn();
+        app.update_model();
         app.update_tray();
+        app.time(Part::Start, started);
         app
     }
 
@@ -319,3 +327,8 @@ pub fn now_ms() -> u64 {
 
 #[cfg(test)]
 mod tests;
+
+/// Today where the person is, such as `2026-12-29`.
+fn today() -> String {
+    jiff::Zoned::now().date().to_string()
+}

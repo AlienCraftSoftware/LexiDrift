@@ -4,6 +4,7 @@ use super::{App, Done, Screen};
 use lexidrift_core::keyboard::NoticedWord;
 use lexidrift_core::map::{Entry, MistakeMap, build};
 use lexidrift_core::score::{Kind, Places, Score, places};
+use lexidrift_core::speed::Speed;
 use lexidrift_core::usage::Counts;
 
 /// Unique for each round across all sessions: when the session started, and the round in it.
@@ -59,6 +60,7 @@ pub struct ReportsScreen {
 pub struct Everyday {
     pub today: Counts,
     pub total: Counts,
+    pub speed: Speed,
     /// Kept misspelled words, most often first.
     pub misspelled: Vec<NoticedWord>,
 }
@@ -87,8 +89,8 @@ impl App {
         let total = usage.total();
         let mut misspelled = store.load_misspelled().words;
         misspelled.sort_by(|a, b| b.count.cmp(&a.count).then_with(|| a.typed.cmp(&b.typed)));
-        let today = usage.on(&jiff::Zoned::now().date().to_string());
-        (!total.is_empty()).then_some(Everyday { today, total, misspelled })
+        let today = usage.on(&super::today());
+        (!total.is_empty()).then(|| Everyday { today, total, speed: store.load_speed(), misspelled })
     }
 
     fn report(&self, round: RoundId, from_list: bool) -> Option<ReportScreen> {

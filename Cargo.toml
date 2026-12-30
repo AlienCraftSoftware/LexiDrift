@@ -14,3 +14,7 @@ serde_json = "1"
 
 [profile.dev.package."*"]
 opt-level = 2
+
+# Millions of sums for each word: too slow to test without this.
+[profile.dev.package.lexidrift-model]
+opt-level = 3

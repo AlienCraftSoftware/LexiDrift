@@ -40,13 +40,24 @@ pub struct KeyboardSettings {
     pub suggest: bool,
     /// In the modes that learn, also keeps misspelled words with a guess of what was meant.
     pub keep_misspelled: bool,
+    /// Also asks the model. The habits always come first.
+    pub use_model: bool,
+    /// In the modes that learn, keeps the words before a correction with it.
+    pub keep_sentences: bool,
     /// Programs where the keyboard is always off, by file name: `code.exe`.
     pub off_in: Vec<String>,
 }
 
 impl Default for KeyboardSettings {
     fn default() -> Self {
-        Self { mode: KeyboardMode::default(), suggest: true, keep_misspelled: false, off_in: Vec::new() }
+        Self {
+            mode: KeyboardMode::default(),
+            suggest: true,
+            keep_misspelled: false,
+            use_model: false,
+            keep_sentences: false,
+            off_in: Vec::new(),
+        }
     }
 }
 

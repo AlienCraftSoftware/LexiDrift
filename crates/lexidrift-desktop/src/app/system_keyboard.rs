@@ -23,6 +23,10 @@ pub enum KeyboardChange {
     Suggest,
     /// Turns keeping misspelled words on or off.
     KeepMisspelled,
+    /// Whether to ask the model too.
+    UseModel(bool),
+    /// Turns keeping the words before a correction on or off.
+    KeepSentences,
     Program(String),
     AddProgram,
     RemoveProgram(String),
@@ -57,6 +61,8 @@ impl App {
             (KeyboardChange::Mode(mode), _) => settings.mode = mode,
             (KeyboardChange::Suggest, _) => settings.suggest = !settings.suggest,
             (KeyboardChange::KeepMisspelled, _) => settings.keep_misspelled = !settings.keep_misspelled,
+            (KeyboardChange::UseModel(yes), _) => settings.use_model = yes,
+            (KeyboardChange::KeepSentences, _) => settings.keep_sentences = !settings.keep_sentences,
             (KeyboardChange::RemoveProgram(name), _) => settings.off_in.retain(|p| *p != name),
             (KeyboardChange::AddProgram, Some(screen)) if settings.turn_off_in(&screen.program) => {
                 added = true
@@ -82,6 +88,7 @@ impl App {
             screen.settings = settings.clone();
         }
         self.save_keyboard(&settings);
+        self.update_model();
     }
 
     fn open_folder(&mut self) {
@@ -97,12 +104,14 @@ impl App {
             screen.deleting = false;
         }
         self.keyboards.clear();
+        self.model = None;
         let deleted = store.forget_keyboard().and_then(|()| store.save_profile(&Profile::new(vec![])));
         self.notice = match deleted {
             Ok(()) => Some(self.words().text(id::DATA_DELETED).to_owned()),
             Err(e) => self.problem(id::DATA_DELETE_FAILED, &e),
         };
         self.learn();
+        self.update_model();
     }
 
     /// Shows or takes away the icon by the clock, in the language in use.

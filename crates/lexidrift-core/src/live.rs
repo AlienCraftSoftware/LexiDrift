@@ -5,11 +5,13 @@
 //! was refused, until the program closes.
 
 use crate::align::{Op, align};
-use crate::correct::{Corrector, Dictionary, is_word, spelling};
+use crate::correct::{Corrector, Dictionary, is_word, like, spelling};
+use crate::feedback::Correction;
 use crate::keyboard::KeyboardMode;
 use crate::map::plain_word;
 use crate::profile::KeyboardProfile;
 use crate::text::is_punctuation;
+use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 
 /// How many characters before the cursor a driver has to supply. Longer words are left alone.
@@ -23,6 +25,32 @@ const SHORTEST: usize = 3;
 pub struct Change {
     pub remove: String,
     pub insert: String,
+}
+
+/// A word to look up with the model.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Question {
+    pub lang: String,
+    pub before: String,
+    /// In small letters.
+    pub typed: String,
+    /// The word list knows it.
+    pub is_word: bool,
+}
+
+/// Knows which word was probably meant. `None` when it is not sure, not there, or too slow.
+pub trait Model {
+    fn fix(&self, question: &Question) -> Option<String>;
+}
+
+/// Everything that can help with a word.
+#[derive(Clone, Copy)]
+pub struct Help<'a> {
+    pub lang: &'a str,
+    pub keyboard: Option<&'a KeyboardProfile>,
+    pub dictionary: &'a dyn Dictionary,
+    /// Only when the person turned it on.
+    pub model: Option<&'a dyn Model>,
 }
 
 /// What a driver should do when Space is pressed.
@@ -43,6 +71,11 @@ pub struct Space {
     pub noticed: Option<(String, String)>,
     /// What to count, in the modes that learn.
     pub word: Option<Word>,
+    /// The act comes from the model.
+    pub by_model: bool,
+    /// What the person's own correction teaches, in the modes that learn: a fix they took back, or a real
+    /// word they replaced.
+    pub correction: Option<Correction>,
 }
 
 /// The word that Space ended.
@@ -61,6 +94,15 @@ pub struct Live {
     offer: Option<Change>,
     erased: Option<Erased>,
     refused: BTreeSet<String>,
+    /// A fix that was just taken back. The next Space tells which word was right.
+    taken_back: Option<TakenBack>,
+}
+
+#[derive(Debug)]
+struct TakenBack {
+    lead: String,
+    typed: String,
+    refused: String,
 }
 
 /// The word that was before the cursor when the person began to erase.
@@ -85,13 +127,21 @@ impl Live {
     pub fn on_space(
         &mut self,
         (mode, suggest): (KeyboardMode, bool),
-        keyboard: Option<&KeyboardProfile>,
-        dictionary: &dyn Dictionary,
+        help: Help,
         before: &str,
         after: Option<char>,
     ) -> Space {
+        let dictionary = help.dictionary;
         let early = self.erased.as_ref().is_some_and(|erased| !erased.finished);
-        let noticed = if mode.learns() { self.noticed(dictionary, before) } else { None };
+        let taken_back = self.taken_back.take();
+        let (noticed, correction) = if mode.learns() {
+            let fixed = self.fixed_by_hand(dictionary, before);
+            let correction = taken_back.and_then(|t| t.correction(help.lang, dictionary, before));
+            let correction = correction.or_else(|| fixed.as_ref().map(|f| f.correction(help.lang)));
+            (fixed.filter(|f| !f.was_a_word).map(|f| (f.typed, f.word)), correction)
+        } else {
+            (None, None)
+        };
         let word = mode.learns().then(|| {
             let typed = last_word(before).1;
             let core = typed.trim_matches(is_punctuation);
@@ -105,17 +155,19 @@ impl Live {
             }
         });
         if mode == KeyboardMode::Off || !suggest && !mode.fixes() {
-            return Space { act: Act::Type, noticed, word };
+            return Space { act: Act::Type, noticed, word, by_model: false, correction };
         }
-        let own = keyboard.and_then(|k| self.space(&Corrector::new(k, dictionary), before, after));
-        let act = match own {
+        let own = help.keyboard.and_then(|k| self.space(&Corrector::new(k, dictionary), before, after));
+        let by_model = if own.is_none() { self.ask(help, before, after) } else { None };
+        let is_by_model = by_model.is_some();
+        let act = match own.or(by_model) {
             Some(change) if mode.fixes() => Act::Fix(change),
             own if suggest => {
                 own.or_else(|| self.spelling(dictionary, before, after)).map_or(Act::Type, Act::Offer)
             }
             _ => Act::Type,
         };
-        Space { act, noticed, word }
+        Space { by_model: is_by_model, act, noticed, word, correction }
     }
 
     /// What Backspace should do instead of erasing. Then call [`Self::undone`].
@@ -124,6 +176,13 @@ impl Live {
             return None;
         }
         let undo = self.backspace(before);
+        if let (Some(change), true) = (&undo, mode.learns()) {
+            self.taken_back = Some(TakenBack {
+                lead: before[..before.len() - change.remove.len()].to_owned(),
+                typed: change.insert.trim_end().to_owned(),
+                refused: change.remove.trim_end().to_owned(),
+            });
+        }
         if undo.is_none() && mode.learns() {
             self.erasing(before);
         }
@@ -135,6 +194,26 @@ impl Live {
     /// `before` is the text before the cursor, and `after` the character behind it.
     pub fn space(&self, corrector: &Corrector, before: &str, after: Option<char>) -> Option<Change> {
         self.replace(before, after, |word| corrector.word(word))
+    }
+
+    fn ask(&self, help: Help, before: &str, after: Option<char>) -> Option<Change> {
+        let model = help.model?;
+        let (lead, _) = last_word(before);
+        self.replace(before, after, |word| {
+            let core = word.trim_matches(is_punctuation);
+            let typed = core.to_lowercase();
+            let starts = lead.trim_end().is_empty() || lead.trim_end().ends_with(['.', '!', '?']);
+            // A capital inside a sentence most likely means a name.
+            if core.is_empty() || !core.chars().all(char::is_alphabetic) || core != typed && !starts {
+                return None;
+            }
+            let known = is_word(help.dictionary, core) || is_word(help.dictionary, &typed);
+            let (lang, before) = (help.lang.to_owned(), lead.to_owned());
+            let right = model.fix(&Question { lang, before, typed, is_word: known })?;
+            // Two opinions: the word list has to know it too.
+            let start = word.find(core).filter(|_| is_word(help.dictionary, &right))?;
+            Some(format!("{}{}{}", &word[..start], like(core, &right), &word[start + core.len()..]))
+        })
     }
 
     /// A likely spelling for the word before the cursor, only to be offered.
@@ -199,6 +278,7 @@ impl Live {
     pub fn left(&mut self) {
         self.moved_on();
         self.erased = None;
+        self.taken_back = None;
     }
 
     /// Call before a Backspace erases, when noticing is on.
@@ -217,23 +297,87 @@ impl Live {
     /// Call before a Space is typed, when noticing is on: the mistake that was just fixed by hand and the
     /// word it became, such as `teh` and `the`.
     pub fn noticed(&mut self, dictionary: &dyn Dictionary, before: &str) -> Option<(String, String)> {
+        let fixed = self.fixed_by_hand(dictionary, before)?;
+        (!fixed.was_a_word).then_some((fixed.typed, fixed.word))
+    }
+
+    fn fixed_by_hand(&mut self, dictionary: &dyn Dictionary, before: &str) -> Option<ByHand> {
         let erased = self.erased.take()?;
         let (lead, word) = last_word(before);
-        // The same place. Only the end of the line is known, so the shorter one decides.
-        let same = !(lead.is_empty() ^ erased.lead.is_empty())
-            && (lead.ends_with(&erased.lead) || erased.lead.ends_with(lead));
         let (typed, word) = (plain_word(&erased.word), plain_word(word));
         let (from, to): (Vec<char>, Vec<char>) = (typed.chars().collect(), word.chars().collect());
         // Half a word that was erased and typed on is no mistake.
         let whole = erased.finished || from.len() == to.len();
-        let letters = from.iter().chain(&to).all(|c| c.is_alphabetic() || *c == '\'');
-        if !same || !whole || !letters || typed == word || from.len().min(to.len()) < SHORTEST {
+        if !same_place(lead, &erased.lead)
+            || !whole
+            || !is_letters(&typed)
+            || !is_letters(&word)
+            || typed == word
+        {
+            return None;
+        }
+        if from.len().min(to.len()) < SHORTEST {
             return None;
         }
         let differences =
             align(&to, &from, false).iter().filter(|op| !matches!(op, Op::Match { .. })).count();
-        let fixed =
-            differences <= MOST_DIFFERENCES && !is_word(dictionary, &typed) && is_word(dictionary, &word);
-        fixed.then_some((typed, word))
+        if differences > MOST_DIFFERENCES || !is_word(dictionary, &word) {
+            return None;
+        }
+        Some(ByHand { was_a_word: is_word(dictionary, &typed), before: lead.to_owned(), typed, word })
     }
+}
+
+/// A word the person erased and typed again.
+struct ByHand {
+    before: String,
+    typed: String,
+    word: String,
+    was_a_word: bool,
+}
+
+impl ByHand {
+    fn correction(&self, lang: &str) -> Correction {
+        let (typed, right) = (self.typed.clone(), self.word.clone());
+        Correction {
+            lang: lang.to_owned(),
+            before: self.before.trim_end().to_owned(),
+            typed,
+            right,
+            refused: None,
+        }
+    }
+}
+
+impl TakenBack {
+    /// `before` is the text at the next Space. The person kept their word, or typed another one there.
+    fn correction(self, lang: &str, dictionary: &dyn Dictionary, before: &str) -> Option<Correction> {
+        let (lead, word) = last_word(before);
+        let (earlier, last) = last_word(lead.trim_end());
+        let right = if same_place(lead, &self.lead)
+            && (word == self.typed || is_word(dictionary, &plain_word(word)))
+        {
+            plain_word(word)
+        } else if last == self.typed && same_place(earlier, &self.lead) {
+            plain_word(last)
+        } else {
+            return None;
+        };
+        let (typed, refused) = (plain_word(&self.typed), plain_word(&self.refused));
+        // Typing the same word again after all is a yes.
+        if right == refused || ![&typed, &right, &refused].into_iter().all(|w| is_letters(w)) {
+            return None;
+        }
+        let before = self.lead.trim_end().to_owned();
+        Some(Correction { lang: lang.to_owned(), before, typed, right, refused: Some(refused) })
+    }
+}
+
+/// Only the end of the line is known, so the shorter one decides.
+fn same_place(a: &str, b: &str) -> bool {
+    !(a.is_empty() ^ b.is_empty()) && (a.ends_with(b) || b.ends_with(a))
+}
+
+fn is_letters(word: &str) -> bool {
+    !word.is_empty() && word.chars().all(|c| c.is_alphabetic() || c == '\'')
 }

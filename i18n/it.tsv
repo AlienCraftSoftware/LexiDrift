@@ -248,8 +248,8 @@
 @id	keyboard.add	Aggiungi
 @id	keyboard.remove	Togli
 @id	keyboard.privacy	Che cosa conserva
-@id	keyboard.privacy_typing	Ciò che scrivi non viene mai salvato né inviato. I campi delle password non vengono toccati.
-@id	keyboard.privacy_words	Impara ed Entrambi salvano numeri per ogni giorno e le coppie di parole che hai corretto, come "teh" e "the", su questo computer.
+@id	keyboard.privacy_typing	Nulla di ciò che scrivi viene inviato. I campi delle password non vengono toccati.
+@id	keyboard.privacy_words	Impara ed Entrambi salvano i numeri di ogni giorno, le coppie di parole corrette e le correzioni annullate, su questo computer. Si conserva di più solo se lo attivi qui sopra.
 @id	keyboard.spelling_more	Usa gli elenchi di parole delle lingue aggiunte a Windows. Per le altre, metti file Hunspell come fa.aff e fa.dic nella cartella "dictionaries", accanto ai tuoi turni.
 @id	usage.title	Scrittura quotidiana
 @id	usage.today	Oggi
@@ -263,9 +263,30 @@
 @id	usage.taken_back	Annullate da te: {count}
 @id	usage.word	{typed} → {word} ({count})
 @id	usage.about	Contato dalla tastiera LexiDrift in Impara ed Entrambi, separato dai tuoi turni. Una parola conta quando premi Spazio.
+@id	speed.title	Quanto è veloce LexiDrift
+@id	speed.times	di solito {usual}, quasi sempre {slow} ({count})
+@id	speed.under	meno di {ms} ms
+@id	speed.over	più di {ms} ms
+@id	speed.about	Gli ultimi 30 giorni. Solo quante volte qualcosa ha richiesto quanto tempo.
+@id	speed.keyboard	La tastiera, quando premi Spazio
+@id	speed.asking	Chiedere una parola all’app
+@id	speed.no_answer	Chiedere senza risposta
+@id	speed.model	Il modello, per una parola
+@id	speed.learning	L’app impara dai tuoi turni
+@id	speed.start	L’app si avvia
 @id	usage.words	Parole scritte male
 @id	usage.keep	Conserva anche le parole scritte male, con un'ipotesi
 @id	usage.keep_more	Solo in Impara ed Entrambi. Può includere nomi. Le parole restano su questo computer e per ora non correggono nulla.
+@id	model.title	Come decide
+@id	model.habits	Solo le mie abitudini
+@id	model.habits_about	Corregge solo ciò che sbagli spesso.
+@id	model.ml	Le mie abitudini + ML (prova)
+@id	model.ml_about	Indovina anche dalla frase. Corregge di più e sbaglia più spesso.
+@id	model.more	ML è apprendimento automatico: un piccolo modello su questo computer. Solo inglese. Funziona finché LexiDrift è aperto, anche solo accanto all’orologio.
+@id	model.failed	Impossibile avviare il modello: {details}
+@id	model.sentences	Parole intorno a una correzione
+@id	model.sentences_about	Conserva anche le parole prima
+@id	model.sentences_more	Solo in Impara ed Entrambi. Salva piccole parti di ciò che scrivi su questo computer, così il modello può imparare dopo dalle tue correzioni.
 @id	data.folder	Apri la cartella
 @id	data.folder_failed	Impossibile aprire la cartella: {details}
 @id	data.delete	Elimina ciò che la tastiera ha raccolto
@@ -295,6 +316,7 @@
 @id	pad.noticed	La imparerebbe
 @id	pad.own_mistake	Uno dei tuoi errori
 @id	pad.letter_habit	Una delle tue abitudini con le lettere
+@id	pad.model	Il modello, dalla frase
 @id	pad.word_list	Ipotesi dall'elenco di parole
 @id	pad.real_word	Una parola vera
 @id	pad.nothing_fits	Nessuna correzione trovata

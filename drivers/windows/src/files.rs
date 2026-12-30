@@ -1,14 +1,18 @@
 //! The person's files in the LexiDrift folder: `profile.json` and `keyboard.json`, read again when they
-//! change, and `noticed.json`, `misspelled.json` and `usage.json`, which this keyboard writes.
+//! change, and `noticed.json`, `feedback.jsonl`, `misspelled.json`, `speed.json` and
+//! `usage.json`, which this keyboard writes.
 //!
 //! Programs from the Store may not see that folder. There the keyboard only types.
 
+use lexidrift_core::feedback::Correction;
 use lexidrift_core::keyboard::{KeyboardSettings, Noticed};
 use lexidrift_core::profile::{KeyboardProfile, Profile};
+use lexidrift_core::speed::Speed;
 use lexidrift_core::usage::Usage;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 use std::fs::{self, File};
+use std::io::Write;
 use std::path::PathBuf;
 use std::time::SystemTime;
 use windows::Win32::System::SystemInformation::GetLocalTime;
@@ -84,9 +88,24 @@ impl Files {
         self.update("misspelled", |words: &mut Noticed| words.add(lang, typed, guess, day))
     }
 
+    /// Adds one correction of a correction, or of a real word.
+    pub fn correct(&self, correction: &Correction) -> Option<()> {
+        let turn = File::create(self.folder.join("feedback.lock")).ok()?;
+        turn.try_lock().ok()?;
+        let line = serde_json::to_string(correction).ok()? + "\n";
+        let mut file =
+            File::options().create(true).append(true).open(self.folder.join("feedback.jsonl")).ok()?;
+        file.write_all(line.as_bytes()).ok()
+    }
+
     /// Adds what was counted since the last time.
     pub fn count(&self, more: &Usage) -> Option<()> {
         self.update("usage", |usage: &mut Usage| usage.merge(more))
+    }
+
+    /// Adds how long things took since the last time.
+    pub fn time(&self, more: &Speed) -> Option<()> {
+        self.update("speed", |speed: &mut Speed| speed.merge(more))
     }
 
     /// Changes one file. Several programs may do this at once, so they take turns; when another one is busy

@@ -1,0 +1,15 @@
+[package]
+name = "lexidrift-bench"
+description = "Measures how fast and how right the corrector and the model are, on the made-up typing."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+lexidrift-core = { path = "../../crates/lexidrift-core" }
+lexidrift-model = { path = "../../crates/lexidrift-model" }
+lexidrift-words = { path = "../../crates/lexidrift-words" }
+
+[target.'cfg(windows)'.dependencies]
+lexidrift-link = { path = "../../crates/lexidrift-link" }

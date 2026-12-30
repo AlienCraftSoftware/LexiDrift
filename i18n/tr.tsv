@@ -248,8 +248,8 @@
 @id	keyboard.add	Ekle
 @id	keyboard.remove	Kaldır
 @id	keyboard.privacy	Ne saklar
-@id	keyboard.privacy_typing	Yazdıklarınız asla kaydedilmez veya gönderilmez. Parola kutularına dokunulmaz.
-@id	keyboard.privacy_words	Öğrenme ve İkisi de, her gün için sayıları ve düzelttiğiniz sözcük çiftlerini ("teh" ve "the" gibi) bu bilgisayara kaydeder.
+@id	keyboard.privacy_typing	Yazdığınız hiçbir şey bir yere gönderilmez. Parola kutularına dokunulmaz.
+@id	keyboard.privacy_words	Öğrenme ve İkisi de, her günün sayılarını, düzelttiğiniz sözcük çiftlerini ve geri aldığınız düzeltmeleri bu bilgisayarda saklar. Daha fazlası ancak yukarıda açarsanız saklanır.
 @id	keyboard.spelling_more	Windows'a eklediğiniz dillerin sözcük listelerini kullanır. Diğerleri için fa.aff ve fa.dic gibi Hunspell dosyalarını turlarınızın yanındaki "dictionaries" klasörüne koyun.
 @id	usage.title	Günlük yazma
 @id	usage.today	Bugün
@@ -263,9 +263,30 @@
 @id	usage.taken_back	Geri aldığınız: {count}
 @id	usage.word	{typed} → {word} ({count})
 @id	usage.about	LexiDrift klavyesi Öğrenme ve İkisi de modlarında sayar, turlarınızdan ayrı. Boşluk tuşuna basınca sözcük sayılır.
+@id	speed.title	LexiDrift ne kadar hızlı
+@id	speed.times	genellikle {usual}, neredeyse her zaman {slow} ({count})
+@id	speed.under	{ms} ms altında
+@id	speed.over	{ms} ms üstünde
+@id	speed.about	Son 30 gün. Yalnızca neyin kaç kez ne kadar sürdüğü.
+@id	speed.keyboard	Klavye, Boşluk tuşuna bastığınızda
+@id	speed.asking	Uygulamaya bir sözcük sormak
+@id	speed.no_answer	Yanıtsız kalan sorular
+@id	speed.model	Model, bir sözcük için
+@id	speed.learning	Uygulama turlarınızdan öğrenir
+@id	speed.start	Uygulama açılır
 @id	usage.words	Yanlış yazılan sözcükler
 @id	usage.keep	Yanlış yazılan sözcükleri de bir tahminle sakla
 @id	usage.keep_more	Yalnızca Öğrenme ve İkisi de modlarında. Adlar da olabilir. Sözcükler bu bilgisayarda kalır ve henüz bunlarla bir şey düzeltilmez.
+@id	model.title	Nasıl karar verir
+@id	model.habits	Yalnızca alışkanlıklarım
+@id	model.habits_about	Yalnızca sık yaptığınız yanlışları düzeltir.
+@id	model.ml	Alışkanlıklarım + ML (deneme)
+@id	model.ml_about	Cümleden de tahmin eder. Daha çok düzeltir, daha sık yanılır.
+@id	model.more	ML makine öğrenmesidir: bu bilgisayarda küçük bir model. Yalnızca İngilizce. LexiDrift açıkken çalışır, yalnızca saatin yanındayken de.
+@id	model.failed	Model başlatılamadı: {details}
+@id	model.sentences	Düzeltmenin çevresindeki sözcükler
+@id	model.sentences_about	Önceki sözcükleri de sakla
+@id	model.sentences_more	Yalnızca Öğrenme ve İkisi de modlarında. Yazdıklarınızın küçük parçalarını bu bilgisayarda saklar; model sonra düzeltmelerinizden öğrenebilsin diye.
 @id	data.folder	Klasörü aç
 @id	data.folder_failed	Klasör açılamadı: {details}
 @id	data.delete	Klavyenin topladıklarını sil
@@ -295,6 +316,7 @@
 @id	pad.noticed	Bunu öğrenirdi
 @id	pad.own_mistake	Sizin hatalarınızdan biri
 @id	pad.letter_habit	Harf alışkanlıklarınızdan biri
+@id	pad.model	Model, cümleden
 @id	pad.word_list	Sözcük listesinden tahmin
 @id	pad.real_word	Gerçek bir sözcük
 @id	pad.nothing_fits	Düzeltme bulunamadı

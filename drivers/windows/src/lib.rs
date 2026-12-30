@@ -10,6 +10,7 @@
 mod bubble;
 mod counter;
 mod files;
+mod model;
 mod server;
 pub mod service;
 mod setup;

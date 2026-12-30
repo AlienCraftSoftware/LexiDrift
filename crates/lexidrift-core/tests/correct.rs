@@ -1,8 +1,9 @@
 use lexidrift_core::analyze::{Analysis, MistakeKind, analyze};
 use lexidrift_core::correct::{Corrector, Dictionary};
+use lexidrift_core::feedback::Correction;
 use lexidrift_core::keyboard::{KeyboardMode, KeyboardSettings, Noticed};
 use lexidrift_core::layout::Layout;
-use lexidrift_core::live::{Change, LOOK_BACK, Live};
+use lexidrift_core::live::{Act, Change, Help, LOOK_BACK, Live, Model, Question};
 use lexidrift_core::map::Entry;
 use lexidrift_core::profile::{KeyboardProfile, LetterHabit, Profile, Why, WordFix, learn};
 use lexidrift_core::record::Trial;
@@ -284,4 +285,68 @@ fn the_file_reads_back_the_same() {
     let json = serde_json::to_string_pretty(&saved).unwrap();
     assert_eq!(Profile::parse(&json), Ok(saved));
     assert!(Profile::parse(&json.replacen("\"schema\": 1", "\"schema\": 9", 1)).is_err());
+}
+
+/// Always answers this, and remembers what it was asked.
+struct Says(&'static str, std::cell::RefCell<Vec<Question>>);
+
+impl Model for Says {
+    fn fix(&self, question: &Question) -> Option<String> {
+        self.1.borrow_mut().push(question.clone());
+        Some(self.0.to_owned())
+    }
+}
+
+#[test]
+fn the_model_is_asked_last_and_only_about_plain_words() {
+    let (profile, dictionary) = (profile(), words(REAL));
+    let space = |says, before: &str, mode| {
+        let model = Says(says, Default::default());
+        let help =
+            Help { lang: "en", keyboard: Some(&profile), dictionary: &dictionary, model: Some(&model) };
+        let done = Live::default().on_space((mode, true), help, before, None);
+        (done.act, done.by_model, model.1.into_inner())
+    };
+    let both = KeyboardMode::Both;
+    let (act, by_model, asked) = space("bread", "see (xqz,", both);
+    assert_eq!((act, by_model), (Act::Fix(change("(xqz,", "(bread, ").unwrap()), true));
+    let (lang, before, typed) = ("en".into(), "see ".into(), "xqz".into());
+    assert_eq!(asked, [Question { lang, before, typed, is_word: false }]);
+    let (act, by_model, asked) = space("bread", "Teh", both);
+    assert_eq!((act, by_model), (Act::Fix(change("Teh", "The ").unwrap()), false), "habits come first");
+    assert_eq!(asked, []);
+    assert_eq!(space("bread", "Done. Xqz", both).0, Act::Fix(change("Xqz", "Bread ").unwrap()));
+    assert_eq!(space("bread", "xqz", KeyboardMode::Learning).0, Act::Offer(change("xqz", "bread ").unwrap()));
+    assert_eq!(space("nosuchword", "xqz", both).0, Act::Type, "the word list has to know it too");
+    for before in ["see Xqz", "a@b.org", "x1", "", "...", "xqz "] {
+        assert_eq!(space("bread", before, both).2, [], "{before}");
+    }
+    assert_eq!(space("bread", "xqz", KeyboardMode::Off).2, []);
+}
+
+/// What is saved when a fix of `teh` is taken back and `then` stands there at the next Space.
+fn after_undo(mode: KeyboardMode, then: &str) -> Option<Correction> {
+    let (profile, dictionary) = (profile(), words(REAL));
+    let help = Help { lang: "en", keyboard: Some(&profile), dictionary: &dictionary, model: None };
+    let mut live = Live::default();
+    let Act::Fix(fix) = live.on_space((mode, false), help, "see teh", None).act else { panic!("not fixed") };
+    live.fixed(fix);
+    assert_eq!(live.on_backspace(mode, "see the "), change("the ", "teh "));
+    live.undone();
+    live.on_space((mode, false), help, then, None).correction
+}
+
+#[test]
+fn a_fix_that_is_taken_back_teaches_which_word_was_right() {
+    let taught = |then| after_undo(KeyboardMode::Both, then);
+    let right = |right: &str| {
+        let (lang, before, typed) = ("en".into(), "see".into(), "teh".into());
+        Some(Correction { lang, before, typed, right: right.into(), refused: Some("the".into()) })
+    };
+    assert_eq!(taught("see teh bread"), right("teh"), "kept");
+    assert_eq!(taught("see bread"), right("bread"), "another word");
+    assert_eq!(taught("see the"), None, "the fix was right after all");
+    assert_eq!(taught("see xqz"), None, "no word, so nobody knows");
+    assert_eq!(taught("quite somewhere else"), None);
+    assert_eq!(after_undo(KeyboardMode::Assistive, "see bread"), None, "this mode does not learn");
 }
