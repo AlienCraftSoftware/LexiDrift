@@ -3,6 +3,7 @@
  "gate": 1.653,
  "mistakes": 368,
  "right_words": 2728,
+ "unknown": 784,
  "sentences": 22,
  "strange_right": 16,
  "outcomes": [
@@ -18,7 +19,60 @@
    "Fixed": 164,
    "Changed to a wrong word": 21,
    "Left alone": 183,
-   "spoiled": 0
+   "spoiled": 0,
+   "changed": 4
+  },
+  {
+   "name": "Simple fixer, careful",
+   "Fixed": 194,
+   "Changed to a wrong word": 25,
+   "Left alone": 149,
+   "spoiled": 0,
+   "changed": 210
+  },
+  {
+   "name": "Simple fixer, always on",
+   "Fixed": 220,
+   "Changed to a wrong word": 37,
+   "Left alone": 111,
+   "spoiled": 16,
+   "changed": 712
+  }
+ ],
+ "careful": 0.8,
+ "known": {
+  "fixed": 215,
+  "wrong": 21,
+  "spoiled": 0
+ },
+ "new": [
+  {
+   "name": "A mistake this person never made before",
+   "who": "Model",
+   "Fixed": 87,
+   "Changed to a wrong word": 16,
+   "Left alone": 105
+  },
+  {
+   "name": "A mistake this person never made before",
+   "who": "Simple fixer, careful",
+   "Fixed": 123,
+   "Changed to a wrong word": 14,
+   "Left alone": 71
+  },
+  {
+   "name": "A word that is not in the training sentences",
+   "who": "Model",
+   "Fixed": 15,
+   "Changed to a wrong word": 15,
+   "Left alone": 82
+  },
+  {
+   "name": "A word that is not in the training sentences",
+   "who": "Simple fixer, careful",
+   "Fixed": 74,
+   "Changed to a wrong word": 9,
+   "Left alone": 29
   }
  ],
  "flows": [

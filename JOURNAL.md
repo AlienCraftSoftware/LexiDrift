@@ -2,6 +2,15 @@
 
 Newest entry first.
 
+## 2026-12-30 - Correction: the model is not shown to be better
+
+The owner asked whether the numbers are sound. They were counted right, but a comparison was missing. A simple fixer without ML, that takes
+the closest common word, fixes 194 of 368 where the model fixes 164. The slides, the charts and `ML/README.md` said or suggested that the
+model was the better choice; corrected. `python ML/lexi.py eval` now prints the simple fixer too (`nearest` in `evaluate.py`).
+Also found: the model fixes only 15 of 112 when the word is not in its training sentences, likely because there are only 212 of them.
+It is far better at leaving right words alone that it does not know: 4 of 784 changed, the simple fixer 210.
+Decided by the owner: no claims that ML is better, in slides or charts, before that can be shown.
+
 ## 2026-12-30 - Charts on the model
 
 `docs/promos/20261230/charts/ml_results.embedded.html`: eight interactive charts in one file, beside the slides and not in them, as

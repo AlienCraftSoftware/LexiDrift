@@ -13,7 +13,7 @@ import torch
 
 from .data import Example, examples, rows
 from .download import base
-from .evaluate import NONE, Gate, Score, Swaps, decide, score, set_gate
+from .evaluate import NONE, Gate, Score, Swaps, decide, nearest, nearest_gate, score, set_gate
 from .model import load, save
 from .places import RELEASED, SYNTHETIC, recipe, sha256, version
 from .train import checking
@@ -34,6 +34,12 @@ def tested(model, gate: Gate, lang: str, person: str | None = None, own: Swaps =
     """On the test part, of everyone or of one made-up person."""
     test = [r for r in rows(lang) if r["part"] == "test" and person in (None, r["person"])]
     return score(model, decide(model, examples(test, after=0)), gate, own)
+
+
+def simple(model, wanted: dict, lang: str) -> Score:
+    """What a simple fixer without machine learning reaches on the test part."""
+    test = [r for r in rows(lang) if r["part"] == "test"]
+    return score(model, nearest(model, examples(test, after=0)), nearest_gate(model, wanted, lang))
 
 
 def milliseconds(model, lang: str) -> float:

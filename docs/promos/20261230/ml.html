@@ -40,7 +40,7 @@
   .bars div::before { content: ""; height: 46px; width: calc(var(--n) * 1%); background: var(--ld-accent); border-radius: 0 8px 8px 0 }
   .bars .quiet::before { background: var(--ld-line) }
   .tall div::before { height: 92px }
-  .tall { font-size: 40px }
+  .tall { font-size: 36px }
   .steps.tight { gap: 22px }
   .steps.tight .card { padding: 26px 36px }
   mark { background: var(--ld-accent-soft); color: inherit; border-radius: 8px; padding: 0 10px }
@@ -50,7 +50,7 @@
 <section>
   <img src="../../brand/logo/png/logo-1024.png" width="500" alt="The LexiDrift chipmunk at its keyboard">
   <h1>A tiny model for your typos</h1>
-  <p class="big">Why LexiDrift added machine learning, how it learns, and what came out.</p>
+  <p class="big">Why LexiDrift tries machine learning, how it learns, and what came out so far.</p>
 </section>
 
 <section>
@@ -159,21 +159,27 @@
 </section>
 
 <section>
-  <h2>The outcome: 3.5 times as many fixed</h2>
+  <h2>The outcome: not better yet</h2>
   <p>Fixed in our <b>made-up</b> test, out of 368 mistakes:</p>
   <div class="bars tall">
-    <p>Habits</p><div class="quiet" style="--n:21">46</div>
-    <p>Model</p><div style="--n:75">164</div>
+    <p>Habits</p><div class="quiet" style="--n:18">46</div>
+    <p>Simple fixer</p><div class="quiet" style="--n:76">194</div>
+    <p>Our model</p><div style="--n:64">164</div>
   </div>
-  <div class="two">
-    <div class="card"><p class="number">0</p><p>of 2,728 right words spoiled, by either</p></div>
-    <div class="card"><p class="number">21</p><p>mistakes became another wrong word. Habits: 0</p></div>
-  </div>
-  <p class="note">Each tested alone, on made-up typing, not on real people. We had seen results on this test before the last changes, so a fair answer needs new, real sentences.</p>
+  <p>The simple fixer has no ML. It takes the closest common word, when that is close enough.</p>
+  <p class="note">Mistakes that became another wrong word: habits 0, simple fixer 25, model 21. Each was tested alone, on made-up typing in 22 sentences. We had seen this test before the last changes. A fair answer needs new, real sentences.</p>
 </section>
 
 <section>
-  <h2>Off by default. Your choice.</h2>
+  <h2>What we learned</h2>
+  <div class="card"><p class="number">15 of 112</p><p>fixed by the model, when the word was not in its training sentences. The simple fixer: 74. It has seen only 212 sentences.</p></div>
+  <div class="card"><p class="number">4 of 784</p><p>right words that it did not know were changed by the model. The simple fixer: 210.</p></div>
+  <p class="big">So the simple fixer finds more, and the model leaves you alone more.</p>
+  <p class="note">The 784 were single words from the model’s own list, hidden from both. Not real names, and not in a sentence.</p>
+</section>
+
+<section>
+  <h2>A trial. Off by default.</h2>
   <div class="crop" style="height: 176px; flex: none"><img src="../../howto/images/keyboard.png" style="margin: -497px 0 0 -20px" alt="The options: My habits only is chosen, My habits + ML (trial) is below it"></div>
   <div class="steps tight">
     <div class="card"><p><b>Runs on your computer.</b> What you type is not sent anywhere.</p></div>

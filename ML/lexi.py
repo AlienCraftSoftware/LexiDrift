@@ -47,6 +47,7 @@ def main() -> int:
         case "eval":
             model, gate, about = deploying.opened(places.RELEASED)
             print(f"without a model: {deploying.today(about['lang'])}")
+            print(f"simple fixer:    {deploying.simple(model, recipe['gate'], about['lang'])}")
             print(f"with the model:  {deploying.tested(model, gate, about['lang'])}")
         case "bench":
             from lexidrift_ml.bench import bench

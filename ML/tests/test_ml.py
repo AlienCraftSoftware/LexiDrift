@@ -11,8 +11,8 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from lexidrift_ml import deploy, places  # noqa: E402
-from lexidrift_ml.data import Example, Maker, examples, rows, sentences  # noqa: E402
-from lexidrift_ml.evaluate import Gate, score  # noqa: E402
+from lexidrift_ml.data import Example, Maker, examples, rare, rare_unused, rows, sentences  # noqa: E402
+from lexidrift_ml.evaluate import Gate, nearest, score  # noqa: E402
 from lexidrift_ml.model import load, new, save  # noqa: E402
 from lexidrift_ml.places import RELEASED, recipe  # noqa: E402
 from lexidrift_ml.ways import right_not_refused, right_word  # noqa: E402
@@ -47,6 +47,20 @@ def test_the_released_model_belongs_to_this_version():
     assert about["version"] == places.version()
     before = deploy.today(about["lang"])
     assert about["test"]["fixed"] > before.fixed and about["test"]["spoiled"] <= before.spoiled
+
+
+def test_the_simple_fixer_takes_the_closest_word_and_leaves_real_words_alone(model):
+    asked = [Example("", "tabel", "table"), Example("", "form", "from"), Example("", "qzxqzx", "qzxqzx")]
+    decided = nearest(model, asked)
+    assert decided[0][1] == "table" and decided[2][1] == "qzxqzx"
+    result = score(model, decided, Gate(-0.65, float("inf")))
+    assert (result.fixed, result.wrong, result.spoiled) == (1, 0, 0)
+
+
+def test_words_for_testing_were_not_used_for_learning_or_checking(words):
+    used = {e.typed for part in (0, 1) for e in rare(words, part)}
+    unused = {e.typed for e in rare_unused(words)}
+    assert len(unused) > 500 and not used & unused
 
 
 def test_a_changed_file_or_another_version_is_refused(tmp_path, model, monkeypatch):

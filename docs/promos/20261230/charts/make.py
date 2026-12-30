@@ -78,9 +78,9 @@ def measure() -> dict:
     import numpy as np
     import torch
     from lexidrift_ml import places
-    from lexidrift_ml.data import examples, rows
+    from lexidrift_ml.data import bare, examples, rare_unused, rows, sentences
     from lexidrift_ml.deploy import opened, tested, today
-    from lexidrift_ml.evaluate import decide
+    from lexidrift_ml.evaluate import Gate, decide, nearest, nearest_gate, score
     from lexidrift_ml.model import load
     from lexidrift_ml.train import checking
 
@@ -153,21 +153,53 @@ def measure() -> dict:
         steps.append({"step": step} | {name: [sum(hit for r, hit in found if r == is_real), sum(r == is_real for r, _ in found)]
                                        for name, is_real in (("Not a word", False), ("Another real word", True))})  # fmt: skip
 
-    score, habits = tested(model, gate, lang), today(lang)
+    # The simple fixer without machine learning. "Always on" takes the closest word however far it is.
+    simple, careful = nearest(model, [e for _, _, e in asked]), nearest_gate(model, recipe["gate"], lang)
+    fixers = {"Model": (decided, gate), "Simple fixer, careful": (simple, careful),
+              "Simple fixer, always on": (simple, Gate(-1e9, float("inf")))}  # fmt: skip
+    unknown = rare_unused(model.words)
+    left = {"Model": decide(model, unknown), "Simple": nearest(model, unknown)}
+
+    def ends_of(which, only) -> dict:
+        d, g = fixers[which]
+        found = dict.fromkeys((FIXED, WRONG, LEFT), 0)
+        for (person, _, _), (e, word, better) in zip(asked, d, strict=True):
+            if e.typed != e.right and only(person, e):
+                found[outcome(e, word if g.lets(e, word, better, model.words) else e.typed)] += 1
+        return found
+
+    def changed(which, limit) -> int:
+        return sum(better > limit for *_, better in left[which])
+
+    before = [(r["person"], e) for r in rows(lang) if r["part"] == "learn" for e in examples([r], after=0) if e.typed != e.right]
+    made = {(p, e.typed, e.right) for p, e in before}
+    learned = {bare(w) for s in sentences(lang)[0] for w in s.split()}
+    groups = {"A mistake this person never made before": lambda p, e: (p, e.typed, e.right) not in made,
+              "A word that is not in the training sentences": lambda _, e: e.right not in learned}  # fmt: skip
+    pairs = [(p, e.typed, e.right) for p, e in before if e.typed in rank]
+    own = {p: frozenset((t, r) for q, t, r in pairs if q == p and pairs.count((p, t, r)) >= 2) for p in people}
+    known = [score(model, [d for (q, _, _), d in zip(asked, decided, strict=True) if q == p], gate, own[p]) for p in people]
+
+    score_, habits = tested(model, gate, lang), today(lang)
     ends = {end: sum(n for key, n in flows.items() if key[2] == end) for end in (FIXED, WRONG, LEFT)}
-    if (ends[FIXED], ends[WRONG], sum(ends.values())) != (score.fixed, score.wrong, score.mistakes):
+    if (ends[FIXED], ends[WRONG], sum(ends.values())) != (score_.fixed, score_.wrong, score_.mistakes):
         sys.exit("The parts do not add up to the test result.")
-    if any(about["test"][k] != v for k, v in score.dict().items()):
+    if any(about["test"][k] != v for k, v in score_.dict().items()):
         sys.exit("The result is not the one in ML/model/released/model.toml.")
     return {
         "tested": about["made"],
         "gate": round(gate.not_a_word, 4),
-        "mistakes": score.mistakes, "right_words": score.right_words, "sentences": len({r["meant"] for r in test}),
+        "mistakes": score_.mistakes, "right_words": score_.right_words, "unknown": len(unknown), "sentences": len({r["meant"] for r in test}),
         "strange_right": sum(e.typed == e.right for e, _, _ in strange),
         "outcomes": [
             {"name": "Habits", FIXED: habits.fixed, WRONG: 0, LEFT: habits.mistakes - habits.fixed, "spoiled": habits.spoiled},
-            {"name": "Model", **ends, "spoiled": score.spoiled},
+            {"name": "Model", **ends, "spoiled": score_.spoiled, "changed": changed("Model", gate.not_a_word)},
+            *({"name": n, **ends_of(n, lambda *_: True), "spoiled": score(model, simple, fixers[n][1]).spoiled,
+               "changed": changed("Simple", fixers[n][1].not_a_word)} for n in ("Simple fixer, careful", "Simple fixer, always on")),
         ],
+        "careful": round(-careful.not_a_word, 2),
+        "known": {"fixed": sum(k.fixed for k in known), "wrong": sum(k.wrong for k in known), "spoiled": sum(k.spoiled for k in known)},
+        "new": [{"name": g, "who": w, **ends_of(w, only)} for g, only in groups.items() for w in ("Model", "Simple fixer, careful")],
         "flows": [{"path": list(k), "count": n} for k, n in sorted(flows.items())],
         "roc": [roc("All words", margins, wrong, where, np.ones(len(wrong), bool)),
                 roc("Real words only", margins, wrong, where, real)],

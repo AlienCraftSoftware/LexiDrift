@@ -38,7 +38,19 @@ Tested 2026-12-29 on the made-up typing in `data/synthetic`, English, on sentenc
 | | Mistakes fixed | Changed to a wrong word | Right words spoiled |
 |---|---|---|---|
 | Corrector without a model | 46 of 368 | 0 | 0 of 2728 |
+| Simple fixer: the closest common word, if it is close enough | 194 of 368 | 25 | 0 of 2728 |
 | With this model | 164 of 368 | 21 | 0 of 2728 |
+
+**So the model is not shown to be the better choice.** `eval` prints all three. More on 2026-12-30:
+
+| | Simple fixer | Model |
+|---|---|---|
+| Fixed, when this person never made that mistake before | 123 of 208 | 87 of 208 |
+| Fixed, when the word is not in the training sentences | 74 of 112 | 15 of 112 |
+| Changed, of right words that were hidden from the list | 210 of 784 | 4 of 784 |
+
+The last row was measured on single words of the model's own list, without a sentence. The gate of the model is set to spare such words;
+the simple fixer has no such rule. "0 of 2728" says little: only 16 of those words could be changed at all, and all 16 are "plums".
 
 How fast it is: [benchmarks](../docs/systems/benchmarks.md).
 

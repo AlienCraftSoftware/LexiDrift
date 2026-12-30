@@ -5,6 +5,7 @@ from dataclasses import asdict, dataclass
 import torch
 
 from .data import Example, rare, sentences, slips
+from .words import distance
 
 Swaps = frozenset[tuple[str, str]]
 NONE: Swaps = frozenset()
@@ -72,13 +73,35 @@ def score(model, decided: list[tuple[Example, str, float]], gate: Gate, own: Swa
     return s
 
 
+def nearest(model, examples: list[Example]) -> list[tuple[Example, str, float]]:
+    """A simple fixer without machine learning, to compare with: the closest common word. Closer is better."""
+    decided = []
+    for e in examples:
+        e.choices = model.words.candidates(e.typed, model.most)
+        word = e.choices[1] if len(e.choices) > 1 else e.typed
+        decided.append((e, word, -distance(e.typed, word) if word != e.typed else float("-inf")))
+    return decided
+
+
+def nearest_gate(model, wanted: dict, lang: str) -> Gate:
+    """The furthest distance at which enough of its changes are right, on the slips that also set the gate of the model.
+    It never changes a real word. How often it changes right words outside the list is not limited, unlike for the model."""
+    decided = nearest(model, slips(sentences(lang)[1], model.words, model.most, 2000))
+    gate = float("inf")
+    for limit in sorted({better for *_, better in decided}, reverse=True):
+        changed = [word == e.right for e, word, better in decided if better >= limit]
+        if sum(changed) / len(changed) >= wanted["right_changes"]:
+            gate = limit - 1e-6
+    return Gate(not_a_word=gate, real_word=float("inf"))
+
+
 def set_gate(model, check: list[Example], wanted: dict, lang: str) -> Gate:
     """The lowest gate that keeps what the recipe wants, on sentences the model was not trained on."""
     decided = decide(model, check)
     strange = [d for d in decided if d[0].typed not in model.words.rank]
     texts = sentences(lang)[1]
     wrong = decide(model, slips(texts, model.words, model.most, 2000))
-    missing = sorted((better for _, _, better in decide(model, rare(model.words, 1000, 1))), reverse=True)
+    missing = sorted((better for _, _, better in decide(model, rare(model.words, 1))), reverse=True)
     lowest = max([0.0, missing[int(wanted["rare_words_changed"] * len(missing))],
                   *[better for e, _, better in strange if e.typed == e.right]])  # fmt: skip
     # Surest first: go down as long as enough of the changes are right.

@@ -199,22 +199,31 @@ function frame(svg, { x, y, xTicks, yTicks, xName, yName, xText = String, yText 
 }
 const scale = (from, to, start, end) => Object.assign((v) => start + (v - from) / (to - from) * (end - start), { range: [start, end], back: (p) => from + (p - start) / (end - start) * (to - from) });
 
-const [habits, model] = D.outcomes, first = sum(D.flows.filter((f) => f.path[1] === "Right word first"), (f) => f.count);
-document.getElementById("intro").textContent = `LexiDrift fixes typing mistakes. Counting your habits fixed ${habits.Fixed} of ${D.mistakes} mistakes in our test. A small model that also reads the sentence fixed ${model.Fixed}. These charts show how, and where it still fails.`;
-document.getElementById("scope").innerHTML = `<b>What this does not prove:</b> that it helps real people. All mistakes are made up. The test has ${number(D.mistakes + D.right_words)} words, but only ${D.sentences} different sentences, typed by six made-up people. The gate was also changed twice after we had seen results on this test. A fair answer needs new, real sentences. Tested ${D.tested}, English only.`;
+const [habits, model, careful, always] = D.outcomes, first = sum(D.flows.filter((f) => f.path[1] === "Right word first"), (f) => f.count);
+document.getElementById("intro").textContent = `LexiDrift fixes typing mistakes. Counting your habits fixed ${habits.Fixed} of ${D.mistakes} mistakes in our test. A small model that also reads the sentence fixed ${model.Fixed}. A simple fixer without machine learning fixed ${careful.Fixed}. So these charts do not show that the model is the better choice. They show how it works, and where it fails.`;
+document.getElementById("scope").innerHTML = `<b>What this does not prove:</b> that it helps real people. All mistakes are made up. The test has ${number(D.mistakes + D.right_words)} words, but only ${D.sentences} different sentences, typed by six made-up people. Of the words typed right, only ${D.strange_right} could be changed at all, and all of those are the same word. The gate was also changed twice after we had seen results on this test. A fair answer needs new, real sentences. Model of ${D.tested}, English only. <b>Corrected 2026-12-30:</b> the first version of this page left out the simple fixer.`;
 
 card({
-  title: "The model fixes more, and is wrong more often",
-  text: `What happened to the ${D.mistakes} mistakes. Each way was tested alone. Neither spoiled any of the ${number(D.right_words)} words that were typed right.`,
+  title: "A simple fixer without ML fixes more",
+  text: `What happened to the ${D.mistakes} mistakes. Each way was tested alone. The simple fixer takes the closest common word. Careful: only when it is at most ${D.careful} slips away, chosen on other sentences so that 90% of its changes are right. The other side of it: of ${D.unknown} right words that they were made not to know, the careful one changed ${careful.changed}, the model ${model.changed}. Those were single words from the list of the model, not real names.`,
   legend: ENDS,
-  charts: [{ draw: stacked([["Habits", habits], ["Model", model]], D.mistakes, 54) }],
-  table: () => [["", ...ENDS, "Right words spoiled"], ...D.outcomes.map((o) => [o.name, ...ENDS.map((e) => o[e]), `${o.spoiled} of ${number(D.right_words)}`])],
+  charts: [{ draw: stacked(D.outcomes.map((o) => [o.name, o]), D.mistakes, 44) }],
+  table: () => [["", ...ENDS, "Right words spoiled", "Unknown right words changed"], ...D.outcomes.map((o) => [o.name, ...ENDS.map((e) => o[e]), `${o.spoiled} of ${number(D.right_words)}`, o.changed === undefined ? "not tested" : `${o.changed} of ${D.unknown}`])],
+});
+
+const fresh = (who, i) => D.new.filter((n) => n.who === who)[i], total = (n) => sum(ENDS, (e) => n[e]);
+card({
+  title: "The model is weak on words it was not trained on",
+  text: `Of the mistakes a person had never made before, the model fixed ${fresh("Model", 0).Fixed} of ${total(fresh("Model", 0))}. When the right word is not in its training sentences, it fixed only ${fresh("Model", 1).Fixed} of ${total(fresh("Model", 1))}. The careful simple fixer did better on both.`,
+  legend: ENDS,
+  charts: [0, 1].map((i) => ({ name: fresh("Model", i).name, draw: stacked([["Model", fresh("Model", i)], ["Simple fixer", fresh("Simple fixer, careful", i)]], total(fresh("Model", i)), 44) })),
+  table: () => [["", "Way", ...ENDS], ...D.new.map((n) => [n.name, n.who, ...ENDS.map((e) => n[e])])],
 });
 
 const blocked = sum(D.flows.filter((f) => f.path[1] === "Right word first" && f.path[2] === "Left alone"), (f) => f.count);
 card({
   title: "It often knew the word, but the gate said no",
-  text: `The way of every mistake, from what was typed to what happened. The model put the right word first for ${first} of ${D.mistakes}. The gate held ${blocked} of those back. Real words are only changed for a person who has mixed up the same two before, and this test starts with nobody's past.`,
+  text: `The way of every mistake, from what was typed to what happened. The model put the right word first for ${first} of ${D.mistakes}. The gate held ${blocked} of those back. Real words are only changed for a person who has mixed up the same two before, and this test starts without anyone's past. With what each made-up person had mixed up before, the model fixes ${D.known.fixed}, with ${D.known.wrong} wrong words.`,
   legend: ENDS,
   charts: [{
     draw(svg, width) {
@@ -257,7 +266,7 @@ card({
 
 const [every, real] = D.roc, auc = (r, name) => r.series.find((s) => s.name === name).auc.toFixed(2);
 card({
-  title: "Real words need the sentence",
+  title: "Inside the model: real words need the sentence",
   text: `Can the score tell a mistake from a right word? Up is mistakes caught. Right is right words wrongly suspected. A curve close to the top left corner is good, the dashed line is guessing. This is called a ROC curve. AUC is the area under it: 0.5 is guessing, 1 is perfect. For real words in the wrong place, the sentence alone reaches ${auc(real, "Sentence only")}, the slip alone ${auc(real, "Slip only")}.`,
   legend: ["Whole score", "Sentence only", "Slip only"],
   charts: D.roc.map((r) => ({

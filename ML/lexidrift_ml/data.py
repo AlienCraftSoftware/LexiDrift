@@ -59,10 +59,22 @@ def sentences(lang: str) -> tuple[list[str], list[str], list[str]]:
     return sorted({*learn[cut:], *own} - check - test), sorted(check), sorted(test)
 
 
-def rare(words: Words, how_many: int, part: int) -> list[Example]:
+RARE = (1500, 1000)  # for learning and for checking
+
+
+def rare_pool(words: Words) -> list[str]:
+    return [w for w in words.order[4000:] if len(w) > 3 and sum(map(ord, w)) % 5 == 0]
+
+
+def rare(words: Words, part: int) -> list[Example]:
     """Right words the list is made to forget, to see whether they are left alone. Two parts, for learning and checking."""
-    pool = [w for w in words.order[4000:] if len(w) > 3 and sum(map(ord, w)) % 5 == 0][part::2]
-    return [Example("", w, w, hidden=True) for w in random.Random(part).sample(pool, how_many)]
+    return [Example("", w, w, hidden=True) for w in random.Random(part).sample(rare_pool(words)[part::2], RARE[part])]
+
+
+def rare_unused(words: Words) -> list[Example]:
+    """Those in neither part, for testing."""
+    used = {e.typed for part in (0, 1) for e in rare(words, part)}
+    return [Example("", w, w, hidden=True) for w in rare_pool(words) if w not in used]
 
 
 def slip(word: str, rng: random.Random) -> str:
@@ -107,7 +119,7 @@ class Maker:
     def __init__(self, texts: list[str], words: Words, options: dict, most: int, rng: random.Random):
         self.places = [(t.split(" "), i) for t in texts for i, w in enumerate(t.split(" ")) if bare(w)]
         self.words, self.options, self.most, self.rng = words, options, most, rng
-        self.rare = rare(words, 1500, 0)
+        self.rare = rare(words, 0)
         self.weights = list(accumulate(1 / (rank + 20) for rank in range(len(words.order))))
 
     def one(self) -> Example:
