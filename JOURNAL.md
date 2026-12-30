@@ -2,6 +2,27 @@
 
 Newest entry first.
 
+## 2026-12-30 - First training on Tatoeba: a small gain, early in the training
+
+The test was locked at 01:13 (`ML/texts/fair-lock.json`), then `bert-tiny-tatoeba` was trained for all 40,000 steps. Practice part, 260 real typos:
+
+| | Fixed | Changed to a wrong word |
+|---|---|---|
+| Simple fixer | 89 | 19 |
+| It, and the released model | 86 | 9 |
+| It, and the new one after 40,000 steps | 89 | 10 |
+| It, and the new one after 5,000 steps | 100 | 14 |
+
+After 5,000 steps it is 4.2 in 100 better than the simple fixer (95% range 1.2 to 7.5). That save was picked after looking at this same part, so the
+number is a bit too good. More steps made it worse on real typos, while the loss on made-up mistakes stayed low: it learned our made-up mistakes too
+well. It does badly on the words kept out of training (464 of 839, the simple fixer 728). Likely cause, not shown: those words still
+came by as wrong choices, so it learned that they are never right. Nothing was deployed, and the locked part was not used.
+
+## 2026-12-30 - The repo moved
+
+The owner moved it to <https://github.com/AlienTechSoftware/LexiDrift>. Links, slides, charts and installers use the new address. The old one
+forwards. The maker named in the installers is still "AlienCraft Software".
+
 ## 2026-12-30 - Fairer words for the same results
 
 The owner found "not better yet" and "no gain shown" harsh. The slides, charts and `ML/README.md` now also say what the model does well: about as

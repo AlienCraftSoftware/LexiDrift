@@ -9,7 +9,7 @@
 
     <Icon Id="LexiDrift.ico" SourceFile="$(Root)\docs\brand\logo\icons\app.ico" />
     <Property Id="ARPPRODUCTICON" Value="LexiDrift.ico" />
-    <Property Id="ARPURLINFOABOUT" Value="https://github.com/AlienCraftSoftware/LexiDrift" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/AlienTechSoftware/LexiDrift" />
     <Property Id="ARPNOMODIFY" Value="1" />
 
     <!-- Every open program holds the keyboard file. Without these two, Windows would ask to close them all.
