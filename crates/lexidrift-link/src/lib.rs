@@ -262,7 +262,7 @@ mod tests {
         assert!(ask(&folder, &question("teh"), LONG).is_err(), "nobody there");
         let server = Server::start(&folder, |q| {
             assert_eq!(q.before, "caf\u{e9}\n ");
-            (q.typed != "none").then(|| Answer::sure(q.typed.to_uppercase()))
+            (q.typed != "none").then(|| Answer::Change(q.typed.to_uppercase()))
         })
         .unwrap();
         assert!(Server::start(&folder, |_| None).is_err(), "only one may answer");
@@ -274,7 +274,7 @@ mod tests {
                         let typed = format!("w{i}x{j}");
                         assert_eq!(
                             ask(folder, &question(&typed), LONG).unwrap(),
-                            Some(Answer::sure(typed.to_uppercase()))
+                            Some(Answer::Change(typed.to_uppercase()))
                         );
                     }
                 });
@@ -291,7 +291,7 @@ mod tests {
         let folder = folder("slow");
         let _server = Server::start(&folder, |_| {
             std::thread::sleep(Duration::from_millis(400));
-            Some(Answer::sure("late"))
+            Some(Answer::Change("late".into()))
         })
         .unwrap();
         let started = Instant::now();
@@ -303,7 +303,7 @@ mod tests {
     #[test]
     fn someone_who_says_nothing_or_nonsense_does_not_block_it() {
         let folder = folder("silent");
-        let _server = Server::start(&folder, |_| Some(Answer::sure("the"))).unwrap();
+        let _server = Server::start(&folder, |_| Some(Answer::Change("the".into()))).unwrap();
         // SAFETY: as in `ask`.
         let open = || unsafe {
             let access = GENERIC_READ.0 | GENERIC_WRITE.0;
@@ -319,11 +319,11 @@ mod tests {
             End::new(pipe.unwrap()).unwrap()
         };
         let silent = open();
-        assert_eq!(ask(&folder, &question("teh"), LONG).unwrap(), Some(Answer::sure("the")));
+        assert_eq!(ask(&folder, &question("teh"), LONG).unwrap(), Some(Answer::Change("the".into())));
         drop(silent);
         std::thread::sleep(Duration::from_millis(20));
         let odd = open();
         odd.send("nonsense", LONG).unwrap();
-        assert_eq!(ask(&folder, &question("teh"), LONG).unwrap(), Some(Answer::sure("the")));
+        assert_eq!(ask(&folder, &question("teh"), LONG).unwrap(), Some(Answer::Change("the".into())));
     }
 }

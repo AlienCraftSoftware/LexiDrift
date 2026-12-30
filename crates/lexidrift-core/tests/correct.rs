@@ -287,24 +287,29 @@ fn the_file_reads_back_the_same() {
     assert!(Profile::parse(&json.replacen("\"schema\": 1", "\"schema\": 9", 1)).is_err());
 }
 
-/// Always answers this, and remembers what it was asked. With `?` it is not sure.
+/// Always answers this, and remembers what it was asked. With `?` it only suggests, `-` leaves the word, and
+/// empty means that it cannot tell.
 struct Says(&'static str, std::cell::RefCell<Vec<Question>>);
 
 impl Model for Says {
     fn fix(&self, question: &Question) -> Option<Answer> {
         self.1.borrow_mut().push(question.clone());
-        let word = self.0.trim_end_matches('?');
-        Some(Answer { word: word.to_owned(), sure: word == self.0 })
+        match self.0 {
+            "" => None,
+            "-" => Some(Answer::Leave),
+            word if word.ends_with('?') => Some(Answer::Suggest(word.trim_end_matches('?').into())),
+            word => Some(Answer::Change(word.into())),
+        }
     }
 }
 
 #[test]
-fn the_model_is_asked_last_and_only_about_plain_words() {
+fn the_model_is_asked_after_the_habits_and_only_about_plain_words() {
     let (profile, dictionary) = (profile(), words(REAL));
     let space = |says, before: &str, mode| {
         let model = Says(says, Default::default());
-        let (keyboard, dictionary) = (Some(&profile), &dictionary);
-        let help = Help { lang: "en", keyboard, dictionary, typos: None, model: Some(&model) };
+        let (keyboard, dictionary, typos) = (Some(&profile), &dictionary, Says("", Default::default()));
+        let help = Help { lang: "en", keyboard, dictionary, typos: Some(&typos), model: Some(&model) };
         let done = Live::default().on_space((mode, true), help, before, None);
         (done.act, done.by, model.1.into_inner())
     };
@@ -327,10 +332,10 @@ fn the_model_is_asked_last_and_only_about_plain_words() {
 }
 
 #[test]
-fn common_typos_come_after_the_habits_and_before_the_model() {
+fn the_answer_of_the_model_counts_for_common_typos_too() {
     let (profile, dictionary) = (profile(), words(REAL));
-    let space = |typos, before: &str, mode| {
-        let (typo, model) = (Says("bread", Default::default()), Says("the", Default::default()));
+    let space = |typos, says, before: &str, mode| {
+        let (typo, model) = (Says("bread", Default::default()), Says(says, Default::default()));
         let (keyboard, dictionary) = (Some(&profile), &dictionary);
         let typos = if typos { Some(&typo as &dyn Model) } else { None };
         let help = Help { lang: "en", keyboard, dictionary, typos, model: Some(&model) };
@@ -339,16 +344,20 @@ fn common_typos_come_after_the_habits_and_before_the_model() {
     };
     let fix = |typed, word| Act::Fix(change(typed, word).unwrap());
     let both = KeyboardMode::Both;
-    assert_eq!(space(true, "teh", both), (fix("teh", "the "), Some(By::Habits)));
-    assert_eq!(space(true, "xqz", both), (fix("xqz", "bread "), Some(By::Typos)));
-    assert_eq!(space(false, "xqz", both), (fix("xqz", "the "), Some(By::Model)));
-    let offer = Act::Offer(change("xqz", "bread ").unwrap());
+    let offer = |word| Act::Offer(change("xqz", word).unwrap());
+    assert_eq!(space(true, "bread", "teh", both), (fix("teh", "the "), Some(By::Habits)));
     assert_eq!(
-        space(true, "xqz", KeyboardMode::Learning),
-        (offer, Some(By::Typos)),
-        "it changes nothing itself"
+        space(true, "", "xqz", both),
+        (fix("xqz", "bread "), Some(By::Typos)),
+        "alone when it cannot tell"
     );
-    assert_eq!(space(true, "xqz", KeyboardMode::Off), (Act::Type, None));
+    assert_eq!(space(true, "bread", "xqz", both), (fix("xqz", "bread "), Some(By::Typos)), "they agree");
+    assert_eq!(space(true, "the", "xqz", both), (fix("xqz", "the "), Some(By::Model)));
+    assert_eq!(space(true, "-", "xqz", both), (offer("bread "), Some(By::Typos)), "held back by the model");
+    assert_eq!(space(false, "the", "xqz", both), (fix("xqz", "the "), Some(By::Model)));
+    let learning = space(true, "", "xqz", KeyboardMode::Learning);
+    assert_eq!(learning, (offer("bread "), Some(By::Typos)), "it changes nothing itself");
+    assert_eq!(space(true, "the", "xqz", KeyboardMode::Off), (Act::Type, None));
     let old = KeyboardSettings::read(Some(r#"{"mode":"assistive"}"#));
     assert!(old.fix_typos, "on by default, also for settings from before it was there");
 }

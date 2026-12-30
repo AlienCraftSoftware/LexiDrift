@@ -39,21 +39,18 @@ pub struct Question {
     pub is_word: bool,
 }
 
-/// The word that was probably meant.
+/// What to do with a word.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Answer {
-    pub word: String,
-    /// Sure enough to change it. Otherwise it may only be suggested.
-    pub sure: bool,
+pub enum Answer {
+    /// Sure enough to change it into this.
+    Change(String),
+    /// Only suggest this.
+    Suggest(String),
+    /// Better not touch it.
+    Leave,
 }
 
-impl Answer {
-    pub fn sure(word: impl Into<String>) -> Self {
-        Self { word: word.into(), sure: true }
-    }
-}
-
-/// Knows which word was probably meant. `None` when it has no idea, is not there, or is too slow.
+/// Knows which word was probably meant. `None` when it cannot tell, is not there, or is too slow.
 ///
 /// Both the simple fixer for common typos and the model are one.
 pub trait Model {
@@ -68,7 +65,8 @@ pub struct Help<'a> {
     pub dictionary: &'a dyn Dictionary,
     /// Fixes common typos. The habits come first. `None` when the person turned it off.
     pub typos: Option<&'a dyn Model>,
-    /// Asked last. Only when the person turned it on.
+    /// Only when the person turned it on. It weighs common typos too, so its answer counts, and `typos` is
+    /// only used when it has none.
     pub model: Option<&'a dyn Model>,
 }
 
@@ -185,14 +183,21 @@ impl Live {
             return Space { act: Act::Type, noticed, word, by: None, correction };
         }
         let own = help.keyboard.and_then(|k| self.space(&Corrector::new(k, dictionary), before, after));
-        let ask = |helper, by| {
-            let (change, sure) = self.ask(help, helper?, before, after)?;
-            Some((change, by, sure))
-        };
-        let found = own
-            .map(|change| (change, By::Habits, true))
-            .or_else(|| ask(help.typos, By::Typos))
-            .or_else(|| ask(help.model, By::Model));
+        let ask = |helper: Option<&dyn Model>| self.ask(help, helper?, before, after);
+        let found = own.map(|change| (change, By::Habits, true)).or_else(|| {
+            let Some(said) = ask(help.model) else {
+                let said = ask(help.typos)?;
+                return Some((said.change?, By::Typos, said.sure));
+            };
+            let Some(change) = said.change else {
+                // What the model holds back may still be right, above all for a word it never learned.
+                let typo = ask(help.typos).filter(|_| !said.known)?;
+                return Some((typo.change?, By::Typos, false));
+            };
+            let same = ask(help.typos).is_some_and(|typo| typo.change.as_ref() == Some(&change));
+            let by = if same { By::Typos } else { By::Model };
+            Some((change, by, said.sure))
+        });
         let (act, by) = match found {
             Some((change, by, true)) if mode.fixes() => (Act::Fix(change), Some(by)),
             Some((change, by, _)) if suggest => (Act::Offer(change), Some(by)),
@@ -228,16 +233,10 @@ impl Live {
         self.replace(before, after, |word| corrector.word(word))
     }
 
-    /// The change, and whether it is sure enough to make.
-    fn ask(
-        &self,
-        help: Help,
-        model: &dyn Model,
-        before: &str,
-        after: Option<char>,
-    ) -> Option<(Change, bool)> {
+    /// `None` when it cannot tell.
+    fn ask(&self, help: Help, model: &dyn Model, before: &str, after: Option<char>) -> Option<Said> {
         let (lead, _) = last_word(before);
-        let sure = Cell::new(false);
+        let said = Cell::new(None);
         let change = self.replace(before, after, |word| {
             let core = word.trim_matches(is_punctuation);
             let typed = core.to_lowercase();
@@ -248,14 +247,16 @@ impl Live {
             }
             let known = is_word(help.dictionary, core) || is_word(help.dictionary, &typed);
             let (lang, before) = (help.lang.to_owned(), lead.to_owned());
-            let Answer { word: right, sure: is_sure } =
-                model.fix(&Question { lang, before, typed, is_word: known })?;
-            sure.set(is_sure);
+            let answer = model.fix(&Question { lang, before, typed, is_word: known })?;
+            said.set(Some((matches!(answer, Answer::Change(_)), known)));
+            let (Answer::Change(right) | Answer::Suggest(right)) = answer else {
+                return None;
+            };
             // Two opinions: the word list has to know it too.
             let start = word.find(core).filter(|_| is_word(help.dictionary, &right))?;
             Some(format!("{}{}{}", &word[..start], like(core, &right), &word[start + core.len()..]))
-        })?;
-        Some((change, sure.get()))
+        });
+        said.get().map(|(sure, known)| Said { change, sure, known })
     }
 
     /// A likely spelling for the word before the cursor, only to be offered.
@@ -368,6 +369,15 @@ impl Live {
         }
         Some(ByHand { was_a_word: is_word(dictionary, &typed), before: lead.to_owned(), typed, word })
     }
+}
+
+/// What a [`Model`] said about the word before the cursor.
+struct Said {
+    change: Option<Change>,
+    /// Sure enough to make the change.
+    sure: bool,
+    /// The word list knows what was typed.
+    known: bool,
 }
 
 /// A word the person erased and typed again.

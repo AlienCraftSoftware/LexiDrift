@@ -1,5 +1,6 @@
 """Measures a model: mistakes fixed, and right words spoiled."""
 
+import math
 from dataclasses import asdict, dataclass
 
 import torch
@@ -29,9 +30,14 @@ class Score:
         return asdict(self)
 
 
+COMMON = 0.2001  # how much it counts for the simple fixer that a word is common. The same as in `proof.py`
+
+
 @torch.no_grad()
-def decide(model, examples: list[Example]) -> list[tuple[Example, str, float]]:
-    """For each word: the best other word, and how much better it is than leaving the word alone."""
+def decide(model, examples: list[Example], gate: "Gate | None" = None) -> list[tuple[Example, str, float]]:
+    """For each word: the best other word, and how much better it is than leaving the word alone.
+
+    With a gate that has `together`, the simple fixer and the model choose together for what is no word, as in the app."""
     model.eval()
     for e in examples:
         e.choices = model.words.candidates(e.typed, model.most)
@@ -40,6 +46,11 @@ def decide(model, examples: list[Example]) -> list[tuple[Example, str, float]]:
         batch = examples[start : start + 512]
         for e, scores in zip(batch, model.score(batch).float().tolist(), strict=True):
             other = [(s, w) for s, w in zip(scores[1:], e.choices[1:], strict=False)]
+            if gate and gate.together is not None and (e.typed not in model.words.rank or e.hidden):
+                close = lambda w: -distance(e.typed, w) - COMMON * math.log(model.words.rank[w] + 1)  # noqa: B023, E731
+                both, word = max(((close(w) + gate.share * (s - scores[0]), w) for s, w in other), default=(-1e9, e.typed))
+                decided.append((e, word, both - gate.together + gate.not_a_word))  # so that `lets` compares the right numbers
+                continue
             best, word = max(other, default=(-1e9, e.typed))
             decided.append((e, word, best - scores[0]))
     return decided
@@ -51,6 +62,8 @@ class Gate:
 
     not_a_word: float  # what was typed is not in the list of words
     real_word: float  # it is. Then the person must also have made this swap before
+    together: float | None = None  # not in the list: the gate for the simple fixer and `share` of the model. None: the model alone
+    share: float | None = None
     suggest: float | None = None  # it is, and they have not. Then the app only suggests the other word. None: never
 
     def lets(self, e: Example, word: str, better: float, words, own: Swaps = NONE) -> bool:
@@ -113,4 +126,5 @@ def set_gate(model, check: list[Example], wanted: dict, lang: str) -> Gate:
             break
         if right / n >= wanted["right_changes"]:
             gate = better - 1e-3
-    return Gate(not_a_word=max(gate, lowest), real_word=wanted["real_word"], suggest=wanted.get("suggest"))
+    return Gate(not_a_word=max(gate, lowest), real_word=wanted["real_word"],
+                **{name: wanted.get(name) for name in ("together", "share", "suggest")})  # fmt: skip

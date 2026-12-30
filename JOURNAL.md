@@ -2,6 +2,32 @@
 
 Newest entry first.
 
+## 2026-12-30 - Second locked test, passed: together they do less harm
+
+Until now the simple fixer goes first and the model never checks it. Tried on the practice part: add half of the model's score to the score of the fixer, and let
+both decide together (`ML/lexidrift_ml/proof.py`). Then tested once on new texts, UD English-GUM r2.19, with the rules locked before anything was scored.
+
+| 257 documents, 175,466 right words, 33 misspelled | Fixer first | Together |
+|---|---|---|
+| Right words changed | 87 | 56 |
+| Typos changed to a wrong word | 10 | 6 |
+| **Harm, both added** | 97 | 62 |
+| Misspelled words fixed | 13 | 14 |
+
+- 36% less harm: 35 fewer, 95% range 21 to 51 fewer. The goal was at least a third less, and a range below zero.
+- On the practice part it was 56% less. So practice was too good again, but this time the gain held.
+- It does not prove that as many typos are fixed: 33 are too few. On the practice part it was 90 instead of 88, of 131.
+- In the app since the same day: with ML on, both decide together (`live.rs`, `Answer` is now change, suggest or leave). ML off is as before.
+- The price: for words the model never learned, 386 of 839 slips are fixed instead of 728 (practice part). What is held back is now suggested.
+- The slides and charts in `docs/promos/20261230_2` tell it too: 17 slides, 11 charts.
+- GUM is for testing only: its licence does not allow commercial use.
+
+## 2026-12-30 - Correction: round 1 had seen the kept-out words
+
+The first version of the round 2 charts said that the model got worse on words kept out of training, 381 instead of 573. That was not a fair comparison. Only
+round 2 kept those words out. The model of round 1 trained on single words from the whole list, these included. So the dot of round 1 is gone from that
+line. Whether round 2 got worse there is not known. What stays true: on words it never trained on, the simple fixer is far ahead of the model of round 2.
+
 ## 2026-12-30 - Charts for round 2
 
 `docs/promos/20261230_2/charts/`: ten interactive charts in one file, the first one comparing round 1 and round 2. New measurements, on the practice part:

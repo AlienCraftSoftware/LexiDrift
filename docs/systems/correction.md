@@ -26,7 +26,7 @@ It is a loop: what you fix teaches it what to fix next time.
 | Block | What happens | Code in `crates/lexidrift-core/src` |
 |---|---|---|
 | Input | The word before the cursor, when you press Space | `live.rs` |
-| Candidates | First your own mistakes, then your letter habits, such as `d` for `b`. Then [common typos](#common-typos). Last [the model](model.md), if you turned it on | `correct.rs`, `live.rs`, and `typos.rs` in `crates/lexidrift-model/src` |
+| Candidates | First your own mistakes, then your letter habits, such as `d` for `b`. Then [common typos](#common-typos). If you turned on [the model](model.md), it decides on those together with the sentence | `correct.rs`, `live.rs`, and `typos.rs` in `crates/lexidrift-model/src` |
 | Safety gate | Stops everything that is not sure enough. See below | `correct.rs`, `live.rs` |
 | Output | The word is fixed, a spelling is suggested, or nothing happens | `live.rs` |
 | Collection | Your practice rounds, and words you went back to and fixed | `record.rs`, `live.rs` |
@@ -59,6 +59,7 @@ at the sentence, and it uses no machine learning. On by default; the switch is i
 - Both the word list of LexiDrift and the one of your computer must know the new word.
 - Words such as `dont` and `im` get their apostrophe back: `don't`, `I'm`.
 - Backspace right after it brings your word back.
+- With [the model](model.md#5-the-gate) on, the two decide together. That makes fewer wrong changes. What they hold back is still suggested.
 
 In the [fair test](../../ML/README.md) it fixed 162 of 497 typos of real people and made another wrong word of 26. It also changed
 139 of 113,591 right words, about 1 in 800: rare words that the lists do not know. Short forms such as `dont` were added later.

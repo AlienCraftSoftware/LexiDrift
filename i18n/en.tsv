@@ -267,7 +267,7 @@
 @id	model.habits	Without ML
 @id	model.habits_about	Uses your habits, and the switch above.
 @id	model.ml	My habits + ML (trial)
-@id	model.ml_about	Also suggests another word when a real one looks wrong in the sentence, such as "than" for "then". About 1 in 3 is right.
+@id	model.ml_about	Checks each typo fix against the sentence, so fewer go wrong. Also suggests another word when a real one looks wrong there, such as "than" for "then". About 1 in 3 is right.
 @id	model.more	ML is machine learning: a small model on this computer. English only. It works while LexiDrift is open, also when it is only by the clock.
 @id	model.failed	The model could not start: {details}
 @id	model.sentences	Words around a correction

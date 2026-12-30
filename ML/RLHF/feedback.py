@@ -45,7 +45,7 @@ def make_up(model, gate: Gate, lang: str, person: str, data: Path) -> int:
     theirs = [r for r in rows(lang) if r["person"] == person and r["part"] == "learn" and r["meant"] not in check]
     typed = examples(theirs, after=0)
     lines = []
-    for e, word, better in decide(model, typed):
+    for e, word, better in decide(model, typed, gate):
         after = word if gate.lets(e, word, better, model.words) else e.typed
         if after != e.right:
             refused = after if after != e.typed else None

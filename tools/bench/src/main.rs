@@ -2,7 +2,7 @@
 //! without `--release` the times mean nothing.
 
 use lexidrift_core::feedback::Swaps;
-use lexidrift_core::live::Question;
+use lexidrift_core::live::{Answer, Question};
 use lexidrift_model::Model;
 use std::path::Path;
 use std::sync::Arc;
@@ -45,8 +45,10 @@ fn main() -> Done<()> {
     let (mut mistakes, mut fixed, mut wrong, mut right, mut spoiled) = (0, 0, 0, 0, 0);
     for case in &cases {
         let typed = &case.question.typed;
-        let after =
-            model.fix(&case.question, &none).filter(|a| a.sure).map_or_else(|| typed.clone(), |a| a.word);
+        let after = match model.fix(&case.question, &none) {
+            Some(Answer::Change(word)) => word,
+            _ => typed.clone(),
+        };
         if *typed == case.meant {
             right += 1;
             spoiled += u32::from(after != case.meant);

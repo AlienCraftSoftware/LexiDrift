@@ -33,7 +33,7 @@ def swaps(found: list[Example]) -> Swaps:
 
 
 def measure(model, gate: Gate, held: list[Example], check: list[Example], own: Swaps) -> tuple[Score, Score]:
-    return score(model, decide(model, held), gate, own), score(model, decide(model, check), gate)
+    return score(model, decide(model, held, gate), gate, own), score(model, decide(model, check, gate), gate)
 
 
 def better(old: tuple[Score, Score], new: tuple[Score, Score]) -> bool:

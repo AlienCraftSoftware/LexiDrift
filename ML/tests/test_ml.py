@@ -12,7 +12,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from lexidrift_ml import deploy, fair, places, texts, train  # noqa: E402
+from lexidrift_ml import deploy, evaluate, fair, places, proof, texts, train  # noqa: E402
 from lexidrift_ml.data import Example, Maker, examples, rare, rare_unused, rows, sentences  # noqa: E402
 from lexidrift_ml.evaluate import Gate, nearest, score  # noqa: E402
 from lexidrift_ml.model import load, new, save  # noqa: E402
@@ -293,6 +293,29 @@ def test_slips_come_from_practice_texts_only():
 
 def test_the_rules_are_still_the_locked_ones():
     assert json.loads(fair.LOCK.read_text("utf-8"))["rules"] == fair.rules()
+
+
+def test_the_second_test_is_still_the_locked_one():
+    locked = json.loads(proof.LOCK.read_text("utf-8"))["rules"]
+    assert {n: h for n, h in proof.rules("").items() if n != "model"} == {n: h for n, h in locked.items() if n != "model"}
+
+
+def test_harm_is_a_right_word_changed_or_a_typo_made_worse():
+    case = lambda typed, right: fair.Case("", typed, right, choices=(typed, "the", "ten"))  # noqa: E731
+    some, given = [case("teh", "the"), case("teh", "ten"), case("tehran", "tehran"), case("teh", "the")], np.array([2.0, 1.0])
+    assert proof.changed([given] * 3 + [given - 9], some, 0).tolist() == [1, -1, -1, 0]
+
+
+def test_the_app_decides_as_in_the_second_test(model):
+    about = deploy.read(RELEASED)[1]
+    assert (about.together, about.share) == (proof.TOGETHER, proof.HALF)
+    assert json.loads(proof.LOCK.read_text("utf-8"))["rules"]["model"] == places.sha256(RELEASED / "model.safetensors")
+    asked = [Example("I got a letter ", "frmo", "from"), Example("", "pilates", "pilates"), Example("see ", "teh", "the")]
+    some = [fair.Case(e.before, e.typed, e.right, choices=model.words.candidates(e.typed, model.most)) for e in asked]
+    both = [f + proof.HALF * m for f, m in zip(fair.close(some, model.words, proof.TRUST), fair.asked(model, some), strict=True)]
+    decided = evaluate.decide(model, asked, about)
+    assert [better > about.not_a_word for *_, better in decided] == [b.max() > proof.TOGETHER for b in both]
+    assert [word for _, word, _ in decided] == [c.choices[1 + int(b.argmax())] for c, b in zip(some, both, strict=True)]
 
 
 def test_no_option_hides_which_command_was_asked_for():

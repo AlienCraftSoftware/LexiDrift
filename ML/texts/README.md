@@ -10,7 +10,10 @@ downloads what [sources.toml](sources.toml) names into `data/download`, and stop
 | `tatoeba` | Everyday sentences from [Tatoeba](https://tatoeba.org/en/downloads), file of 2026-12-26 | Training | 2,044,152 | [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/) |
 | `ewt` | [English Web Treebank](https://github.com/UniversalDependencies/UD_English-EWT) r2.19: blogs, forums, emails, reviews, answers | Testing | 16,622 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
-Both licences ask to name the source: use the `credit` line. 149 of the treebank's sentences are in Tatoeba too, not counting capitals and signs,
+A third one, `gum`, stands in [proof-sources.toml](proof-sources.toml): [English GUM](https://github.com/UniversalDependencies/UD_English-GUM) r2.19, letters, talks, news,
+fiction and more, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Not for commercial use, so **only for testing**.
+
+All licences ask to name the source: use the `credit` line. 149 of the treebank's sentences are in Tatoeba too, not counting capitals and signs,
 so leave those out of a test.
 
 > [!WARNING]

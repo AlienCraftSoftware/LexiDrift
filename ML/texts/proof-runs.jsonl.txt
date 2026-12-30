@@ -1,0 +1,2 @@
+{"started": "2026-12-30T09:58:55", "model": "d4e4f3690da7c9d67e61eb45c723ada79e5ef9431759aba7cf20277d56886ae9"}
+{"documents": 257, "ways": {"rule first": {"misspelled": 33, "fixed": 13, "to a wrong word": 10, "right words": 175466, "right words changed": 87}, "together": {"misspelled": 33, "fixed": 14, "to a wrong word": 6, "right words": 175466, "right words changed": 56}}, "harm": [97, 62], "difference": -35, "range": [-51.0, -21.0], "passed": true}

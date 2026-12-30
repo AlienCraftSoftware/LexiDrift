@@ -24,6 +24,8 @@ def main() -> int:
     fair.add_argument("--after", type=int, help="the checkpoint after this many steps")
     fair.add_argument("--lock", action="store_true", help="fix the test and its rules, before training")
     fair.add_argument("--final", action="store_true", help="the locked part. Meant for one time: every run is written down")
+    proof = steps.add_parser("proof", help="the second locked test: do the simple fixer and the model together do less harm?")
+    proof.add_argument("--lock", action="store_true", help="fix the test, its rules and the model, before the one run")
     steps.add_parser("bench", help="measure how fast training and asking are, on the graphics card and the processor")
     deploy = steps.add_parser("deploy", help="put the newest checkpoint into the app, if it is better")
     deploy.add_argument("--after", type=int, help="the checkpoint after this many steps, not the newest")
@@ -59,6 +61,9 @@ def main() -> int:
         case "texts":
             for name in texts.sources():
                 print(f"Ready in {texts.get(name)}")
+            from lexidrift_ml.proof import SOURCES
+
+            print(f"Ready in {texts.get('gum', SOURCES)}")
         case "train":
             training(recipe, again=choice.again)
         case "eval":
@@ -83,6 +88,12 @@ def main() -> int:
             else:
                 run = comparing.final if choice.final else comparing.compare
                 print(comparing.show(run(comparing.fast(model), *([places.sha256(weights)] if choice.final else []))))
+        case "proof":
+            from lexidrift_ml import proof as proving
+            from lexidrift_ml.fair import fast
+
+            model, weights = deploying.opened(places.RELEASED)[0], places.sha256(places.RELEASED / "model.safetensors")
+            print(proving.lock(model.words, weights) if choice.lock else proving.final(fast(model), weights))
         case "bench":
             from lexidrift_ml.bench import bench
 

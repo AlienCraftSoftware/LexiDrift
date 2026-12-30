@@ -86,10 +86,23 @@ training and used once, on 2026-12-30:
 | Simple fixer | 162 | 26 | 139 |
 | It, and BERT-Mini | 169 | 19 | 145 |
 
-**So it is not shown that the model fixes more:** 1.4 in 100, and the 95% range is -1.4 to 4.5. That is why the app fixes common typos with the simple
-fixer, and ML stays off by default. The model does find some real words in the wrong place, which the simple fixer never does: 16 of 248.
+**So it is not shown that the model fixes more:** 1.4 in 100, and the 95% range is -1.4 to 4.5. That is why ML
+stays off by default, and common typos are fixed without it. The model does find some real words in the wrong place, which the simple fixer never does: 16 of 248.
 It is too often wrong to change those by itself, so the app only [suggests](../docs/systems/model.md#5-the-gate) them. This simple fixer is stronger than the one above,
 because it also uses how common a word is. Needs Rust and an English word list on the computer, like the app.
+
+**Deciding together does less harm.** A second locked test, on new texts, was run once on 2026-12-30 (`python ML/lexi.py proof`). The fixer and the model decide
+together, instead of the fixer first. Harm is a right word that is changed, or a typo that becomes another wrong word:
+
+| 175,466 right words and 33 misspelled ones | Harm | Misspelled words fixed |
+|---|---|---|
+| Fixer first, as in the app with ML off | 97 | 13 |
+| Together, as in the app with ML on | 62 | 14 |
+
+That is 36% less: 35 fewer, 95% range 21 to 51. Whether as many typos are fixed is not shown: 33 are too few.
+
+The weak spot is still a word that the model never learned: of 839 such slips in the practice part, 386 are fixed together, and 728 by the fixer alone. The app suggests
+what is held back.
 
 How fast it is: [benchmarks](../docs/systems/benchmarks.md).
 

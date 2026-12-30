@@ -6,7 +6,7 @@ use lexidrift_core::live::{Answer, Model, Question};
 use std::sync::LazyLock;
 
 /// How much it counts how common a word is.
-const COMMON: f64 = 0.2001;
+pub(crate) const COMMON: f64 = 0.2001;
 /// A word that is further away than this is not sure enough.
 const FURTHEST: f64 = 2.883;
 const CHOICES: usize = 12;
@@ -65,9 +65,13 @@ impl Model for CommonTypos {
         if question.lang != "en" || question.is_word || !typed.bytes().all(|b| b.is_ascii_lowercase()) {
             return None;
         }
-        let short = SHORT_FORMS.iter().find(|form| form.to_lowercase().replace('\'', "") == typed);
-        short.map(|form| (*form).to_owned()).or_else(|| SHARED.closest(typed)).map(Answer::sure)
+        short_form(typed).map(str::to_owned).or_else(|| SHARED.closest(typed)).map(Answer::Change)
     }
+}
+
+/// `don't` for `dont`.
+pub(crate) fn short_form(typed: &str) -> Option<&'static str> {
+    SHORT_FORMS.into_iter().find(|form| form.to_lowercase().replace('\'', "") == typed)
 }
 
 impl Typos {
@@ -89,7 +93,10 @@ mod tests {
 
     fn fix(lang: &str, typed: &str, is_word: bool) -> Option<String> {
         let question = Question { lang: lang.into(), before: String::new(), typed: typed.into(), is_word };
-        CommonTypos.fix(&question).map(|answer| answer.word)
+        match CommonTypos.fix(&question)? {
+            Answer::Change(word) => Some(word),
+            other => panic!("{other:?}"),
+        }
     }
 
     #[test]

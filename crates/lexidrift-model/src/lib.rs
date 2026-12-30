@@ -26,6 +26,7 @@ use serde::Deserialize;
 use std::fs;
 use std::path::Path;
 pub use typos::CommonTypos;
+use typos::{COMMON, short_form};
 use weights::Weights;
 use words::Words;
 
@@ -52,7 +53,12 @@ struct Shape {
 /// How much better another word must be before anything is changed.
 #[derive(Deserialize)]
 struct Gate {
+    /// Without `together`.
     not_a_word: f32,
+    /// The gate when the closeness of a word counts too, as for [`CommonTypos`], and this share of the score of
+    /// the model. Not every model has these two.
+    together: Option<f64>,
+    share: Option<f64>,
     /// When the person made this swap before.
     real_word: f32,
     /// For any other real word: only suggest the better one. Not every model has this.
@@ -107,28 +113,46 @@ impl Model {
         Ok(Self { words: Words::new(&vocab), pieces: Pieces::new(&vocab)?, network, about })
     }
 
-    /// The word that was probably meant, in small letters. `None` leaves it alone, which is also the answer
-    /// when it is not sure. `own` are the words this person has typed for each other before.
+    /// What to do with the word. `None` when it cannot tell, such as for another language. `own` are the words this person has typed for each other before.
     pub fn fix(&self, question: &Question, own: &Swaps) -> Option<Answer> {
         let typed = question.typed.as_str();
         let plain = !typed.is_empty() && typed.bytes().all(|b| b.is_ascii_lowercase());
         if question.lang != self.about.lang || !plain {
             return None;
         }
-        let choices = self.words.candidates(typed, self.about.model.candidates);
-        let scores = self.scores(&question.before, typed, &choices);
-        let (word, best) = choices.iter().zip(&scores).skip(1).max_by(|a, b| a.1.total_cmp(b.1))?;
-        let better = best - scores[0];
-        let gate = &self.about.gate;
         // A real word can only be wrong in its sentence, and that is easy to misjudge.
         let real = question.is_word || self.words.has(typed);
+        if let Some(form) = short_form(typed).filter(|_| !real) {
+            return Some(Answer::Change(form.to_owned()));
+        }
+        let choices = self.words.candidates(typed, self.about.model.candidates);
+        if choices.len() < 2 {
+            return Some(Answer::Leave);
+        }
+        let scores = self.scores(&question.before, typed, &choices);
+        let gate = &self.about.gate;
+        if let (Some(together), Some(share), false) = (gate.together, gate.share, real) {
+            let score = |(word, score): (&&str, &f32)| {
+                share * f64::from(score - scores[0]) - self.words.distance(typed, word, COMMON)
+            };
+            let all = choices.iter().zip(&scores).skip(1);
+            let (word, best) = all.map(|one| (one.0, score(one))).max_by(|a, b| a.1.total_cmp(&b.1))?;
+            let sure = best > together;
+            return Some(if sure { Answer::Change((*word).to_owned()) } else { Answer::Leave });
+        }
+        let (word, best) = choices.iter().zip(&scores).skip(1).max_by(|a, b| a.1.total_cmp(b.1))?;
+        let better = best - scores[0];
         let sure = if real {
             own.contains(&(typed.to_owned(), (*word).to_owned())) && better > gate.real_word
         } else {
             better > gate.not_a_word
         };
         let maybe = real && gate.suggest.is_some_and(|enough| better > enough);
-        (sure || maybe).then(|| Answer { word: (*word).to_owned(), sure })
+        Some(match (*word).to_owned() {
+            word if sure => Answer::Change(word),
+            word if maybe => Answer::Suggest(word),
+            _ => Answer::Leave,
+        })
     }
 
     /// One score for each choice. The first choice is what was typed.
@@ -186,27 +210,43 @@ mod tests {
             is_word,
         };
         let none = Swaps::new();
-        assert_eq!(model.fix(&ask("I got a letter ", "frmo", false), &none), Some(Answer::sure("from")));
+        assert_eq!(
+            model.fix(&ask("I got a letter ", "frmo", false), &none),
+            Some(Answer::Change("from".into()))
+        );
         let only_suggested = |typed: &str, real| {
-            model.fix(&ask("I got a letter ", typed, real), &none).is_none_or(|answer| !answer.sure)
+            model
+                .fix(&ask("I got a letter ", typed, real), &none)
+                .is_none_or(|answer| !matches!(answer, Answer::Change(_)))
         };
         assert!(only_suggested("frmo", true), "the computer knows it");
         assert!(only_suggested("form", true));
         let own = Swaps::from([("form".to_owned(), "from".to_owned())]);
-        assert_eq!(model.fix(&ask("I got a letter ", "form", true), &own), Some(Answer::sure("from")));
-        assert_eq!(model.fix(&ask("Please fill in the ", "form", true), &own), None, "right here");
+        assert_eq!(
+            model.fix(&ask("I got a letter ", "form", true), &own),
+            Some(Answer::Change("from".into()))
+        );
+        assert_eq!(
+            model.fix(&ask("Please fill in the ", "form", true), &own),
+            Some(Answer::Leave),
+            "right here"
+        );
         let arabic = Question { lang: "ar".into(), ..ask("", "teh", false) };
         assert_eq!(model.fix(&arabic, &none), None);
-        for odd in ["", "don't", "x1", "\u{645}", &"a".repeat(80)] {
+        for odd in ["", "don't", "x1", "\u{645}"] {
             assert_eq!(model.fix(&ask("", odd, false), &none), None, "{odd}");
         }
-        let than = Answer { word: "than".into(), sure: false };
+        assert_eq!(model.fix(&ask("", &"a".repeat(80), false), &none), Some(Answer::Leave));
+        let than = Answer::Suggest("than".into());
         assert_eq!(
             model.fix(&ask("My brother is taller ", "then", true), &none),
             Some(than),
             "only suggested"
         );
-        assert_eq!(model.fix(&ask("We ate and ", "then", true), &none), None);
+        assert_eq!(model.fix(&ask("We ate and ", "then", true), &none), Some(Answer::Leave));
+        assert_eq!(model.fix(&ask("I ", "dont", false), &none), Some(Answer::Change("don't".into())));
+        // The simple fixer alone makes `plates` of this one.
+        assert_eq!(model.fix(&ask("She teaches ", "pilates", false), &none), Some(Answer::Leave));
         let long = "every word before this one, and \u{4f60}\u{e9} \u{1f600} ".repeat(40);
         let _ = model.fix(&ask(&long, "teh", false), &none);
     }

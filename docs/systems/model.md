@@ -92,8 +92,15 @@ The sentence is read **once** for all 12 candidates. That is why it is fast.
 
 | What was typed | It is changed when |
 |---|---|
-| Not a word | `better` is over 3.34 |
+| Not a word | [Common typos](correction.md#common-typos) and the model decide together: closeness + half of `better` is over -1.411 |
 | A real word, to the computer or to the model | `better` is over 1.0, **and** this person typed it for that same word at least twice before |
+
+Closeness is what common typos use too: 0 or less, and lower for more slips and for rarer words. In a locked test, on 257 new texts, this made 62 harmful
+changes instead of the 97 of common typos alone. See [the results](../../ML/README.md#on-mistakes-of-real-people). Words such as `dont` get their apostrophe back without the
+model.
+
+It has a price: when the word you meant is one that the model never learned, it is fixed less often. In our practice test with such words, 386 of 839 instead of 728.
+So what common typos would have changed is then still **suggested**.
 
 Any other real word is never changed. When `better` is over 6.26, the other word is **suggested**, such as `than` for `then`, and Tab takes
 it. In texts of real people about 1 in 3 of these suggestions was right: 14 of 40, in 59,334 words with 129 such mistakes. So it
@@ -110,15 +117,15 @@ sequenceDiagram
     participant K as Keyboard
     participant A as LexiDrift app
     P->>K: Space after "teh"
-    K->>K: One of your habits, or a common typo? Then fix it, done
+    K->>K: One of your habits? Then fix it, done
     K->>A: The words before, and "teh"
     A->>A: Model, about 4 ms
-    A-->>K: "the", or nothing
+    A-->>K: Change it to "the", suggest it, or leave it
     K-->>P: "the "
 ```
 
 - The model is loaded **once**, in the app, not in every program you type in. The app has to be open, also when it is only by
-  the clock. When it is closed or needs more than 40 ms, your habits still work and nothing waits.
+  the clock. When it is closed or needs more than 40 ms, your habits and common typos still work and nothing waits.
 - They talk over a named pipe. Other computers cannot reach it, and the keyboard checks that the other end belongs to the
   same sign-in. Nothing that passes is saved.
 - Assistive and Both fix with it. Learning only suggests it, when **Suggest** is on.
@@ -141,4 +148,4 @@ candidates and scores from Python. A Rust test compares them and fails when one 
 ## What it cannot do
 
 - Only English. Names and rare words are mostly left alone, not always.
-- On typos of real people it fixes hardly more than the simple fixer. See [the results](../../ML/README.md#results).
+- On typos of real people it is not shown to fix more than common typos alone. What it does is make fewer wrong changes. See [the results](../../ML/README.md#results).

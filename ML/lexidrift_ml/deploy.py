@@ -34,7 +34,7 @@ def today(lang: str) -> Score:
 def tested(model, gate: Gate, lang: str, person: str | None = None, own: Swaps = NONE) -> Score:
     """On the test part, of everyone or of one made-up person."""
     test = [r for r in rows(lang) if r["part"] == "test" and person in (None, r["person"])]
-    return score(model, decide(model, examples(test, after=0)), gate, own)
+    return score(model, decide(model, examples(test, after=0), gate), gate, own)
 
 
 def simple(model, wanted: dict, lang: str) -> Score:

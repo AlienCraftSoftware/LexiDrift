@@ -21,15 +21,17 @@ credit = "Sentences from Tatoeba (tatoeba.org) and its contributors, CC BY 2.0 F
 [gate]
 not_a_word = 3.340263771057129
 real_word = 1.0
+together = -1.411
+share = 0.5
 suggest = 6.26
 
 [test]
 mistakes = 368
-fixed = 220
-wrong = 19
+fixed = 232
+wrong = 24
 right_words = 2728
 spoiled = 0
-milliseconds = 26.4
+milliseconds = 22.0
 
 [files]
 "model.safetensors" = "d4e4f3690da7c9d67e61eb45c723ada79e5ef9431759aba7cf20277d56886ae9"
