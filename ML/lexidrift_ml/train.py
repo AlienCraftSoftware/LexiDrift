@@ -9,7 +9,7 @@ import torch
 from .data import Example, Maker, examples, rows, sentences
 from .download import base
 from .evaluate import decide, score, set_gate
-from .fair import bare_text, kept_out, training
+from .fair import PRACTICE, bare_text, edit, kept_out, part, share, training, treebank
 from .model import new, save
 from .places import CHECKPOINTS
 from .ways import WAYS
@@ -39,6 +39,17 @@ def learning(recipe: dict, words) -> tuple[list[str], set[str]]:
     return own + random.Random(recipe["train"]["seed"]).sample(found, wanted["sentences"]), out
 
 
+def taught(document: str) -> bool:
+    """Half of the practice texts may give slips to learn from. The other half shows whether that helps on new ones."""
+    return part(document) == PRACTICE and share(f"slips {document}") < 0.5
+
+
+def real_slips(recipe: dict) -> list[tuple[str, str, str]]:
+    if not recipe["data"].get("real_slips"):
+        return []
+    return [e for c in treebank() if c.typed != c.right and taught(c.document) and (e := edit(c.typed, c.right))]
+
+
 def train(recipe: dict, again: bool = False, steps: int | None = None) -> None:
     options, folder = recipe["train"], CHECKPOINTS / recipe["name"]
     folder.mkdir(parents=True, exist_ok=True)
@@ -49,7 +60,7 @@ def train(recipe: dict, again: bool = False, steps: int | None = None) -> None:
     slower = torch.optim.lr_scheduler.LambdaLR(learner, lambda s: min((s + 1) / 100, 1 - 0.95 * min(s / steps, 1)))
     texts, out = learning(recipe, model.words)
     print(f"learning from {len(texts)} sentences")
-    maker = Maker(texts, model.words, recipe["data"], model.most, random.Random(options["seed"]), out)
+    maker = Maker(texts, model.words, recipe["data"], model.most, random.Random(options["seed"]), out, real_slips(recipe))
     done = 0
     if last.is_file() and not again:
         saved = torch.load(last, map_location=device(), weights_only=False)

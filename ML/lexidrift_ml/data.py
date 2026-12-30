@@ -116,8 +116,11 @@ def slips(texts: list[str], words: Words, most: int, how_many: int) -> list[Exam
 class Maker:
     """Makes an endless stream of examples."""
 
-    def __init__(self, texts: list[str], words: Words, options: dict, most: int, rng: random.Random, out: set[str] = frozenset()):
-        """`out`: words that may never be the right answer. The texts must not have them either."""
+    def __init__(self, texts: list[str], words: Words, options: dict, most: int, rng: random.Random,
+                 out: set[str] = frozenset(), real: list[tuple[str, str, str]] = ()):  # fmt: skip
+        """`out`: words that may never be the right answer. The texts must not have them either.
+        `real`: slips of real people, as `fair.edit` gives them. The recipe says how often one of them is used."""
+        self.out, self.real = out if options.get("kept_out_not_offered") else frozenset(), real
         self.places = [(split, i) for split in (t.split(" ") for t in texts) for i, w in enumerate(split) if bare(w)]
         self.words, self.options, self.most, self.rng = words, options, most, rng
         self.rare = [e for e in rare(words, 0) if e.right not in out]
@@ -126,8 +129,18 @@ class Maker:
     def one(self) -> Example:
         while True:
             example = self._try()
+            if self.out:  # else the model learns that these words are always wrong
+                example.choices = tuple(w for w in example.choices if w == example.typed or w not in self.out)
             if example.right in example.choices:
                 return example
+
+    def _slip(self, right: str) -> str:
+        if self.real and self.rng.random() < self.options["real_slips"]:
+            fits = [(i, m, t) for b, m, t in self.real for i in range(1, len(right) + 1) if right[i - 1] == b and right.startswith(m, i)]
+            if fits:
+                i, meant, typed = self.rng.choice(fits)
+                return right[:i] + typed + right[i + len(meant) :]
+        return slip(right, self.rng)
 
     def _try(self) -> Example:
         rng, options = self.rng, self.options
@@ -150,6 +163,6 @@ class Maker:
             if before and real and rng.random() < options["mixed_up"]:
                 typed = rng.choice(real)
             else:
-                typed = slip(right, rng)
+                typed = self._slip(right)
                 typed = slip(typed, rng) if len(right) > 6 and rng.random() < 0.15 else typed
         return Example(before, typed, right, after, choices=self.words.candidates(typed, self.most))

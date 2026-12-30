@@ -1,0 +1,50 @@
+# The same as bert-tiny-tatoeba-2, with a base model that is about 2.5 times as big.
+name = "bert-mini-tatoeba"
+lang = "en"
+
+[base]
+from = "google/bert_uncased_L-4_H-256_A-4"
+revision = "387825ce42dbb39b87911cdf8e383ee3b25184f8"
+licence = "Apache-2.0"
+folder = "bert-mini"
+
+[base.files] # name = SHA-256
+"config.json" = "61716a972c73e9cc1d6f1165e27e577c1f4012a3cc480e431f427a78d5071ece"
+"vocab.txt" = "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+"pytorch_model.bin" = "01671831dfec6818302153919efbfd6ee4ad91dd9fba7f3649bdd6cb7b0f16e4"
+
+[model]
+shape = "fill_the_gap" # one of SHAPES in lexidrift_ml/model.py
+pieces = 48            # the most word pieces it reads
+candidates = 12        # the most words it chooses from
+
+[train]
+way = "right_word" # one of WAYS in lexidrift_ml/ways.py
+steps = 10000
+batch = 128
+rate = 1e-4
+seed = 1
+save_every = 1000
+
+[data]
+real_slips = 0.5             # how often a slip is one that a real person made, from half of the practice texts
+kept_out_not_offered = true  # the words kept out for the fair test are not shown as wrong choices either
+texts = "tatoeba"    # from ML/texts/sources.toml. First run: python ML/lexi.py texts
+sentences = 100000  # as many of them, drawn with the seed. Our own sentences are added
+wrong = 0.5       # how often the word is typed wrong
+mixed_up = 0.25   # of those: how often it is another real word
+alone = 0.35      # how often a word comes without a sentence
+word_after = 0.3  # how often it also sees the next word
+rare = 0.1        # how often the word is right, but not in the list of words
+
+[gate] # how much better another word must be. Set after training, on sentences the model has not seen
+right_changes = 0.9       # at least this share of the changed words must become the right word
+real_word = 1.0           # for a real word, and only when the person has made that swap before
+rare_words_changed = 0.01 # at most this share of right words that are not in the list
+
+[refine] # learning from corrections, see RLHF/README.md
+way = "right_not_refused"
+steps = 300
+rate = 3e-5
+general = 0.5     # how much of each batch is ordinary training data, so that it does not forget
+fewest = 20       # corrections needed before it starts

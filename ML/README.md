@@ -30,8 +30,9 @@ model from it is released.
     python ML/lexi.py --recipe bert-tiny-tatoeba train
     python ML/lexi.py --recipe bert-tiny-tatoeba fair --checkpoint
 
-It takes about 20 minutes on a large graphics card. It never learns from a sentence that sets a gate or is in a test, nor the 2,205
-words that `fair` keeps out.
+`fair --all` compares every checkpoint, `--after 5000` takes one. `bert-tiny-tatoeba-2` trains shorter, and copies slips of real people from half of
+the practice texts. The first recipe takes about 16 minutes on a large graphics card, the second 5. `bert-mini-tatoeba` is the same as the second with a
+larger base model, and takes 6. None of them learns from a sentence that sets a gate or is in a test, nor from the 2,205 words that `fair` keeps out.
 
 After `deploy`, build the app again and run `cargo test -p lexidrift-model`: it checks that Rust gives the same answers.
 

@@ -20,6 +20,8 @@ def main() -> int:
     steps.add_parser("eval", help="test the deployed model")
     fair = steps.add_parser("fair", help="compare the deployed model with a simple fixer on mistakes of real people")
     fair.add_argument("--checkpoint", action="store_true", help="the newest checkpoint of the recipe, not the deployed model")
+    fair.add_argument("--all", action="store_true", help="every checkpoint of the recipe, to see when to stop training")
+    fair.add_argument("--after", type=int, help="the checkpoint after this many steps")
     fair.add_argument("--lock", action="store_true", help="fix the test and its rules, before training")
     fair.add_argument("--final", action="store_true", help="the locked part. Meant for one time: every run is written down")
     steps.add_parser("bench", help="measure how fast training and asking are, on the graphics card and the processor")
@@ -60,13 +62,19 @@ def main() -> int:
             print(f"without a model: {deploying.today(about['lang'])}")
             print(f"simple fixer:    {deploying.simple(model, recipe['gate'], about['lang'])}")
             print(f"with the model:  {deploying.tested(model, gate, about['lang'])}")
+        case "fair" if choice.all:
+            from lexidrift_ml.choose import choose, show
+
+            print("\n" + show(choose(recipe)[0]))
         case "fair":
             from lexidrift_ml import fair as comparing
             from lexidrift_ml.download import base
             from lexidrift_ml.model import load
 
-            weights = newest(recipe) if choice.checkpoint else places.RELEASED / "model.safetensors"
-            model = load(recipe, base(recipe), weights) if choice.checkpoint else deploying.opened(places.RELEASED)[0]
+            own = choice.checkpoint or choice.after
+            saved = places.CHECKPOINTS / recipe["name"] / f"step-{choice.after}.safetensors" if choice.after else None
+            weights = saved or (newest(recipe) if own else places.RELEASED / "model.safetensors")
+            model = load(recipe, base(recipe), weights) if own else deploying.opened(places.RELEASED)[0]
             if choice.lock:
                 print(comparing.lock(model.words))
             else:
@@ -96,6 +104,8 @@ def main() -> int:
                     own = refine.swaps(feedback.read(choice.data, model.words, model.most, about["lang"]))
                     result = deploying.tested(model, gate, about["lang"], choice.person, own)
                     print(f"test sentences of {choice.person}, {name}: {result}")
+        case other:
+            raise SystemExit(f"{other} does nothing.")
     return 0
 
 

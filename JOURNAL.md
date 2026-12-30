@@ -2,6 +2,64 @@
 
 Newest entry first.
 
+## 2026-12-30 - The locked test: most of the gain did not hold
+
+Run once, at 07:52, with the save named below. 497 real typos and 113,591 right words from texts not used before. The run is in
+`ML/texts/fair-runs.jsonl.txt`.
+
+| | Simple fixer | It, and BERT-Mini | Difference in 100 (95% range) |
+|---|---|---|---|
+| Real typos fixed, of 497 | 162 | 169 | 1.4 (-1.4 to 4.5) |
+| ...not a word, of 249 | 162 | 153 | -3.6 (-8.4 to 1.3) |
+| ...another real word, of 248 | 0 | 16 | 6.5 (3.6 to 9.3) |
+| Changed to a wrong word | 26 | 19 | |
+| Kept-out words fixed, of 1,089 | 949 | 480 | -43.1 (-47.1 to -39.2) |
+| Right words changed | 139 | 145 | |
+
+- **It does not show that ML fixes more.** The goal was 15 in 100. On the practice part it was 6.9: choosing among saves and settings there made it look
+  better.
+- On words kept out of training the simple fixer is much better. With the model, slightly more right words were changed as well.
+- What did hold: some real words in the wrong place, which the simple fixer never fixes. But that has a price. On the practice part it fixed 17 of them,
+  changed 2 to a wrong word, and changed 31 right words. So the rule stays that a real word only changes when the person made that swap before.
+
+Nothing was deployed. The released model is still `bert-tiny`, and ML is off by default.
+
+## 2026-12-30 - Third training, with BERT-Mini: a larger gain, from real words
+
+Recipe `bert-mini-tatoeba`: the same as `bert-tiny-tatoeba-2`, with a base model of 11.2 million numbers instead of 4.4. Practice part, together with the
+simple fixer:
+
+| | Fixed of 260 | Wrong word | Real words fixed, of 129 | In texts that gave no slips, of 121 |
+|---|---|---|---|---|
+| Simple fixer | 89 | 19 | 0 | 43 |
+| BERT-Tiny, try 2, after 10,000 steps | 99 | 13 | 11 | 48 |
+| BERT-Mini, after 8,000 steps | 107 | 9 | 17 | 51 |
+
+That is 6.9 in 100 above the simple fixer (95% range 2.4 to 11.4). The save was picked on this part, so it is a bit too good: from step 3,000 on, all
+saves fix 100 to 107. Nearly all of the gain is in real words. Kept-out words stay weak: 381 of 839, the simple fixer 728.
+
+Speed in Rust, one thread: middle 3.8 ms (BERT-Tiny 1.0), slowest of 1,050 words 15.8 ms, with the longest text 24.6 ms. The keyboard waits 40 ms at most.
+The file is 22 MB. Rust gave the same answer as Python for 339 of 349 words. The other 10 are real words, which the app leaves alone unless
+the person made that swap before. **So the app as it is would not show most of this gain.** Nothing was deployed.
+
+If the locked test is run, it is with this save: `step-8000.safetensors`, SHA-256 `da8cf3e9f84b79635d7b44b245fc5f0dee5670236539914b7156384475e3b181`.
+
+## 2026-12-30 - Second training on Tatoeba: the same small gain, steadier
+
+Recipe `bert-tiny-tatoeba-2`: 10,000 steps, half of the slips copied from real people (from half of the practice texts), and kept-out words no longer
+offered as wrong choices. `fair --all` compares every checkpoint. Practice part, each together with the simple fixer:
+
+| | Fixed of 260 | Wrong word | Real words fixed, of 129 | In texts that gave no slips, of 121 |
+|---|---|---|---|---|
+| Simple fixer | 89 | 19 | 0 | 43 |
+| Try 1, best save (5,000 steps) | 100 | 14 | 4 | 47 |
+| Try 2, after 10,000 steps | 99 | 13 | 11 | 48 |
+
+From step 3,000 on, all saves of try 2 fix 93 to 99. So the gain is about 4 in 100 and does not grow. It shows in
+nearly every save, and in texts that gave no slips too. But it is not proven: for the last save the 95% range is 0.0 to 7.5. At that save the whole
+gain is in real words, 11 of 129 where the simple fixer has none (8.5 in 100, range 4.4 to 13.5). Correction to the entry below: try 1 was still good after 15,000 steps (99, 9 wrong), so "too long" starts later than it said.
+Kept-out words are still weak in most saves (287 to 680 of 839). Nothing was deployed, and the locked part was not used.
+
 ## 2026-12-30 - First training on Tatoeba: a small gain, early in the training
 
 The test was locked at 01:13 (`ML/texts/fair-lock.json`), then `bert-tiny-tatoeba` was trained for all 40,000 steps. Practice part, 260 real typos:

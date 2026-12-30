@@ -2,6 +2,7 @@
 
 import json
 import random
+import subprocess
 import sys
 from pathlib import Path
 
@@ -272,3 +273,29 @@ def test_words_kept_out_are_never_taught(words, monkeypatch):
 
 def test_the_first_recipe_still_learns_from_our_own_sentences(words):
     assert train.learning(RECIPE, words) == (sentences("en")[0], set())
+
+
+def test_kept_out_words_are_not_offered_and_real_slips_are_used(words):
+    options, out = recipe("bert-tiny-tatoeba-2")["data"], fair.kept_out(words)
+    options |= {"real_slips": 1.0, "wrong": 1.0, "mixed_up": 0.0, "rare": 0.0}
+    maker = Maker(["the dog sat over there"], words, options, 12, random.Random(1), out, [("t", "h", "")])
+    made = [maker.one() for _ in range(2000)]
+    assert not any(w in out for e in made for w in e.choices if w != e.typed)
+    assert any((e.typed, e.right) == ("tere", "there") for e in made)
+    assert all(e.right in e.choices and e.choices[0] == e.typed for e in made)
+
+
+def test_slips_come_from_practice_texts_only():
+    names = [str(i) for i in range(300)]
+    assert all(fair.part(n) == fair.PRACTICE for n in names if train.taught(n))
+    assert 30 < sum(map(train.taught, names)) < 70
+
+
+def test_the_rules_are_still_the_locked_ones():
+    assert json.loads(fair.LOCK.read_text("utf-8"))["rules"] == fair.rules()
+
+
+def test_no_option_hides_which_command_was_asked_for():
+    run = [sys.executable, str(places.ML / "lexi.py"), "fair", "--after", "7"]
+    told = subprocess.run(run, capture_output=True, encoding="utf-8")
+    assert told.returncode and "step-7.safetensors" in told.stderr
