@@ -26,6 +26,7 @@ def main() -> int:
     fair.add_argument("--final", action="store_true", help="the locked part. Meant for one time: every run is written down")
     steps.add_parser("bench", help="measure how fast training and asking are, on the graphics card and the processor")
     deploy = steps.add_parser("deploy", help="put the newest checkpoint into the app, if it is better")
+    deploy.add_argument("--after", type=int, help="the checkpoint after this many steps, not the newest")
     deploy.add_argument("--stamp", action="store_true", help="only give the deployed model the version of the app")
     for name, about in {
         "refine": "learn from the corrections in a data folder",
@@ -45,6 +46,9 @@ def main() -> int:
     from lexidrift_ml.train import newest
     from lexidrift_ml.train import train as training
     from RLHF import feedback, refine
+
+    def checkpoint(recipe: dict, steps: int | None) -> Path:
+        return places.CHECKPOINTS / recipe["name"] / f"step-{steps}.safetensors" if steps else newest(recipe)
 
     recipe = places.recipe(choice.recipe)
     match choice.step:
@@ -72,8 +76,7 @@ def main() -> int:
             from lexidrift_ml.model import load
 
             own = choice.checkpoint or choice.after
-            saved = places.CHECKPOINTS / recipe["name"] / f"step-{choice.after}.safetensors" if choice.after else None
-            weights = saved or (newest(recipe) if own else places.RELEASED / "model.safetensors")
+            weights = checkpoint(recipe, choice.after) if own else places.RELEASED / "model.safetensors"
             model = load(recipe, base(recipe), weights) if own else deploying.opened(places.RELEASED)[0]
             if choice.lock:
                 print(comparing.lock(model.words))
@@ -87,7 +90,7 @@ def main() -> int:
         case "deploy" if choice.stamp:
             deploying.stamp()
         case "deploy":
-            return 0 if deploying.deploy(recipe, newest(recipe)) else 1
+            return 0 if deploying.deploy(recipe, checkpoint(recipe, choice.after)) else 1
         case "refine":
             refine.refine(choice.data)
         case "back":

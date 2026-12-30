@@ -284,7 +284,7 @@
 @id	model.habits	ML olmadan
 @id	model.habits_about	Alışkanlıklarını ve yukarıdaki anahtarı kullanır.
 @id	model.ml	Alışkanlıklarım + ML (deneme)
-@id	model.ml_about	Cümleden de tahmin eder. Testlerimizde yalnızca biraz yardımcı oldu.
+@id	model.ml_about	Gerçek bir kelime cümlede yanlış görünürse başka bir kelime de önerir, örneğin İngilizcede "then" yerine "than". Yaklaşık 3 öneriden 1'i doğrudur.
 @id	model.more	ML makine öğrenmesidir: bu bilgisayarda küçük bir model. Yalnızca İngilizce. LexiDrift açıkken çalışır, yalnızca saatin yanındayken de.
 @id	model.failed	Model başlatılamadı: {details}
 @id	model.sentences	Düzeltmenin çevresindeki sözcükler

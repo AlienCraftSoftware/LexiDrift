@@ -284,7 +284,7 @@
 @id	model.habits	Sem ML
 @id	model.habits_about	Usa seus hábitos e a opção acima.
 @id	model.ml	Meus hábitos + ML (teste)
-@id	model.ml_about	Também adivinha pela frase. Em nossos testes, ajudou só um pouco.
+@id	model.ml_about	Também sugere outra palavra quando uma real parece errada na frase, como "than" no lugar de "then" em inglês. Cerca de 1 em 3 está certa.
 @id	model.more	ML é aprendizado de máquina: um modelo pequeno neste computador. Só inglês. Funciona enquanto o LexiDrift está aberto, mesmo só ao lado do relógio.
 @id	model.failed	Não foi possível iniciar o modelo: {details}
 @id	model.sentences	Palavras em volta de uma correção

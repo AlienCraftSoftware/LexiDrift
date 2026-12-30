@@ -284,7 +284,7 @@
 @id	model.habits	Ohne ML
 @id	model.habits_about	Nutzt deine Gewohnheiten und den Schalter oben.
 @id	model.ml	Gewohnheiten + ML (Test)
-@id	model.ml_about	Rät auch aus dem Satz. In unseren Tests half es nur wenig.
+@id	model.ml_about	Schlägt auch ein anderes Wort vor, wenn ein echtes im Satz falsch aussieht, auf Englisch etwa „than“ statt „then“. Etwa 1 von 3 stimmt.
 @id	model.more	ML ist maschinelles Lernen: ein kleines Modell auf diesem Computer. Nur für Englisch. Es arbeitet, solange LexiDrift offen ist, auch nur neben der Uhr.
 @id	model.failed	Das Modell ließ sich nicht starten: {details}
 @id	model.sentences	Wörter um eine Korrektur

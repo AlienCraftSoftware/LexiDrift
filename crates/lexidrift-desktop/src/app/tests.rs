@@ -277,7 +277,7 @@ struct Few;
 
 impl lexidrift_core::correct::Dictionary for Few {
     fn knows(&self, word: &str) -> bool {
-        ["the", "how", "hoe", "receive", "a", "letter", "from"].contains(&word)
+        ["the", "how", "hoe", "receive", "a", "letter", "from", "then", "than"].contains(&word)
     }
 
     fn suggest(&self, word: &str) -> Option<String> {
@@ -480,6 +480,16 @@ fn the_model_is_off_until_it_is_chosen() {
     assert_eq!(pad_types(&mut app, "a letter frmo "), "a letter from ");
     let Screen::Pad(pad) = &app.screen else { unreachable!() };
     assert_eq!(pad.log[0].reason, Some(Reason::Model));
+    click(&mut app, "Clear");
+    assert_eq!(
+        pad_types(&mut app, "my brother is taller then "),
+        "my brother is taller then ",
+        "only suggested"
+    );
+    let Screen::Pad(pad) = &app.screen else { unreachable!() };
+    let log = &pad.log[0];
+    assert_eq!((log.word.as_deref(), log.did, log.reason), (Some("than"), Did::Offered, Some(Reason::Model)));
+    assert_eq!(pad_types(&mut app, ">"), "my brother is taller than ", "Tab takes it");
     let _ = app.update(Message::OpenKeyboard);
     click_left_of(&mut app, app_text(id::MODEL_SENTENCES_ABOUT));
     click(&mut app, app_text(id::MODEL_HABITS));

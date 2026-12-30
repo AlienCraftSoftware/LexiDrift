@@ -4,7 +4,7 @@
 //! The keyboard may never make anyone wait. When the app is closed, busy or too slow, there is no answer.
 #![cfg(windows)]
 
-use lexidrift_core::live::Question;
+use lexidrift_core::live::{Answer, Question};
 use std::path::Path;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -123,7 +123,7 @@ impl End {
 }
 
 /// Asks the app. `None` when it has nothing better, and an error when it does not answer in time.
-pub fn ask(folder: &Path, question: &Question, wait: Duration) -> Result<Option<String>> {
+pub fn ask(folder: &Path, question: &Question, wait: Duration) -> Result<Option<Answer>> {
     let until = Instant::now() + wait;
     let left = || until.saturating_duration_since(Instant::now());
     let name = name(folder);
@@ -178,7 +178,7 @@ impl Server {
     /// Fails when another program answers for this folder already.
     pub fn start(
         folder: &Path,
-        answer: impl Fn(&Question) -> Option<String> + Send + 'static,
+        answer: impl Fn(&Question) -> Option<Answer> + Send + 'static,
     ) -> Result<Self> {
         let name = name(folder);
         let access = FILE_FLAGS_AND_ATTRIBUTES(
@@ -214,7 +214,7 @@ impl Server {
     }
 }
 
-fn reply(end: &End, answer: &impl Fn(&Question) -> Option<String>) -> Result<()> {
+fn reply(end: &End, answer: &impl Fn(&Question) -> Option<Answer>) -> Result<()> {
     let question = serde_json::from_str(&end.receive(PATIENCE)?).map_err(|_| Error::empty())?;
     let line = serde_json::to_string(&answer(&question)).map_err(|_| Error::empty())?;
     end.send(&line, PATIENCE)?;
@@ -262,7 +262,7 @@ mod tests {
         assert!(ask(&folder, &question("teh"), LONG).is_err(), "nobody there");
         let server = Server::start(&folder, |q| {
             assert_eq!(q.before, "caf\u{e9}\n ");
-            (q.typed != "none").then(|| q.typed.to_uppercase())
+            (q.typed != "none").then(|| Answer::sure(q.typed.to_uppercase()))
         })
         .unwrap();
         assert!(Server::start(&folder, |_| None).is_err(), "only one may answer");
@@ -272,7 +272,10 @@ mod tests {
                 all.spawn(move || {
                     for j in 0..25 {
                         let typed = format!("w{i}x{j}");
-                        assert_eq!(ask(folder, &question(&typed), LONG).unwrap(), Some(typed.to_uppercase()));
+                        assert_eq!(
+                            ask(folder, &question(&typed), LONG).unwrap(),
+                            Some(Answer::sure(typed.to_uppercase()))
+                        );
                     }
                 });
             }
@@ -288,7 +291,7 @@ mod tests {
         let folder = folder("slow");
         let _server = Server::start(&folder, |_| {
             std::thread::sleep(Duration::from_millis(400));
-            Some("late".into())
+            Some(Answer::sure("late"))
         })
         .unwrap();
         let started = Instant::now();
@@ -300,7 +303,7 @@ mod tests {
     #[test]
     fn someone_who_says_nothing_or_nonsense_does_not_block_it() {
         let folder = folder("silent");
-        let _server = Server::start(&folder, |_| Some("the".into())).unwrap();
+        let _server = Server::start(&folder, |_| Some(Answer::sure("the"))).unwrap();
         // SAFETY: as in `ask`.
         let open = || unsafe {
             let access = GENERIC_READ.0 | GENERIC_WRITE.0;
@@ -316,11 +319,11 @@ mod tests {
             End::new(pipe.unwrap()).unwrap()
         };
         let silent = open();
-        assert_eq!(ask(&folder, &question("teh"), LONG).unwrap().as_deref(), Some("the"));
+        assert_eq!(ask(&folder, &question("teh"), LONG).unwrap(), Some(Answer::sure("the")));
         drop(silent);
         std::thread::sleep(Duration::from_millis(20));
         let odd = open();
         odd.send("nonsense", LONG).unwrap();
-        assert_eq!(ask(&folder, &question("teh"), LONG).unwrap().as_deref(), Some("the"));
+        assert_eq!(ask(&folder, &question("teh"), LONG).unwrap(), Some(Answer::sure("the")));
     }
 }

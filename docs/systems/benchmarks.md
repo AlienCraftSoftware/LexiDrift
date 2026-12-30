@@ -1,6 +1,6 @@
 # Benchmarks
 
-Measured on 2026-12-29 on Windows 10, with an AMD Ryzen 9 7900X (12 cores) and an NVIDIA RTX 4090. A slower computer needs
+Measured on 2026-12-29, and using the model on 2026-12-30, on Windows 10, with an AMD Ryzen 9 7900X (12 cores) and an NVIDIA RTX 4090. A slower computer needs
 longer; none was tried.
 
 ## Using the model
@@ -9,19 +9,21 @@ In Rust, on the processor, one thread, no graphics card. 3,096 words of the made
 
 | Part | Middle | 95 of 100 within | Slowest |
 |---|---|---|---|
-| The model, one word | 1.0 ms | 1.6 ms | 3.0 ms |
-| Asking the app over the pipe, without the model | 1.7 ms | 2.0 ms | 2.5 ms |
-| **Asking the app, with the model** | **2.7 ms** | **3.5 ms** | **4.4 ms** |
-| Loading the model, once | 37 ms | 42 ms | 42 ms |
+| The model, one word | 4.3 ms | 7.3 ms | 10.9 ms |
+| Asking the app over the pipe, without the model | 1.5 ms | 2.0 ms | 2.5 ms |
+| **Asking the app, with the model** | **5.2 ms** | **8.7 ms** | **13.5 ms** |
+| Loading the model, once | 90 ms | 135 ms | 157 ms |
 
-The keyboard waits at most 40 ms. The same model in Python needs 6 to 8 ms for a word.
+The keyboard waits at most 40 ms. The same model in Python needs 16 to 26 ms for a word.
 
-Rust gives the same result as Python: 164 of 368 mistakes fixed, 21 changed to a wrong word, 0 of 2,728 right words spoiled. What
+Rust gives the same result as Python: 220 of 368 mistakes fixed, 19 changed to a wrong word, 0 of 2,728 right words spoiled. What
 that does and does not prove: [ML](../../ML/README.md#results).
 
     cargo run --release -p lexidrift-bench
 
 ## Training
+
+The recipe `bert-tiny`. The model in the app, `bert-mini-tatoeba`, took 316 seconds for 10,000 steps on the RTX 4090.
 
 | | RTX 4090 | Processor, 12 threads |
 |---|---|---|

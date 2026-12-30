@@ -92,7 +92,7 @@ def write(model, gate: Gate, about: dict, folder: Path, vocab_from: Path) -> Non
         "base": {k: made["base"][k] for k in ("from", "revision", "licence")},
         "model": made["model"],
         **({"trained_on": {"sentences": made["data"]["sentences"], "credit": sources()[texts]["credit"]}} if texts else {}),
-        "gate": asdict(gate),
+        "gate": {k: v for k, v in asdict(gate).items() if v is not None},
         **{k: v for k, v in about.items() if k != "recipe"},
         "files": {name: sha256(folder / name) for name in (WEIGHTS, *NEEDED)},
     }

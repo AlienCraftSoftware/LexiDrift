@@ -9,11 +9,22 @@ No word lists come with LexiDrift.
 
 <https://github.com/tauri-apps/tray-icon>, under MIT or Apache-2.0. Used unchanged for the icon by the clock.
 
-## BERT-Tiny
+## BERT-Mini
 
-The model in `ML/model/released` started from <https://huggingface.co/google/bert_uncased_L-2_H-128_A-2> by Google, under
+The model in `ML/model/released` started from <https://huggingface.co/google/bert_uncased_L-4_H-256_A-4> by Google, under
 Apache-2.0 (`ML/model/released/LICENSE`). It was changed: trained further to choose between words, and stored in 16 bits.
 `vocab.txt` and `config.json` are unchanged.
+
+## Tatoeba
+
+The model was trained on 100,000 sentences from [Tatoeba](https://tatoeba.org) and its contributors, under
+[CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/). The sentences do not come with LexiDrift.
+
+## English Web Treebank
+
+109 typing slips, such as a missing letter, were copied from typos marked in the
+[English Web Treebank](https://github.com/UniversalDependencies/UD_English-EWT), under CC BY-SA 4.0, to train the model. Its texts do not come with
+LexiDrift.
 
 ## NoteCraft
 

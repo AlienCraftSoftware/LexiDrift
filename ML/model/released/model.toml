@@ -1,12 +1,12 @@
 # Made by ML/lexi.py. Do not edit. The app must refuse a model with another version.
 version = "0.0.1"
-recipe = "bert-tiny"
+recipe = "bert-mini-tatoeba"
 lang = "en"
-made = "2026-12-29"
+made = "2026-12-30"
 
 [base]
-from = "google/bert_uncased_L-2_H-128_A-2"
-revision = "30b0a37ccaaa32f332884b96992754e246e48c5f"
+from = "google/bert_uncased_L-4_H-256_A-4"
+revision = "387825ce42dbb39b87911cdf8e383ee3b25184f8"
 licence = "Apache-2.0"
 
 [model]
@@ -14,19 +14,24 @@ shape = "fill_the_gap"
 pieces = 48
 candidates = 12
 
+[trained_on]
+sentences = 100000
+credit = "Sentences from Tatoeba (tatoeba.org) and its contributors, CC BY 2.0 FR"
+
 [gate]
-not_a_word = 1.652982162475586
+not_a_word = 3.340263771057129
 real_word = 1.0
+suggest = 6.26
 
 [test]
 mistakes = 368
-fixed = 164
-wrong = 21
+fixed = 220
+wrong = 19
 right_words = 2728
 spoiled = 0
-milliseconds = 6.2
+milliseconds = 26.4
 
 [files]
-"model.safetensors" = "a6da634c7cbf7bf300124b930b6021100ba7438c992b7222c692160a3ed334b4"
-"config.json" = "508e1f01aae55d73355cbdd82609be2f43ba5a0d3428837adbe56cf8391f8b39"
+"model.safetensors" = "d4e4f3690da7c9d67e61eb45c723ada79e5ef9431759aba7cf20277d56886ae9"
+"config.json" = "61716a972c73e9cc1d6f1165e27e577c1f4012a3cc480e431f427a78d5071ece"
 "vocab.txt" = "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"

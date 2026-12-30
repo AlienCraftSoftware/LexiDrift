@@ -3,7 +3,7 @@
 use super::{App, today};
 use crate::store::Store;
 use lexidrift_core::feedback::{Swaps, swaps};
-use lexidrift_core::live::{Model, Question};
+use lexidrift_core::live::{Answer, Model, Question};
 use lexidrift_core::speed::{Part, Speed};
 use lexidrift_i18n::id;
 use std::sync::{Arc, Mutex};
@@ -22,7 +22,7 @@ pub struct Helper {
 }
 
 impl Model for Helper {
-    fn fix(&self, question: &Question) -> Option<String> {
+    fn fix(&self, question: &Question) -> Option<Answer> {
         let mut own = self.own.lock().ok()?;
         let changed = self.store.feedback_changed();
         if !own.as_ref().is_some_and(|(at, lang, _)| *at == changed && *lang == question.lang) {
@@ -37,7 +37,7 @@ impl Model for Helper {
 impl Helper {
     /// Answers the system keyboard, and times it.
     #[cfg(windows)]
-    fn answer(&self, question: &Question) -> Option<String> {
+    fn answer(&self, question: &Question) -> Option<Answer> {
         let started = Instant::now();
         let answer = self.fix(question);
         if let Ok(mut speed) = self.speed.lock() {

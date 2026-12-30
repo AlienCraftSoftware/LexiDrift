@@ -45,7 +45,8 @@ fn main() -> Done<()> {
     let (mut mistakes, mut fixed, mut wrong, mut right, mut spoiled) = (0, 0, 0, 0, 0);
     for case in &cases {
         let typed = &case.question.typed;
-        let after = model.fix(&case.question, &none).unwrap_or_else(|| typed.clone());
+        let after =
+            model.fix(&case.question, &none).filter(|a| a.sure).map_or_else(|| typed.clone(), |a| a.word);
         if *typed == case.meant {
             right += 1;
             spoiled += u32::from(after != case.meant);

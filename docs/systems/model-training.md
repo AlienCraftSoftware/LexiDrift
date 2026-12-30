@@ -7,7 +7,7 @@ of file, and the app runs it on the processor. What the model looks like: [model
 | | Training | Refining |
 |---|---|---|
 | Learns from | Right sentences with made-up mistakes | One person's own corrections |
-| Starts from | BERT-Tiny | The model that came with the app |
+| Starts from | BERT-Mini | The model that came with the app |
 | Result | `ML/model/released`, in git | The person's data folder, never in git |
 | Who runs it | A developer | By hand, for now. The app does not start it |
 
@@ -15,9 +15,9 @@ of file, and the app runs it on the processor. What the model looks like: [model
 
 ```mermaid
 flowchart TB
-    D["1 download<br>BERT-Tiny, checked by hash"] --> M
+    D["1 download<br>BERT-Mini, checked by hash"] --> M
     S["2 sentences<br>split in three"] --> M["3 make examples<br>new mistakes every time"]
-    M --> T["4 train<br>4,000 steps of 128"]
+    M --> T["4 train<br>10,000 steps of 128"]
     T --> C["checkpoint<br>every 1,000 steps"]
     C -.->|"stopped? goes on here"| T
     C --> G["5 set the gate<br>on sentences it never saw"]
@@ -27,14 +27,15 @@ flowchart TB
     R --> B["built into the app"]
 ```
 
-    python ML/lexi.py download
-    python ML/lexi.py train
-    python ML/lexi.py deploy
+    python ML/lexi.py texts
+    python ML/lexi.py --recipe bert-mini-tatoeba download
+    python ML/lexi.py --recipe bert-mini-tatoeba train
+    python ML/lexi.py --recipe bert-mini-tatoeba deploy --after 8000
 
-**1. Download.** The exact version and the hash of every file stand in `ML/recipes/bert-tiny.toml`. Another file is refused.
+**1. Download.** The exact version and the hash of every file stand in `ML/recipes/bert-mini-tatoeba.toml`. Another file is refused.
 
-**2. Sentences.** From `data/synthetic/en.tsv` and `ML/sentences-en.txt`. The recipe `bert-tiny-tatoeba` adds 100,000 from
-[Tatoeba](../../ML/texts/README.md) to the learning part. No sentence is in two parts:
+**2. Sentences.** From `data/synthetic/en.tsv` and `ML/sentences-en.txt`. 100,000 from
+[Tatoeba](../../ML/texts/README.md) are added to the learning part. No sentence is in two parts:
 
 | Part | For |
 |---|---|
@@ -53,7 +54,8 @@ flowchart TB
 | A right word that the word list is made to forget, to learn to leave names alone | 10% |
 
 A made-up slip is: two letters swapped 30%, a letter missing 20%, a letter doubled 15%, a key beside it 20%, a wrong vowel 5%,
-letters that sound or look alike 10%.
+letters that sound or look alike 10%. Half of the time it is
+instead one of 109 slips that real people made, from [marked typos](../../ML/texts/README.md).
 
 **4. Train.** The loss is cross-entropy over the candidates: the right word should get the highest score. All numbers of the
 network are trained, also those of BERT.
@@ -63,7 +65,7 @@ network are trained, also those of BERT.
 | Method | AdamW, weight decay 0.01 |
 | Rate | Up to 0.0001 in 100 steps, then slowly down to 5% of that |
 | Longest step | Gradients are cut at length 1.0 |
-| Amount | 4,000 steps × 128 = 512,000 examples |
+| Amount | 10,000 steps × 128 = 1,280,000 examples. The app has the one after 8,000, which did best on [typos of real people](../../ML/README.md#on-mistakes-of-real-people) |
 
 **5. Set the gate.** The lowest value for which all of this holds on the checking sentences:
 

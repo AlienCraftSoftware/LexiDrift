@@ -24,8 +24,11 @@ flowchart LR
 large graphics card, about 40 on a processor. `bench` measures that on your computer. Learning from corrections:
 [RLHF](RLHF/README.md).
 
-**With more sentences:** the recipe `bert-tiny-tatoeba` learns from 100,000 sentences of [Tatoeba](texts/README.md) and our own. No
-model from it is released.
+**With more sentences:** the recipe `bert-tiny-tatoeba` learns from 100,000 sentences of [Tatoeba](texts/README.md) and our own.
+**The model in the app comes from `bert-mini-tatoeba`**, after 8,000 steps:
+
+    python ML/lexi.py --recipe bert-mini-tatoeba train
+    python ML/lexi.py --recipe bert-mini-tatoeba deploy --after 8000
 
     python ML/lexi.py --recipe bert-tiny-tatoeba train
     python ML/lexi.py --recipe bert-tiny-tatoeba fair --checkpoint
@@ -49,9 +52,10 @@ Tested 2026-12-29 on the made-up typing in `data/synthetic`, English, on sentenc
 |---|---|---|---|
 | Corrector without a model | 46 of 368 | 0 | 0 of 2728 |
 | Simple fixer: the closest common word, if it is close enough | 194 of 368 | 25 | 0 of 2728 |
-| With this model | 164 of 368 | 21 | 0 of 2728 |
+| First model, BERT-Tiny | 164 of 368 | 21 | 0 of 2728 |
+| **Model in the app, BERT-Mini**, 2026-12-30 | 220 of 368 | 19 | 0 of 2728 |
 
-**So the simple fixer is ahead in this test.** `eval` prints all three. More on 2026-12-30:
+`eval` prints them. Made-up mistakes say little about real ones: see [below](#on-mistakes-of-real-people). More on the first model:
 
 | | Simple fixer | Model |
 |---|---|---|
@@ -71,20 +75,28 @@ the same number of right words. Practice part, 2026-12-30:
 |---|---|---|---|
 | Simple fixer: a close and common word | 89 | 19 | 59 |
 | It, and counts of neighbouring words | 90 | 19 | 59 |
-| It, and this model | 86 | 9 | 55 |
-| This model alone | 72 | 18 | 55 |
+| It, and BERT-Tiny | 86 | 9 | 55 |
+| It, and BERT-Mini | 107 | 9 | 59 |
 
-**With the model it fixes about as many, and makes half as many wrong changes.** 129 of the 260 are real words in the wrong place, and hardly any
-of those is fixed by any way. These numbers are for trying things out: the settings were chosen on the same part. Another part, twice as big, stays
-locked for one final test: `fair --lock` before training, `fair --final` after it. This simple fixer is stronger than the one above,
+These numbers are for trying things out: the settings were chosen on the same part. Another part, twice as big, was locked before
+training and used once, on 2026-12-30:
+
+| Locked part | Real mistakes fixed, of 497 | Changed to a wrong word | Right words changed, of 113,591 |
+|---|---|---|---|
+| Simple fixer | 162 | 26 | 139 |
+| It, and BERT-Mini | 169 | 19 | 145 |
+
+**So it is not shown that the model fixes more:** 1.4 in 100, and the 95% range is -1.4 to 4.5. That is why the app fixes common typos with the simple
+fixer, and ML stays off by default. The model does find some real words in the wrong place, which the simple fixer never does: 16 of 248.
+It is too often wrong to change those by itself, so the app only [suggests](../docs/systems/model.md#5-the-gate) them. This simple fixer is stronger than the one above,
 because it also uses how common a word is. Needs Rust and an English word list on the computer, like the app.
 
 How fast it is: [benchmarks](../docs/systems/benchmarks.md).
 
 > [!WARNING]
-> This does not prove that it helps real people: the mistakes are made up. The test was also not blind. The first try spoiled
-> 30 words there, all real words, and the gate was changed twice after seeing results. A fair answer needs new, real
-> sentences.
+> The first tables do not prove that it helps real people: the mistakes are made up. That test was also not blind. The first try spoiled
+> 30 words there, all real words, and the gate was changed twice after seeing results. The locked part has now been seen too: the next fair
+> test needs new texts.
 
 It knows only English, and only the 21,721 words in its list. Names and rare words are mostly left alone, not always.
 

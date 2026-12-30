@@ -2,7 +2,7 @@
 //! the simple fixer in `ML/lexidrift_ml/fair.py`, which chose the two numbers.
 
 use crate::words::Words;
-use lexidrift_core::live::{Model, Question};
+use lexidrift_core::live::{Answer, Model, Question};
 use std::sync::LazyLock;
 
 /// How much it counts how common a word is.
@@ -60,13 +60,13 @@ static SHARED: LazyLock<Typos> = LazyLock::new(|| {
 pub struct CommonTypos;
 
 impl Model for CommonTypos {
-    fn fix(&self, question: &Question) -> Option<String> {
+    fn fix(&self, question: &Question) -> Option<Answer> {
         let typed = question.typed.as_str();
         if question.lang != "en" || question.is_word || !typed.bytes().all(|b| b.is_ascii_lowercase()) {
             return None;
         }
         let short = SHORT_FORMS.iter().find(|form| form.to_lowercase().replace('\'', "") == typed);
-        short.map(|form| (*form).to_owned()).or_else(|| SHARED.closest(typed))
+        short.map(|form| (*form).to_owned()).or_else(|| SHARED.closest(typed)).map(Answer::sure)
     }
 }
 
@@ -88,7 +88,8 @@ mod tests {
     use super::*;
 
     fn fix(lang: &str, typed: &str, is_word: bool) -> Option<String> {
-        CommonTypos.fix(&Question { lang: lang.into(), before: String::new(), typed: typed.into(), is_word })
+        let question = Question { lang: lang.into(), before: String::new(), typed: typed.into(), is_word };
+        CommonTypos.fix(&question).map(|answer| answer.word)
     }
 
     #[test]

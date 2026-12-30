@@ -19,7 +19,7 @@ mod weights;
 mod words;
 
 use lexidrift_core::feedback::Swaps;
-use lexidrift_core::live::Question;
+use lexidrift_core::live::{Answer, Question};
 use network::Network;
 use pieces::Pieces;
 use serde::Deserialize;
@@ -53,7 +53,10 @@ struct Shape {
 #[derive(Deserialize)]
 struct Gate {
     not_a_word: f32,
+    /// When the person made this swap before.
     real_word: f32,
+    /// For any other real word: only suggest the better one. Not every model has this.
+    suggest: Option<f32>,
 }
 
 pub struct Model {
@@ -106,7 +109,7 @@ impl Model {
 
     /// The word that was probably meant, in small letters. `None` leaves it alone, which is also the answer
     /// when it is not sure. `own` are the words this person has typed for each other before.
-    pub fn fix(&self, question: &Question, own: &Swaps) -> Option<String> {
+    pub fn fix(&self, question: &Question, own: &Swaps) -> Option<Answer> {
         let typed = question.typed.as_str();
         let plain = !typed.is_empty() && typed.bytes().all(|b| b.is_ascii_lowercase());
         if question.lang != self.about.lang || !plain {
@@ -118,12 +121,14 @@ impl Model {
         let better = best - scores[0];
         let gate = &self.about.gate;
         // A real word can only be wrong in its sentence, and that is easy to misjudge.
-        let sure = if question.is_word || self.words.has(typed) {
+        let real = question.is_word || self.words.has(typed);
+        let sure = if real {
             own.contains(&(typed.to_owned(), (*word).to_owned())) && better > gate.real_word
         } else {
             better > gate.not_a_word
         };
-        sure.then(|| (*word).to_owned())
+        let maybe = real && gate.suggest.is_some_and(|enough| better > enough);
+        (sure || maybe).then(|| Answer { word: (*word).to_owned(), sure })
     }
 
     /// One score for each choice. The first choice is what was typed.
@@ -181,17 +186,27 @@ mod tests {
             is_word,
         };
         let none = Swaps::new();
-        assert_eq!(model.fix(&ask("I got a letter ", "frmo", false), &none).as_deref(), Some("from"));
-        assert_eq!(model.fix(&ask("I got a letter ", "frmo", true), &none), None, "the computer knows it");
-        assert_eq!(model.fix(&ask("I got a letter ", "form", true), &none), None);
+        assert_eq!(model.fix(&ask("I got a letter ", "frmo", false), &none), Some(Answer::sure("from")));
+        let only_suggested = |typed: &str, real| {
+            model.fix(&ask("I got a letter ", typed, real), &none).is_none_or(|answer| !answer.sure)
+        };
+        assert!(only_suggested("frmo", true), "the computer knows it");
+        assert!(only_suggested("form", true));
         let own = Swaps::from([("form".to_owned(), "from".to_owned())]);
-        assert_eq!(model.fix(&ask("I got a letter ", "form", true), &own).as_deref(), Some("from"));
+        assert_eq!(model.fix(&ask("I got a letter ", "form", true), &own), Some(Answer::sure("from")));
         assert_eq!(model.fix(&ask("Please fill in the ", "form", true), &own), None, "right here");
         let arabic = Question { lang: "ar".into(), ..ask("", "teh", false) };
         assert_eq!(model.fix(&arabic, &none), None);
         for odd in ["", "don't", "x1", "\u{645}", &"a".repeat(80)] {
             assert_eq!(model.fix(&ask("", odd, false), &none), None, "{odd}");
         }
+        let than = Answer { word: "than".into(), sure: false };
+        assert_eq!(
+            model.fix(&ask("My brother is taller ", "then", true), &none),
+            Some(than),
+            "only suggested"
+        );
+        assert_eq!(model.fix(&ask("We ate and ", "then", true), &none), None);
         let long = "every word before this one, and \u{4f60}\u{e9} \u{1f600} ".repeat(40);
         let _ = model.fix(&ask(&long, "teh", false), &none);
     }

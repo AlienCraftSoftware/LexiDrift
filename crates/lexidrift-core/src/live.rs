@@ -12,6 +12,7 @@ use crate::map::plain_word;
 use crate::profile::KeyboardProfile;
 use crate::text::is_punctuation;
 use serde::{Deserialize, Serialize};
+use std::cell::Cell;
 use std::collections::BTreeSet;
 
 /// How many characters before the cursor a driver has to supply. Longer words are left alone.
@@ -38,11 +39,25 @@ pub struct Question {
     pub is_word: bool,
 }
 
-/// Knows which word was probably meant. `None` when it is not sure, not there, or too slow.
+/// The word that was probably meant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Answer {
+    pub word: String,
+    /// Sure enough to change it. Otherwise it may only be suggested.
+    pub sure: bool,
+}
+
+impl Answer {
+    pub fn sure(word: impl Into<String>) -> Self {
+        Self { word: word.into(), sure: true }
+    }
+}
+
+/// Knows which word was probably meant. `None` when it has no idea, is not there, or is too slow.
 ///
 /// Both the simple fixer for common typos and the model are one.
 pub trait Model {
-    fn fix(&self, question: &Question) -> Option<String>;
+    fn fix(&self, question: &Question) -> Option<Answer>;
 }
 
 /// Everything that can help with a word.
@@ -170,14 +185,17 @@ impl Live {
             return Space { act: Act::Type, noticed, word, by: None, correction };
         }
         let own = help.keyboard.and_then(|k| self.space(&Corrector::new(k, dictionary), before, after));
-        let ask = |helper, by| Some((self.ask(help, helper?, before, after)?, by));
-        let sure = own
-            .map(|change| (change, By::Habits))
+        let ask = |helper, by| {
+            let (change, sure) = self.ask(help, helper?, before, after)?;
+            Some((change, by, sure))
+        };
+        let found = own
+            .map(|change| (change, By::Habits, true))
             .or_else(|| ask(help.typos, By::Typos))
             .or_else(|| ask(help.model, By::Model));
-        let (act, by) = match sure {
-            Some((change, by)) if mode.fixes() => (Act::Fix(change), Some(by)),
-            Some((change, by)) if suggest => (Act::Offer(change), Some(by)),
+        let (act, by) = match found {
+            Some((change, by, true)) if mode.fixes() => (Act::Fix(change), Some(by)),
+            Some((change, by, _)) if suggest => (Act::Offer(change), Some(by)),
             None if suggest => (self.spelling(dictionary, before, after).map_or(Act::Type, Act::Offer), None),
             _ => (Act::Type, None),
         };
@@ -210,9 +228,17 @@ impl Live {
         self.replace(before, after, |word| corrector.word(word))
     }
 
-    fn ask(&self, help: Help, model: &dyn Model, before: &str, after: Option<char>) -> Option<Change> {
+    /// The change, and whether it is sure enough to make.
+    fn ask(
+        &self,
+        help: Help,
+        model: &dyn Model,
+        before: &str,
+        after: Option<char>,
+    ) -> Option<(Change, bool)> {
         let (lead, _) = last_word(before);
-        self.replace(before, after, |word| {
+        let sure = Cell::new(false);
+        let change = self.replace(before, after, |word| {
             let core = word.trim_matches(is_punctuation);
             let typed = core.to_lowercase();
             let starts = lead.trim_end().is_empty() || lead.trim_end().ends_with(['.', '!', '?']);
@@ -222,11 +248,14 @@ impl Live {
             }
             let known = is_word(help.dictionary, core) || is_word(help.dictionary, &typed);
             let (lang, before) = (help.lang.to_owned(), lead.to_owned());
-            let right = model.fix(&Question { lang, before, typed, is_word: known })?;
+            let Answer { word: right, sure: is_sure } =
+                model.fix(&Question { lang, before, typed, is_word: known })?;
+            sure.set(is_sure);
             // Two opinions: the word list has to know it too.
             let start = word.find(core).filter(|_| is_word(help.dictionary, &right))?;
             Some(format!("{}{}{}", &word[..start], like(core, &right), &word[start + core.len()..]))
-        })
+        })?;
+        Some((change, sure.get()))
     }
 
     /// A likely spelling for the word before the cursor, only to be offered.

@@ -2,6 +2,18 @@
 
 Newest entry first.
 
+## 2026-12-30 - ML suggests real words, with BERT-Mini in the app
+
+With ML on, a real word that looks wrong in its sentence gets a suggestion, such as `than` for `then`. It is never changed by itself, unless the person
+made that swap before. ML stays off by default.
+
+- An answer now says whether it is sure (`Answer` in `live.rs`). Not sure means: only suggest, and only when Suggest is on.
+- Practice part, the 60 surest suggestions: BERT-Tiny was right 5 times, BERT-Mini 17 times. So BERT-Mini (`bert-mini-tatoeba`, step 8,000) is now the
+  released model. The limit 6.26 gives 40 suggestions in 59,334 words, 14 of them right. It was chosen on that same part, so expect a little less.
+- The file grew from 8.8 to 22.4 MB. One word takes 4.3 ms instead of 1.0, through the pipe at most 13.5 ms. The keyboard waits 40 ms.
+- On the made-up test it fixes 220 of 368, BERT-Tiny 164. On real typos the locked test stays a draw.
+- The slides of 2026-12-30 still describe BERT-Tiny.
+
 ## 2026-12-30 - The simple fixer is in the app
 
 The locked test was a draw, so the simple fixer goes in: a common typo that is no habit becomes the closest common word, at Space. **On by default**, also for

@@ -51,6 +51,7 @@ class Gate:
 
     not_a_word: float  # what was typed is not in the list of words
     real_word: float  # it is. Then the person must also have made this swap before
+    suggest: float | None = None  # it is, and they have not. Then the app only suggests the other word. None: never
 
     def lets(self, e: Example, word: str, better: float, words, own: Swaps = NONE) -> bool:
         if e.typed in words.rank and not e.hidden:
@@ -112,4 +113,4 @@ def set_gate(model, check: list[Example], wanted: dict, lang: str) -> Gate:
             break
         if right / n >= wanted["right_changes"]:
             gate = better - 1e-3
-    return Gate(not_a_word=max(gate, lowest), real_word=wanted["real_word"])
+    return Gate(not_a_word=max(gate, lowest), real_word=wanted["real_word"], suggest=wanted.get("suggest"))

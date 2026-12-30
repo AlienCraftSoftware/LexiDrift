@@ -3,7 +3,7 @@ use lexidrift_core::correct::{Corrector, Dictionary};
 use lexidrift_core::feedback::Correction;
 use lexidrift_core::keyboard::{KeyboardMode, KeyboardSettings, Noticed};
 use lexidrift_core::layout::Layout;
-use lexidrift_core::live::{Act, By, Change, Help, LOOK_BACK, Live, Model, Question};
+use lexidrift_core::live::{Act, Answer, By, Change, Help, LOOK_BACK, Live, Model, Question};
 use lexidrift_core::map::Entry;
 use lexidrift_core::profile::{KeyboardProfile, LetterHabit, Profile, Why, WordFix, learn};
 use lexidrift_core::record::Trial;
@@ -287,13 +287,14 @@ fn the_file_reads_back_the_same() {
     assert!(Profile::parse(&json.replacen("\"schema\": 1", "\"schema\": 9", 1)).is_err());
 }
 
-/// Always answers this, and remembers what it was asked.
+/// Always answers this, and remembers what it was asked. With `?` it is not sure.
 struct Says(&'static str, std::cell::RefCell<Vec<Question>>);
 
 impl Model for Says {
-    fn fix(&self, question: &Question) -> Option<String> {
+    fn fix(&self, question: &Question) -> Option<Answer> {
         self.1.borrow_mut().push(question.clone());
-        Some(self.0.to_owned())
+        let word = self.0.trim_end_matches('?');
+        Some(Answer { word: word.to_owned(), sure: word == self.0 })
     }
 }
 
@@ -350,6 +351,23 @@ fn common_typos_come_after_the_habits_and_before_the_model() {
     assert_eq!(space(true, "xqz", KeyboardMode::Off), (Act::Type, None));
     let old = KeyboardSettings::read(Some(r#"{"mode":"assistive"}"#));
     assert!(old.fix_typos, "on by default, also for settings from before it was there");
+}
+
+#[test]
+fn what_the_model_is_not_sure_of_is_only_suggested() {
+    let (profile, dictionary) = (profile(), words(REAL));
+    let model = Says("bread?", Default::default());
+    let space = |mode, suggest| {
+        let (keyboard, dictionary) = (Some(&profile), &dictionary);
+        let help = Help { lang: "en", keyboard, dictionary, typos: None, model: Some(&model) };
+        let done = Live::default().on_space((mode, suggest), help, "see the", None);
+        (done.act, done.by)
+    };
+    let offer = Act::Offer(change("the", "bread ").unwrap());
+    for mode in [KeyboardMode::Learning, KeyboardMode::Assistive, KeyboardMode::Both] {
+        assert_eq!(space(mode, true), (offer.clone(), Some(By::Model)));
+        assert_eq!(space(mode, false), (Act::Type, None));
+    }
 }
 
 /// What is saved when a fix of `teh` is taken back and `then` stands there at the next Space.

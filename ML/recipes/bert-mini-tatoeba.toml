@@ -39,6 +39,7 @@ rare = 0.1        # how often the word is right, but not in the list of words
 
 [gate] # how much better another word must be. Set after training, on sentences the model has not seen
 right_changes = 0.9       # at least this share of the changed words must become the right word
+suggest = 6.26            # for a real word that the person did not swap before: only suggest the other one. See ML/README.md
 real_word = 1.0           # for a real word, and only when the person has made that swap before
 rare_words_changed = 0.01 # at most this share of right words that are not in the list
 

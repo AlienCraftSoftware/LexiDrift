@@ -284,7 +284,7 @@
 @id	model.habits	Sans ML
 @id	model.habits_about	Utilise vos habitudes et l’option ci-dessus.
 @id	model.ml	Mes habitudes + ML (essai)
-@id	model.ml_about	Devine aussi d’après la phrase. Dans nos tests, cela n’a aidé qu’un peu.
+@id	model.ml_about	Suggère aussi un autre mot quand un vrai mot semble faux dans la phrase, comme « than » pour « then » en anglais. Environ 1 sur 3 est juste.
 @id	model.more	ML veut dire apprentissage automatique : un petit modèle sur cet ordinateur. Anglais seulement. Il marche tant que LexiDrift est ouvert, même juste à côté de l’horloge.
 @id	model.failed	Le modèle n’a pas pu démarrer : {details}
 @id	model.sentences	Mots autour d’une correction

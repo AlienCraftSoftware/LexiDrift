@@ -284,7 +284,7 @@
 @id	model.habits	Senza ML
 @id	model.habits_about	Usa le tue abitudini e l'opzione qui sopra.
 @id	model.ml	Le mie abitudini + ML (prova)
-@id	model.ml_about	Indovina anche dalla frase. Nei nostri test ha aiutato solo un po'.
+@id	model.ml_about	Suggerisce anche un'altra parola quando una vera sembra sbagliata nella frase, come "than" per "then" in inglese. Circa 1 su 3 è giusta.
 @id	model.more	ML è apprendimento automatico: un piccolo modello su questo computer. Solo inglese. Funziona finché LexiDrift è aperto, anche solo accanto all’orologio.
 @id	model.failed	Impossibile avviare il modello: {details}
 @id	model.sentences	Parole intorno a una correzione
