@@ -237,6 +237,9 @@
 @id	keyboard.off_about	Yalnızca yazar.
 @id	keyboard.learning	Öğrenme
 @id	keyboard.learning_about	Hiçbir şeyi değiştirmez. Dönüp düzelttiğiniz sözcüklerden öğrenir.
+@id	keyboard.typos	Yaygın yazım hatalarını düzelt
+@id	keyboard.typos_about	İngilizcede "becuase" gibi başka yazım hatalarını da düzeltir. Hemen ardından Geri tuşu kelimeni geri getirir.
+@id	keyboard.typos_more	Yalnızca İngilizce. Ara sıra bilmediği doğru bir kelimeyi, örneğin nadir bir kelimeyi değiştirir.
 @id	keyboard.suggest	Öneri
 @id	keyboard.suggest_about	Yanlış görünen sözcüğün altında doğru yazımı gösterir. Almak için Tab'a basın.
 @id	keyboard.assistive	Yardım
@@ -278,10 +281,10 @@
 @id	usage.keep	Yanlış yazılan sözcükleri de bir tahminle sakla
 @id	usage.keep_more	Yalnızca Öğrenme ve İkisi de modlarında. Adlar da olabilir. Sözcükler bu bilgisayarda kalır ve henüz bunlarla bir şey düzeltilmez.
 @id	model.title	Nasıl karar verir
-@id	model.habits	Yalnızca alışkanlıklarım
-@id	model.habits_about	Yalnızca sık yaptığınız yanlışları düzeltir.
+@id	model.habits	ML olmadan
+@id	model.habits_about	Alışkanlıklarını ve yukarıdaki anahtarı kullanır.
 @id	model.ml	Alışkanlıklarım + ML (deneme)
-@id	model.ml_about	Cümleden de tahmin eder. Daha çok düzeltir, daha sık yanılır.
+@id	model.ml_about	Cümleden de tahmin eder. Testlerimizde yalnızca biraz yardımcı oldu.
 @id	model.more	ML makine öğrenmesidir: bu bilgisayarda küçük bir model. Yalnızca İngilizce. LexiDrift açıkken çalışır, yalnızca saatin yanındayken de.
 @id	model.failed	Model başlatılamadı: {details}
 @id	model.sentences	Düzeltmenin çevresindeki sözcükler
@@ -316,6 +319,7 @@
 @id	pad.noticed	Bunu öğrenirdi
 @id	pad.own_mistake	Sizin hatalarınızdan biri
 @id	pad.letter_habit	Harf alışkanlıklarınızdan biri
+@id	pad.typo	Yaygın bir yazım hatası
 @id	pad.model	Model, cümleden
 @id	pad.word_list	Sözcük listesinden tahmin
 @id	pad.real_word	Gerçek bir sözcük

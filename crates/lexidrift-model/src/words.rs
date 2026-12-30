@@ -92,6 +92,12 @@ impl Words {
         [typed].into_iter().chain(close.into_iter().take(most - 1).map(|(_, word)| word)).collect()
     }
 
+    /// How far `word` is from what was typed. `common`: how much a rare word counts as further away.
+    pub fn distance(&self, typed: &str, word: &str, common: f64) -> f64 {
+        let rank = self.rank.get(word).map_or(self.all.len(), |rank| *rank);
+        distance(typed, word) + common * ((rank + 1) as f64).ln()
+    }
+
     pub fn features(&self, typed: &str, word: &str) -> [f32; FEATURES] {
         let yes = |is: bool| f32::from(u8::from(is));
         let rank = self.rank.get(word);

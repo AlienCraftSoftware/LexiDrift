@@ -10,6 +10,7 @@ use lexidrift_core::correct::{Dictionary, spelling};
 use lexidrift_core::keyboard::KeyboardMode;
 use lexidrift_core::live::{Act, Change, Help, Live, last_word};
 use lexidrift_core::map::plain_word;
+use lexidrift_model::CommonTypos;
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::panic::{AssertUnwindSafe, catch_unwind};
@@ -95,6 +96,7 @@ impl Service {
         let mut state = self.state.try_borrow_mut().ok()?;
         let State { live, files, lists, bubble, counter, model } = &mut *state;
         let (suggest, keep) = (files.settings().suggest, files.settings().keep_misspelled);
+        let fix_typos = files.settings().fix_typos;
         let (use_model, sentences) = (files.settings().use_model, files.settings().keep_sentences);
         let mode = files.settings().mode_in(&self.program);
         if mode == KeyboardMode::Off {
@@ -116,7 +118,8 @@ impl Service {
                 let lang = tag.split('-').next()?;
                 let keyboard = files.keyboard(lang);
                 let asks = if use_model { Some(&*model as _) } else { None };
-                let help = Help { lang, keyboard, dictionary: list, model: asks };
+                let typos = if fix_typos { Some(&CommonTypos as _) } else { None };
+                let help = Help { lang, keyboard, dictionary: list, typos, model: asks };
                 let done = live.on_space((mode, suggest), help, &around.before, around.after);
                 let took = model.took();
                 if mode.learns() {

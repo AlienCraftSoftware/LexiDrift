@@ -35,6 +35,7 @@ fn keyboard<'a>(app: &'a App, screen: &'a KeyboardScreen) -> Column<'a, Message>
     let ui = app.ui();
     let words = |text| ui.words.text(text);
     let modes = KeyboardMode::ALL.map(|mode| mode_line(ui, mode, screen.settings.mode == mode));
+    let typos = Message::Keyboard(KeyboardChange::FixTypos);
     let suggest = Message::Keyboard(KeyboardChange::Suggest);
     let tray = Message::Set(Setting::CloseToTray(!app.settings.close_to_tray));
     let sentences = Message::Keyboard(KeyboardChange::KeepSentences);
@@ -49,6 +50,13 @@ fn keyboard<'a>(app: &'a App, screen: &'a KeyboardScreen) -> Column<'a, Message>
             ]
         ),
         ui.section(words(id::KEYBOARD_MODE), modes.into()),
+        ui.section(
+            words(id::KEYBOARD_TYPOS),
+            vec![
+                ui.switch(words(id::KEYBOARD_TYPOS_ABOUT), screen.settings.fix_typos, typos),
+                ui.small(words(id::KEYBOARD_TYPOS_MORE)).into(),
+            ]
+        ),
         ui.section(
             words(id::MODEL_TITLE),
             ways.into_iter().chain([ui.small(words(id::MODEL_MORE)).into()]).collect()

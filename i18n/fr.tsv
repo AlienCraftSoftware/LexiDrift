@@ -237,6 +237,9 @@
 @id	keyboard.off_about	Tape seulement.
 @id	keyboard.learning	Apprendre
 @id	keyboard.learning_about	Ne change rien. Apprend des mots que vous corrigez vous-même.
+@id	keyboard.typos	Corriger les fautes de frappe courantes
+@id	keyboard.typos_about	Corrige aussi d’autres fautes de frappe, comme « becuase » en anglais. Retour arrière juste après rétablit votre mot.
+@id	keyboard.typos_more	En anglais seulement. Parfois, un mot juste mais inconnu est changé, par exemple un mot rare.
 @id	keyboard.suggest	Suggérer
 @id	keyboard.suggest_about	Montre la bonne orthographe sous un mot qui semble faux. Appuyez sur Tab pour l’accepter.
 @id	keyboard.assistive	Aider
@@ -278,10 +281,10 @@
 @id	usage.keep	Garder aussi les mots mal écrits, avec une supposition
 @id	usage.keep_more	Seulement dans Apprendre et Les deux. Cela peut inclure des noms. Les mots restent sur cet ordinateur et ne servent encore à aucune correction.
 @id	model.title	Comment il décide
-@id	model.habits	Mes habitudes seulement
-@id	model.habits_about	Corrige seulement ce que vous écrivez souvent mal.
+@id	model.habits	Sans ML
+@id	model.habits_about	Utilise vos habitudes et l’option ci-dessus.
 @id	model.ml	Mes habitudes + ML (essai)
-@id	model.ml_about	Devine aussi d’après la phrase. Corrige plus et se trompe plus souvent.
+@id	model.ml_about	Devine aussi d’après la phrase. Dans nos tests, cela n’a aidé qu’un peu.
 @id	model.more	ML veut dire apprentissage automatique : un petit modèle sur cet ordinateur. Anglais seulement. Il marche tant que LexiDrift est ouvert, même juste à côté de l’horloge.
 @id	model.failed	Le modèle n’a pas pu démarrer : {details}
 @id	model.sentences	Mots autour d’une correction
@@ -316,6 +319,7 @@
 @id	pad.noticed	L’apprendrait
 @id	pad.own_mistake	Une de vos erreurs
 @id	pad.letter_habit	Une de vos habitudes de lettres
+@id	pad.typo	Une faute de frappe courante
 @id	pad.model	Le modèle, d’après la phrase
 @id	pad.word_list	Déduit de la liste de mots
 @id	pad.real_word	Un vrai mot

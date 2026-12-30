@@ -3,7 +3,7 @@ use lexidrift_core::correct::{Corrector, Dictionary};
 use lexidrift_core::feedback::Correction;
 use lexidrift_core::keyboard::{KeyboardMode, KeyboardSettings, Noticed};
 use lexidrift_core::layout::Layout;
-use lexidrift_core::live::{Act, Change, Help, LOOK_BACK, Live, Model, Question};
+use lexidrift_core::live::{Act, By, Change, Help, LOOK_BACK, Live, Model, Question};
 use lexidrift_core::map::Entry;
 use lexidrift_core::profile::{KeyboardProfile, LetterHabit, Profile, Why, WordFix, learn};
 use lexidrift_core::record::Trial;
@@ -302,18 +302,19 @@ fn the_model_is_asked_last_and_only_about_plain_words() {
     let (profile, dictionary) = (profile(), words(REAL));
     let space = |says, before: &str, mode| {
         let model = Says(says, Default::default());
-        let help =
-            Help { lang: "en", keyboard: Some(&profile), dictionary: &dictionary, model: Some(&model) };
+        let (keyboard, dictionary) = (Some(&profile), &dictionary);
+        let help = Help { lang: "en", keyboard, dictionary, typos: None, model: Some(&model) };
         let done = Live::default().on_space((mode, true), help, before, None);
-        (done.act, done.by_model, model.1.into_inner())
+        (done.act, done.by, model.1.into_inner())
     };
     let both = KeyboardMode::Both;
-    let (act, by_model, asked) = space("bread", "see (xqz,", both);
-    assert_eq!((act, by_model), (Act::Fix(change("(xqz,", "(bread, ").unwrap()), true));
+    let (act, by, asked) = space("bread", "see (xqz,", both);
+    assert_eq!((act, by), (Act::Fix(change("(xqz,", "(bread, ").unwrap()), Some(By::Model)));
     let (lang, before, typed) = ("en".into(), "see ".into(), "xqz".into());
     assert_eq!(asked, [Question { lang, before, typed, is_word: false }]);
-    let (act, by_model, asked) = space("bread", "Teh", both);
-    assert_eq!((act, by_model), (Act::Fix(change("Teh", "The ").unwrap()), false), "habits come first");
+    let (act, by, asked) = space("bread", "Teh", both);
+    let habit = (Act::Fix(change("Teh", "The ").unwrap()), Some(By::Habits));
+    assert_eq!((act, by), habit, "habits come first");
     assert_eq!(asked, []);
     assert_eq!(space("bread", "Done. Xqz", both).0, Act::Fix(change("Xqz", "Bread ").unwrap()));
     assert_eq!(space("bread", "xqz", KeyboardMode::Learning).0, Act::Offer(change("xqz", "bread ").unwrap()));
@@ -324,10 +325,38 @@ fn the_model_is_asked_last_and_only_about_plain_words() {
     assert_eq!(space("bread", "xqz", KeyboardMode::Off).2, []);
 }
 
+#[test]
+fn common_typos_come_after_the_habits_and_before_the_model() {
+    let (profile, dictionary) = (profile(), words(REAL));
+    let space = |typos, before: &str, mode| {
+        let (typo, model) = (Says("bread", Default::default()), Says("the", Default::default()));
+        let (keyboard, dictionary) = (Some(&profile), &dictionary);
+        let typos = if typos { Some(&typo as &dyn Model) } else { None };
+        let help = Help { lang: "en", keyboard, dictionary, typos, model: Some(&model) };
+        let done = Live::default().on_space((mode, true), help, before, None);
+        (done.act, done.by)
+    };
+    let fix = |typed, word| Act::Fix(change(typed, word).unwrap());
+    let both = KeyboardMode::Both;
+    assert_eq!(space(true, "teh", both), (fix("teh", "the "), Some(By::Habits)));
+    assert_eq!(space(true, "xqz", both), (fix("xqz", "bread "), Some(By::Typos)));
+    assert_eq!(space(false, "xqz", both), (fix("xqz", "the "), Some(By::Model)));
+    let offer = Act::Offer(change("xqz", "bread ").unwrap());
+    assert_eq!(
+        space(true, "xqz", KeyboardMode::Learning),
+        (offer, Some(By::Typos)),
+        "it changes nothing itself"
+    );
+    assert_eq!(space(true, "xqz", KeyboardMode::Off), (Act::Type, None));
+    let old = KeyboardSettings::read(Some(r#"{"mode":"assistive"}"#));
+    assert!(old.fix_typos, "on by default, also for settings from before it was there");
+}
+
 /// What is saved when a fix of `teh` is taken back and `then` stands there at the next Space.
 fn after_undo(mode: KeyboardMode, then: &str) -> Option<Correction> {
     let (profile, dictionary) = (profile(), words(REAL));
-    let help = Help { lang: "en", keyboard: Some(&profile), dictionary: &dictionary, model: None };
+    let (keyboard, dictionary) = (Some(&profile), &dictionary);
+    let help = Help { lang: "en", keyboard, dictionary, typos: None, model: None };
     let mut live = Live::default();
     let Act::Fix(fix) = live.on_space((mode, false), help, "see teh", None).act else { panic!("not fixed") };
     live.fixed(fix);

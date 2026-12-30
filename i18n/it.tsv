@@ -237,6 +237,9 @@
 @id	keyboard.off_about	Scrive e basta.
 @id	keyboard.learning	Impara
 @id	keyboard.learning_about	Non cambia nulla. Impara dalle parole che correggi tu.
+@id	keyboard.typos	Correggi gli errori comuni
+@id	keyboard.typos_about	Corregge anche altri errori di battitura, come "becuase" in inglese. Premi Backspace subito dopo per riavere la tua parola.
+@id	keyboard.typos_more	Solo inglese. Ogni tanto cambia una parola giusta che non conosce, per esempio una rara.
 @id	keyboard.suggest	Suggerisci
 @id	keyboard.suggest_about	Mostra la grafia giusta sotto una parola che sembra sbagliata. Premi Tab per accettarla.
 @id	keyboard.assistive	Aiuta
@@ -278,10 +281,10 @@
 @id	usage.keep	Conserva anche le parole scritte male, con un'ipotesi
 @id	usage.keep_more	Solo in Impara ed Entrambi. Può includere nomi. Le parole restano su questo computer e per ora non correggono nulla.
 @id	model.title	Come decide
-@id	model.habits	Solo le mie abitudini
-@id	model.habits_about	Corregge solo ciò che sbagli spesso.
+@id	model.habits	Senza ML
+@id	model.habits_about	Usa le tue abitudini e l'opzione qui sopra.
 @id	model.ml	Le mie abitudini + ML (prova)
-@id	model.ml_about	Indovina anche dalla frase. Corregge di più e sbaglia più spesso.
+@id	model.ml_about	Indovina anche dalla frase. Nei nostri test ha aiutato solo un po'.
 @id	model.more	ML è apprendimento automatico: un piccolo modello su questo computer. Solo inglese. Funziona finché LexiDrift è aperto, anche solo accanto all’orologio.
 @id	model.failed	Impossibile avviare il modello: {details}
 @id	model.sentences	Parole intorno a una correzione
@@ -316,6 +319,7 @@
 @id	pad.noticed	La imparerebbe
 @id	pad.own_mistake	Uno dei tuoi errori
 @id	pad.letter_habit	Una delle tue abitudini con le lettere
+@id	pad.typo	Un errore comune
 @id	pad.model	Il modello, dalla frase
 @id	pad.word_list	Ipotesi dall'elenco di parole
 @id	pad.real_word	Una parola vera

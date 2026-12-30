@@ -3,9 +3,18 @@
 //!
 //! The words to choose from, their features and the scores have to be the same as in `ML/lexidrift_ml`. The
 //! test compares them with `check.json`, which comes with every deployed model.
+//!
+//! [`CommonTypos`] uses the same words, but no model.
+
+macro_rules! released {
+    ($file:literal) => {
+        concat!(env!("CARGO_MANIFEST_DIR"), "/../../ML/model/released/", $file)
+    };
+}
 
 mod network;
 mod pieces;
+mod typos;
 mod weights;
 mod words;
 
@@ -16,18 +25,13 @@ use pieces::Pieces;
 use serde::Deserialize;
 use std::fs;
 use std::path::Path;
+pub use typos::CommonTypos;
 use weights::Weights;
 use words::Words;
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 /// Words before and after take at most this many pieces each, as in training.
 const MOST_PIECES: usize = 8;
-
-macro_rules! released {
-    ($file:literal) => {
-        concat!(env!("CARGO_MANIFEST_DIR"), "/../../ML/model/released/", $file)
-    };
-}
 
 /// `model.toml`: what the model is, and how careful to be with it.
 #[derive(Deserialize)]

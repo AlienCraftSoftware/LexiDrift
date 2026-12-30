@@ -237,6 +237,9 @@
 @id	keyboard.off_about	Tippt nur.
 @id	keyboard.learning	Lernen
 @id	keyboard.learning_about	Ändert nichts. Lernt aus Wörtern, die du selbst korrigierst.
+@id	keyboard.typos	Häufige Tippfehler korrigieren
+@id	keyboard.typos_about	Korrigiert auch andere Tippfehler, auf Englisch etwa „becuase“. Rücktaste direkt danach holt dein Wort zurück.
+@id	keyboard.typos_more	Nur Englisch. Ab und zu ändert es ein richtiges Wort, das es nicht kennt, etwa ein seltenes.
 @id	keyboard.suggest	Vorschlagen
 @id	keyboard.suggest_about	Zeigt unter einem Wort, das falsch aussieht, die richtige Schreibweise. Tab übernimmt sie.
 @id	keyboard.assistive	Helfen
@@ -278,10 +281,10 @@
 @id	usage.keep	Auch die falsch geschriebenen Wörter behalten, mit einer Vermutung
 @id	usage.keep_more	Nur in Lernen und Beides. Das können auch Namen sein. Die Wörter bleiben auf diesem Computer, und noch wird nichts damit korrigiert.
 @id	model.title	Wie sie entscheidet
-@id	model.habits	Nur meine Gewohnheiten
-@id	model.habits_about	Korrigiert nur, was du oft falsch schreibst.
+@id	model.habits	Ohne ML
+@id	model.habits_about	Nutzt deine Gewohnheiten und den Schalter oben.
 @id	model.ml	Gewohnheiten + ML (Test)
-@id	model.ml_about	Rät auch aus dem Satz. Korrigiert mehr und irrt sich öfter.
+@id	model.ml_about	Rät auch aus dem Satz. In unseren Tests half es nur wenig.
 @id	model.more	ML ist maschinelles Lernen: ein kleines Modell auf diesem Computer. Nur für Englisch. Es arbeitet, solange LexiDrift offen ist, auch nur neben der Uhr.
 @id	model.failed	Das Modell ließ sich nicht starten: {details}
 @id	model.sentences	Wörter um eine Korrektur
@@ -316,6 +319,7 @@
 @id	pad.noticed	Würde es lernen
 @id	pad.own_mistake	Einer deiner Fehler
 @id	pad.letter_habit	Eine deiner Buchstaben-Gewohnheiten
+@id	pad.typo	Ein häufiger Tippfehler
 @id	pad.model	Das Modell, aus dem Satz
 @id	pad.word_list	Aus der Wortliste geraten
 @id	pad.real_word	Ein echtes Wort

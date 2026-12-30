@@ -39,6 +39,8 @@ pub struct Question {
 }
 
 /// Knows which word was probably meant. `None` when it is not sure, not there, or too slow.
+///
+/// Both the simple fixer for common typos and the model are one.
 pub trait Model {
     fn fix(&self, question: &Question) -> Option<String>;
 }
@@ -49,7 +51,9 @@ pub struct Help<'a> {
     pub lang: &'a str,
     pub keyboard: Option<&'a KeyboardProfile>,
     pub dictionary: &'a dyn Dictionary,
-    /// Only when the person turned it on.
+    /// Fixes common typos. The habits come first. `None` when the person turned it off.
+    pub typos: Option<&'a dyn Model>,
+    /// Asked last. Only when the person turned it on.
     pub model: Option<&'a dyn Model>,
 }
 
@@ -64,6 +68,14 @@ pub enum Act {
     Offer(Change),
 }
 
+/// What a fix comes from.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum By {
+    Habits,
+    Typos,
+    Model,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Space {
     pub act: Act,
@@ -71,8 +83,8 @@ pub struct Space {
     pub noticed: Option<(String, String)>,
     /// What to count, in the modes that learn.
     pub word: Option<Word>,
-    /// The act comes from the model.
-    pub by_model: bool,
+    /// `None` for a guess from the word list, or when nothing changes.
+    pub by: Option<By>,
     /// What the person's own correction teaches, in the modes that learn: a fix they took back, or a real
     /// word they replaced.
     pub correction: Option<Correction>,
@@ -155,19 +167,21 @@ impl Live {
             }
         });
         if mode == KeyboardMode::Off || !suggest && !mode.fixes() {
-            return Space { act: Act::Type, noticed, word, by_model: false, correction };
+            return Space { act: Act::Type, noticed, word, by: None, correction };
         }
         let own = help.keyboard.and_then(|k| self.space(&Corrector::new(k, dictionary), before, after));
-        let by_model = if own.is_none() { self.ask(help, before, after) } else { None };
-        let is_by_model = by_model.is_some();
-        let act = match own.or(by_model) {
-            Some(change) if mode.fixes() => Act::Fix(change),
-            own if suggest => {
-                own.or_else(|| self.spelling(dictionary, before, after)).map_or(Act::Type, Act::Offer)
-            }
-            _ => Act::Type,
+        let ask = |helper, by| Some((self.ask(help, helper?, before, after)?, by));
+        let sure = own
+            .map(|change| (change, By::Habits))
+            .or_else(|| ask(help.typos, By::Typos))
+            .or_else(|| ask(help.model, By::Model));
+        let (act, by) = match sure {
+            Some((change, by)) if mode.fixes() => (Act::Fix(change), Some(by)),
+            Some((change, by)) if suggest => (Act::Offer(change), Some(by)),
+            None if suggest => (self.spelling(dictionary, before, after).map_or(Act::Type, Act::Offer), None),
+            _ => (Act::Type, None),
         };
-        Space { by_model: is_by_model, act, noticed, word, correction }
+        Space { by, act, noticed, word, correction }
     }
 
     /// What Backspace should do instead of erasing. Then call [`Self::undone`].
@@ -196,8 +210,7 @@ impl Live {
         self.replace(before, after, |word| corrector.word(word))
     }
 
-    fn ask(&self, help: Help, before: &str, after: Option<char>) -> Option<Change> {
-        let model = help.model?;
+    fn ask(&self, help: Help, model: &dyn Model, before: &str, after: Option<char>) -> Option<Change> {
         let (lead, _) = last_word(before);
         self.replace(before, after, |word| {
             let core = word.trim_matches(is_punctuation);

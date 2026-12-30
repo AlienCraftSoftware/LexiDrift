@@ -387,6 +387,7 @@ Altitude-neutral rules that apply regardless of task:
 | `tools/release` | Makes the package for the system it runs on. Refuses files that hold folder names of this computer. `.github/workflows/packages.yml` runs it on GitHub, only by hand |
 | `drivers` | The system keyboards, one folder per system. They only pass on keys and text |
 | `crates/lexidrift-model` | Runs the model from `ML/model/released`, which is built in. Must give the same scores as `ML/lexidrift_ml`: change both together |
+| `crates/lexidrift-model/src/typos.rs` | Fixes common typos without a model. Its two numbers come from `ML/lexidrift_ml/fair.py` |
 | `crates/lexidrift-link` | How the keyboard asks the app about a word. It may never keep anyone waiting |
 | `tools/bench` | Speed of the model and the pipe, for `docs/systems/benchmarks.md`. Run it with `--release` |
 | `crates/lexidrift-words` | Real words and spelling: the computer's own list, then Hunspell files |

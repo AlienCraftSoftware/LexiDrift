@@ -77,8 +77,13 @@ fn folder(name: &str, mode: KeyboardMode) -> PathBuf {
     };
     let profile = serde_json::to_string(&Profile::new(vec![keyboard])).unwrap();
     std::fs::write(dir.join("profile.json"), profile).unwrap();
-    choose(&dir, &KeyboardSettings { mode, suggest: false, ..KeyboardSettings::default() });
+    choose(&dir, &KeyboardSettings { mode, suggest: false, ..only_habits() });
     dir
+}
+
+/// Fixing common typos is off, so that a test shows one thing at a time.
+fn only_habits() -> KeyboardSettings {
+    KeyboardSettings { fix_typos: false, ..KeyboardSettings::default() }
 }
 
 fn choose(dir: &Path, settings: &KeyboardSettings) {
@@ -297,14 +302,7 @@ fn counts_without_keeping_the_text() {
 #[test]
 fn misspelled_words_are_kept_when_wanted() {
     let dir = folder("kept", KeyboardMode::Learning);
-    choose(
-        &dir,
-        &KeyboardSettings {
-            mode: KeyboardMode::Learning,
-            keep_misspelled: true,
-            ..KeyboardSettings::default()
-        },
-    );
+    choose(&dir, &KeyboardSettings { mode: KeyboardMode::Learning, keep_misspelled: true, ..only_habits() });
     let typist = Typist::new("Edit", 0, dir);
     typist.types("recieve Recieve table ");
     let kept: Noticed =
@@ -332,7 +330,7 @@ fn refused_fixes_are_saved_and_the_words_before_only_when_wanted() {
         };
         assert_eq!(typist.corrections(), [saved("")]);
         let mode = KeyboardMode::Both;
-        choose(&typist.dir, &KeyboardSettings { mode, keep_sentences: true, ..KeyboardSettings::default() });
+        choose(&typist.dir, &KeyboardSettings { mode, keep_sentences: true, ..only_habits() });
         typist.leave();
         typist.types("becuse <");
         typist.types("a ");
@@ -356,20 +354,14 @@ fn the_model_in_the_app_helps_only_when_it_is_on_and_open() {
         let typist = Typist::new(class, style, dir.clone());
         assert_eq!(typist.types("a letter frmo "), "a letter frmo ", "off");
         let mode = KeyboardMode::Assistive;
-        choose(
-            &dir,
-            &KeyboardSettings { mode, suggest: false, use_model: true, ..KeyboardSettings::default() },
-        );
+        choose(&dir, &KeyboardSettings { mode, suggest: false, use_model: true, ..only_habits() });
         assert_eq!(typist.types("frmo "), "a letter frmo from ");
         assert_eq!(typist.types("<"), "a letter frmo frmo ", "Backspace brings it back");
         assert_eq!(typist.types("teh "), "a letter frmo frmo the ", "habits as always");
         typist.leave();
         assert!(typist.speed().days.is_empty(), "nothing is timed in this mode");
         let mode = KeyboardMode::Both;
-        choose(
-            &dir,
-            &KeyboardSettings { mode, suggest: false, use_model: true, ..KeyboardSettings::default() },
-        );
+        choose(&dir, &KeyboardSettings { mode, suggest: false, use_model: true, ..only_habits() });
         typist.types("wrok <<<<<<");
         typist.leave();
         let speed = typist.speed();
@@ -384,7 +376,7 @@ fn the_model_in_the_app_helps_only_when_it_is_on_and_open() {
 fn suggest_waits_for_tab() {
     for (i, (class, style)) in BOXES.into_iter().enumerate() {
         let dir = folder(&format!("suggest{i}"), KeyboardMode::Learning);
-        choose(&dir, &KeyboardSettings { mode: KeyboardMode::Learning, ..KeyboardSettings::default() });
+        choose(&dir, &KeyboardSettings { mode: KeyboardMode::Learning, ..only_habits() });
         let typist = Typist::new(class, style, dir);
         assert_eq!(typist.types("teh "), "teh ");
         assert_eq!(typist.types(">"), "the ");
@@ -393,12 +385,27 @@ fn suggest_waits_for_tab() {
     }
 }
 
+#[test]
+fn common_typos_are_fixed_by_default() {
+    for (i, (class, style)) in BOXES.into_iter().enumerate() {
+        let dir = folder(&format!("typos{i}"), KeyboardMode::Assistive);
+        choose(&dir, &KeyboardSettings::default());
+        let typist = Typist::new(class, style, dir.clone());
+        assert_eq!(typist.types("a frmo "), "a from ");
+        assert_eq!(typist.types("<"), "a frmo ", "Backspace brings it back");
+        assert_eq!(typist.types("frmo "), "a frmo frmo ", "and then it stays");
+        assert_eq!(typist.types("dont "), "a frmo frmo don't ");
+        choose(&dir, &only_habits());
+        assert!(typist.types("wrok ").ends_with(" wrok "), "off");
+    }
+}
+
 /// `recieve` is not in the profile, so it is only offered, also in the mode that fixes.
 #[test]
 fn spelling_waits_for_tab_in_every_mode() {
     for (i, mode) in [KeyboardMode::Learning, KeyboardMode::Assistive].into_iter().enumerate() {
         let dir = folder(&format!("spelling{i}"), mode);
-        choose(&dir, &KeyboardSettings { mode, ..KeyboardSettings::default() });
+        choose(&dir, &KeyboardSettings { mode, ..only_habits() });
         let typist = Typist::new("RICHEDIT50W", ES_MULTILINE, dir);
         assert_eq!(typist.types("recieve "), "recieve ");
         assert_eq!(typist.types(">"), "receive ");
@@ -412,10 +419,7 @@ fn off_and_skipped_programs_only_type() {
     let typist = Typist::new("Edit", 0, dir.clone());
     assert_eq!(typist.types("teh "), "teh ");
     let this = std::env::current_exe().unwrap().file_name().unwrap().to_string_lossy().to_lowercase();
-    choose(
-        &dir,
-        &KeyboardSettings { mode: KeyboardMode::Both, off_in: vec![this], ..KeyboardSettings::default() },
-    );
+    choose(&dir, &KeyboardSettings { mode: KeyboardMode::Both, off_in: vec![this], ..only_habits() });
     assert_eq!(typist.types("teh cta <<<at "), "teh teh cat ");
     assert_eq!(typist.noticed(), []);
     // A change in the app counts at once.
@@ -427,7 +431,7 @@ fn off_and_skipped_programs_only_type() {
 fn it_stops_at_once_when_it_is_taken_away() {
     static GONE: AtomicBool = AtomicBool::new(false);
     let dir = folder("gone", KeyboardMode::Both);
-    choose(&dir, &KeyboardSettings { mode: KeyboardMode::Both, ..KeyboardSettings::default() });
+    choose(&dir, &KeyboardSettings { mode: KeyboardMode::Both, ..only_habits() });
     let typist = Typist::with("Edit", 0, dir, || GONE.load(Ordering::Relaxed));
     assert_eq!(typist.types("teh "), "the ");
     GONE.store(true, Ordering::Relaxed);

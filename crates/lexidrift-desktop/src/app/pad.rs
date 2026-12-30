@@ -6,7 +6,8 @@ use iced::widget::text_editor::{Action, Content, Cursor, Edit, Position};
 use iced::{Task, widget};
 use lexidrift_core::correct::{Dictionary, Reason, reason};
 use lexidrift_core::keyboard::KeyboardMode;
-use lexidrift_core::live::{Act, Change, Help, Live, Model, last_word};
+use lexidrift_core::live::{Act, By, Change, Help, Live, Model, last_word};
+use lexidrift_model::CommonTypos;
 
 pub const PAD: &str = "pad";
 /// More would only push the latest ones around.
@@ -16,6 +17,8 @@ const MOST_LINES: usize = 50;
 pub struct PadScreen {
     pub mode: KeyboardMode,
     pub suggest: bool,
+    /// Whether common typos are fixed too, as chosen in the options.
+    typos: bool,
     pub text: Content,
     /// The word on offer, until the next key.
     pub offer: Option<String>,
@@ -65,6 +68,7 @@ impl App {
         self.screen = Screen::Pad(Box::new(PadScreen {
             mode: settings.mode,
             suggest: settings.suggest,
+            typos: settings.fix_typos,
             ..PadScreen::default()
         }));
         widget::operation::focus(PAD)
@@ -80,7 +84,8 @@ impl App {
         let list = self.word_lists.get(lang).and_then(|list| list.as_deref());
         if let Screen::Pad(pad) = &mut self.screen {
             let model = self.model.as_ref().map(|running| &*running.helper as &dyn Model);
-            let help = list.map(|dictionary| Help { lang, keyboard, dictionary, model });
+            let typos = pad.typos.then_some(&CommonTypos as &dyn Model);
+            let help = list.map(|dictionary| Help { lang, keyboard, dictionary, typos, model });
             pad.change(change, help);
         }
         widget::operation::focus(PAD)
@@ -99,7 +104,8 @@ impl PadScreen {
             PadChange::Mode(mode) => self.mode = mode,
             PadChange::Suggest => self.suggest = !self.suggest,
             PadChange::Clear => {
-                *self = Self { mode: self.mode, suggest: self.suggest, ..Self::default() };
+                let Self { mode, suggest, typos, .. } = *self;
+                *self = Self { mode, suggest, typos, ..Self::default() };
             }
             PadChange::Space => self.space(help),
             PadChange::Backspace => self.backspace(),
@@ -132,7 +138,11 @@ impl PadScreen {
         }
         let typed = last_word(&before).1.to_owned();
         let (known, reason) = reason(help.keyboard, help.dictionary, &typed);
-        let reason = if done.by_model { Reason::Model } else { reason };
+        let reason = match done.by {
+            Some(By::Typos) => Reason::CommonTypo,
+            Some(By::Model) => Reason::Model,
+            Some(By::Habits) | None => reason,
+        };
         let (did, word) = match &done.act {
             Act::Fix(change) => (Did::Fixed, Some(change.insert.trim_end().to_owned())),
             Act::Offer(change) => (Did::Offered, Some(change.insert.trim_end().to_owned())),

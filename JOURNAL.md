@@ -2,6 +2,17 @@
 
 Newest entry first.
 
+## 2026-12-30 - The simple fixer is in the app
+
+The locked test was a draw, so the simple fixer goes in: a common typo that is no habit becomes the closest common word, at Space. **On by default**, also for
+people who already have settings, with a switch in the options. Backspace brings the word back. English only. Order: habits, common typos, the model.
+
+- One place for the rule: `crates/lexidrift-model/src/typos.rs`. The keyboard and "Try it" both use it, and it works while the app is closed.
+- Rust gives the same numbers as `fair.py` with these settings on the practice part: 88 of 260 fixed, 19 wrong, 59 of 59,333 right words changed. 0.24 ms
+  for a word, 10 ms the first time.
+- `dont` and `im` get their apostrophe back. The word list has no such words, so it would have made another word of them. The fair test did not cover this.
+- The options said that ML fixes more. The locked test does not show that, so the text now says that it helped only a little in our tests.
+
 ## 2026-12-30 - The locked test: most of the gain did not hold
 
 Run once, at 07:52, with the save named below. 497 real typos and 113,591 right words from texts not used before. The run is in

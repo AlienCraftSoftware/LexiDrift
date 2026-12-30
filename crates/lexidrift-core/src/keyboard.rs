@@ -35,6 +35,8 @@ impl KeyboardMode {
 #[serde(default)]
 pub struct KeyboardSettings {
     pub mode: KeyboardMode,
+    /// Also fixes common typos that are not a habit of this person.
+    pub fix_typos: bool,
     /// Offers a fix for any other word that looks wrong, and makes it only when asked. Works beside every
     /// mode but Off.
     pub suggest: bool,
@@ -52,6 +54,7 @@ impl Default for KeyboardSettings {
     fn default() -> Self {
         Self {
             mode: KeyboardMode::default(),
+            fix_typos: true,
             suggest: true,
             keep_misspelled: false,
             use_model: false,

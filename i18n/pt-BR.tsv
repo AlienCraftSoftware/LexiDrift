@@ -237,6 +237,9 @@
 @id	keyboard.off_about	Só digita.
 @id	keyboard.learning	Aprender
 @id	keyboard.learning_about	Não muda nada. Aprende com as palavras que você corrige.
+@id	keyboard.typos	Corrigir erros comuns de digitação
+@id	keyboard.typos_about	Também corrige outros erros, como "becuase" em inglês. Backspace logo depois traz sua palavra de volta.
+@id	keyboard.typos_more	Só em inglês. Às vezes muda uma palavra certa que não conhece, como uma rara.
 @id	keyboard.suggest	Sugerir
 @id	keyboard.suggest_about	Mostra a grafia certa embaixo de uma palavra que parece errada. Aperte Tab para aceitar.
 @id	keyboard.assistive	Ajudar
@@ -278,10 +281,10 @@
 @id	usage.keep	Guardar também as palavras com erro, com um palpite
 @id	usage.keep_more	Só em Aprender e Ambos. Pode incluir nomes. As palavras ficam neste computador e ainda não corrigem nada.
 @id	model.title	Como decide
-@id	model.habits	Só meus hábitos
-@id	model.habits_about	Corrige só o que você costuma errar.
+@id	model.habits	Sem ML
+@id	model.habits_about	Usa seus hábitos e a opção acima.
 @id	model.ml	Meus hábitos + ML (teste)
-@id	model.ml_about	Também adivinha pela frase. Corrige mais e erra mais.
+@id	model.ml_about	Também adivinha pela frase. Em nossos testes, ajudou só um pouco.
 @id	model.more	ML é aprendizado de máquina: um modelo pequeno neste computador. Só inglês. Funciona enquanto o LexiDrift está aberto, mesmo só ao lado do relógio.
 @id	model.failed	Não foi possível iniciar o modelo: {details}
 @id	model.sentences	Palavras em volta de uma correção
@@ -316,6 +319,7 @@
 @id	pad.noticed	Aprenderia isto
 @id	pad.own_mistake	Um dos seus erros
 @id	pad.letter_habit	Um dos seus hábitos com letras
+@id	pad.typo	Um erro comum de digitação
 @id	pad.model	O modelo, pela frase
 @id	pad.word_list	Palpite da lista de palavras
 @id	pad.real_word	Uma palavra real

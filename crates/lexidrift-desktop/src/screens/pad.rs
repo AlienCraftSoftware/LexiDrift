@@ -118,6 +118,7 @@ fn because(reason: Reason) -> Text {
     match reason {
         Reason::OwnMistake => id::PAD_OWN_MISTAKE,
         Reason::LetterHabit => id::PAD_LETTER_HABIT,
+        Reason::CommonTypo => id::PAD_TYPO,
         Reason::Model => id::PAD_MODEL,
         Reason::WordList => id::PAD_WORD_LIST,
         Reason::RealWord => id::PAD_REAL_WORD,

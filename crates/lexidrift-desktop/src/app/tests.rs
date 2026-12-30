@@ -301,6 +301,7 @@ fn pad_types(app: &mut App, keys: &str) -> String {
     pad.text.text().trim_end_matches('\n').to_owned()
 }
 
+/// Only the habits and suggestions. Fixing common typos is off.
 fn with_pad(dir: &std::path::Path) -> App {
     let mut app = App::new(dir.to_owned());
     let _ = app.update(Message::Set(Setting::Language("en".to_owned())));
@@ -321,6 +322,7 @@ fn with_pad(dir: &std::path::Path) -> App {
         test: None,
     }];
     let _ = app.update(Message::OpenKeyboard);
+    click_left_of(&mut app, app_text(id::KEYBOARD_TYPOS_ABOUT));
     click(&mut app, "Try it");
     app
 }
@@ -430,7 +432,9 @@ fn the_pad_does_what_the_keyboard_does_and_says_why() {
     assert_eq!(pad_types(&mut app, "teh <<<<the "), "the ");
     let Screen::Pad(pad) = &app.screen else { unreachable!() };
     assert!(pad.log.iter().any(|l| l.did == Did::Noticed && l.typed == "teh"));
-    assert!(!dir.join("noticed.json").exists() && !dir.join("keyboard.json").exists(), "nothing is saved");
+    assert!(!dir.join("noticed.json").exists(), "nothing is saved");
+    let saved = app.store.as_ref().unwrap().load_keyboard();
+    assert_eq!((saved.mode, saved.suggest), (KeyboardMode::Assistive, true), "the options stay as they were");
 
     send(&mut app, Instant::now(), Key::Named(key::Named::Escape), key::Code::Escape, true);
     assert!(matches!(app.screen, Screen::Keyboard(_)));
@@ -440,6 +444,24 @@ fn the_pad_does_what_the_keyboard_does_and_says_why() {
 
 fn app_text(text: Text) -> &'static str {
     Translator::new("en").text(text)
+}
+
+#[test]
+fn common_typos_are_fixed_unless_that_is_switched_off() {
+    use lexidrift_core::correct::Reason;
+    let dir = std::env::temp_dir().join(format!("lexidrift-typos-{}", std::process::id()));
+    let mut app = with_pad(&dir);
+    assert_eq!(pad_types(&mut app, "a letter frmo "), "a letter frmo ");
+    let _ = app.update(Message::OpenKeyboard);
+    click_left_of(&mut app, app_text(id::KEYBOARD_TYPOS_ABOUT));
+    assert!(app.store.as_ref().unwrap().load_keyboard().fix_typos);
+    click(&mut app, "Try it");
+    assert_eq!(pad_types(&mut app, "a letter frmo "), "a letter from ");
+    let Screen::Pad(pad) = &app.screen else { unreachable!() };
+    assert_eq!((pad.log[0].did, pad.log[0].reason), (Did::Fixed, Some(Reason::CommonTypo)));
+    assert_eq!(pad_types(&mut app, "<"), "a letter frmo ", "Backspace brings it back");
+    drop(app);
+    std::fs::remove_dir_all(dir).unwrap();
 }
 
 #[test]

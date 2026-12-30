@@ -17,6 +17,7 @@ lexidrift-core = { path = "../../crates/lexidrift-core" }
 serde.workspace = true
 serde_json.workspace = true
 lexidrift-link = { path = "../../crates/lexidrift-link" }
+lexidrift-model = { path = "../../crates/lexidrift-model" }
 lexidrift-words = { path = "../../crates/lexidrift-words" }
 windows-core = "0.62"
 windows = { version = "0.62", features = [
@@ -37,6 +38,5 @@ windows = { version = "0.62", features = [
 ] }
 
 [target.'cfg(windows)'.dev-dependencies]
-lexidrift-model = { path = "../../crates/lexidrift-model" }
 serde_json.workspace = true
 windows = { version = "0.62", features = ["Win32_UI_Controls_RichEdit"] }

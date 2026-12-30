@@ -19,6 +19,8 @@ pub struct KeyboardScreen {
 #[derive(Debug, Clone)]
 pub enum KeyboardChange {
     Mode(KeyboardMode),
+    /// Turns fixing common typos on or off.
+    FixTypos,
     /// Turns suggesting on or off.
     Suggest,
     /// Turns keeping misspelled words on or off.
@@ -59,6 +61,7 @@ impl App {
         let mut added = false;
         match (change, &screen) {
             (KeyboardChange::Mode(mode), _) => settings.mode = mode,
+            (KeyboardChange::FixTypos, _) => settings.fix_typos = !settings.fix_typos,
             (KeyboardChange::Suggest, _) => settings.suggest = !settings.suggest,
             (KeyboardChange::KeepMisspelled, _) => settings.keep_misspelled = !settings.keep_misspelled,
             (KeyboardChange::UseModel(yes), _) => settings.use_model = yes,

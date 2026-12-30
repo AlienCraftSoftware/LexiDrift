@@ -26,7 +26,7 @@ It is a loop: what you fix teaches it what to fix next time.
 | Block | What happens | Code in `crates/lexidrift-core/src` |
 |---|---|---|
 | Input | The word before the cursor, when you press Space | `live.rs` |
-| Candidates | First your own mistakes, then your letter habits, such as `d` for `b`. Last [the model](model.md), if you turned it on | `correct.rs`, `live.rs` |
+| Candidates | First your own mistakes, then your letter habits, such as `d` for `b`. Then [common typos](#common-typos). Last [the model](model.md), if you turned it on | `correct.rs`, `live.rs`, and `typos.rs` in `crates/lexidrift-model/src` |
 | Safety gate | Stops everything that is not sure enough. See below | `correct.rs`, `live.rs` |
 | Output | The word is fixed, a spelling is suggested, or nothing happens | `live.rs` |
 | Collection | Your practice rounds, and words you went back to and fixed | `record.rs`, `live.rs` |
@@ -37,7 +37,7 @@ The Windows keyboard only passes keys and text on to this code: [drivers/windows
 
 ## The safety gate
 
-A wrong fix is worse than none. These rules are for your habits; the model has [a gate of its own](model.md#5-the-gate). A word
+A wrong fix is worse than none. These rules are for your habits; common typos have [their own](#common-typos), and so has [the model](model.md#5-the-gate). A word
 stays as you typed it when:
 
 - it is a real word, even if another one was meant
@@ -48,6 +48,20 @@ stays as you typed it when:
 
 A mistake must also come back often enough before it gets into the profile. The numbers:
 [method.md](../science/method.md).
+
+## Common typos
+
+A misspelled word that is no habit of yours becomes the closest common word, such as `becuase` → `because`. It does not look
+at the sentence, and it uses no machine learning. On by default; the switch is in the options.
+
+- English only. A real word always stays.
+- Closest: the fewest slips, where common slips count for less. A common word wins from a rare one. Too far away means no fix.
+- Both the word list of LexiDrift and the one of your computer must know the new word.
+- Words such as `dont` and `im` get their apostrophe back: `don't`, `I'm`.
+- Backspace right after it brings your word back.
+
+In the [fair test](../../ML/README.md) it fixed 162 of 497 typos of real people and made another wrong word of 26. It also changed
+139 of 113,591 right words, about 1 in 800: rare words that the lists do not know. Short forms such as `dont` were added later.
 
 Other misspelled words are only **suggested**. They change when you press Tab.
 

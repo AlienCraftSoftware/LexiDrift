@@ -237,6 +237,9 @@
 @id	keyboard.off_about	Solo escribe.
 @id	keyboard.learning	Aprender
 @id	keyboard.learning_about	No cambia nada. Aprende de las palabras que tú corriges.
+@id	keyboard.typos	Corregir erratas comunes
+@id	keyboard.typos_about	También corrige otras erratas, como «becuase» en inglés. Pulsa Retroceso justo después para recuperar tu palabra.
+@id	keyboard.typos_more	Solo en inglés. A veces cambia una palabra correcta que no conoce, como una poco común.
 @id	keyboard.suggest	Sugerir
 @id	keyboard.suggest_about	Muestra la forma correcta bajo una palabra que parece mal escrita. Pulsa Tab para aceptarla.
 @id	keyboard.assistive	Ayudar
@@ -278,10 +281,10 @@
 @id	usage.keep	Guardar también las palabras mal escritas, con una suposición
 @id	usage.keep_more	Solo en Aprender y Ambos. Puede incluir nombres. Las palabras se quedan en este ordenador y aún no se corrige nada con ellas.
 @id	model.title	Cómo decide
-@id	model.habits	Solo mis hábitos
-@id	model.habits_about	Corrige solo lo que sueles escribir mal.
+@id	model.habits	Sin ML
+@id	model.habits_about	Usa tus hábitos y el interruptor de arriba.
 @id	model.ml	Mis hábitos + ML (prueba)
-@id	model.ml_about	También adivina por la frase. Corrige más y se equivoca más.
+@id	model.ml_about	También adivina a partir de la frase. En nuestras pruebas ayudó solo un poco.
 @id	model.more	ML es aprendizaje automático: un modelo pequeño en este ordenador. Solo inglés. Funciona mientras LexiDrift está abierto, también si solo está junto al reloj.
 @id	model.failed	No se pudo iniciar el modelo: {details}
 @id	model.sentences	Palabras alrededor de una corrección
@@ -316,6 +319,7 @@
 @id	pad.noticed	La aprendería
 @id	pad.own_mistake	Uno de tus errores
 @id	pad.letter_habit	Uno de tus hábitos con las letras
+@id	pad.typo	Una errata común
 @id	pad.model	El modelo, por la frase
 @id	pad.word_list	Suposición de la lista de palabras
 @id	pad.real_word	Una palabra real

@@ -118,6 +118,8 @@ pub enum Reason {
     OwnMistake,
     /// A letter habit explains it.
     LetterHabit,
+    /// The closest common word.
+    CommonTypo,
     /// The model chose it from the sentence.
     Model,
     /// Only a guess from the word list.

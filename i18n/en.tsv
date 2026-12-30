@@ -220,6 +220,9 @@
 @id	keyboard.off_about	Only types.
 @id	keyboard.learning	Learning
 @id	keyboard.learning_about	Changes nothing. Learns from words you go back to and fix.
+@id	keyboard.typos	Fix common typos
+@id	keyboard.typos_about	Also fixes other typos, such as "becuase". Backspace right after it brings your word back.
+@id	keyboard.typos_more	English only. Now and then it changes a right word that it does not know, such as a rare one.
 @id	keyboard.suggest	Suggest
 @id	keyboard.suggest_about	Shows the right spelling under a word that looks wrong. Press Tab to take it.
 @id	keyboard.assistive	Assistive
@@ -261,10 +264,10 @@
 @id	usage.keep	Also keep the misspelled words, with a guess
 @id	usage.keep_more	Only in Learning and Both. This can include names. The words stay on this computer, and nothing is corrected with them yet.
 @id	model.title	How it decides
-@id	model.habits	My habits only
-@id	model.habits_about	Fixes only what you often get wrong.
+@id	model.habits	Without ML
+@id	model.habits_about	Uses your habits, and the switch above.
 @id	model.ml	My habits + ML (trial)
-@id	model.ml_about	Also guesses from the sentence. It fixes more, and is wrong more often.
+@id	model.ml_about	Also guesses from the sentence. In our tests it helped only a little.
 @id	model.more	ML is machine learning: a small model on this computer. English only. It works while LexiDrift is open, also when it is only by the clock.
 @id	model.failed	The model could not start: {details}
 @id	model.sentences	Words around a correction
@@ -316,6 +319,7 @@
 @id	pad.noticed	Would learn this
 @id	pad.own_mistake	One of your mistakes
 @id	pad.letter_habit	One of your letter habits
+@id	pad.typo	A common typo
 @id	pad.model	The model, from the sentence
 @id	pad.word_list	Guess from the word list
 @id	pad.real_word	A real word
