@@ -38,7 +38,7 @@
 
 LexiDrift, sürekli görsel ve sesli dikteyi, insanların QWERTY ve Arapça Windows gibi düzenlerde gerçekte nasıl yazdığını gösteren, zamanla büyüyen bir profile dönüştürerek hatasız ve okunaklı yazmalarına yardım eder. Konum sapmasını harf yer değiştirmelerinden ve teh → the gibi yinelenen alışkanlıklardan ayırır, ardından yalnızca yeterince güvenilir örüntüleri içeren ve sistem klavyesine bağlanmaya hazır bir JSON profili dışa aktarır.
 
-Bugün Windows üzerinde çalışanlar: yazma testi, hata haritası ve turlarınızdan öğrenip öğrendiklerini JSON profiline kaydeden bir düzeltici. Yapım aşamasında: sistem klavyesi. Yazdığınız her şey bilgisayarınızda kalır.
+Bugün Windows üzerinde çalışanlar: yazma testi, hata haritası ve turlarınızdan öğrenip öğrendiklerini JSON profiline kaydeden bir düzeltici. Erken sürüm: Windows’ta diğerleri gibi seçtiğiniz bir klavye, İngilizce ya da Arapça. Günlük programlarda hâlâ test ediliyor. Yazdığınız her şey bilgisayarınızda kalır.
 
 **[LexiDrift nasıl kullanılır](../howto/tr.md)**
 

@@ -2,7 +2,7 @@
 @id	product.tagline	Fehlerfrei und lesbar schreiben: Diktat-Messung in Rust, die deine Abweichungen lernt und deine persönliche Autokorrektur antreibt.
 @id	product.short_description	LexiDrift ist ein in Rust geschriebener Tipptrainer, der auf ADHS und Legasthenie Rücksicht nimmt und unauffällig deine Reaktionszeit, Genauigkeit und räumliche Abweichung auf verschiedenen Tastaturlayouts lernt, damit du lesbar schreibst.
 @id	product.description	LexiDrift hilft Menschen, fehlerfrei und lesbar zu schreiben. Aus fortlaufenden Diktaten zum Sehen und Hören entsteht Schritt für Schritt ein Profil, das zeigt, wie jemand auf Layouts wie QWERTY und Arabisch (Windows) wirklich tippt. Es trennt Positionsabweichungen von Buchstabendrehern und wiederkehrenden Gewohnheiten wie teh → the und exportiert dann ein JSON-Profil, das nur ausreichend sichere Muster enthält und sich in eine Systemtastatur einbinden lässt.
-@id	product.status	Heute nutzbar, unter Windows: der Tipptest, die Fehlerkarte und eine Korrektur, die aus deinen Runden lernt und das Gelernte als JSON-Profil speichert. Noch im Bau: die Systemtastatur. Alles, was du tippst, bleibt auf deinem Computer.
+@id	product.status	Heute nutzbar, unter Windows: der Tipptest, die Fehlerkarte und eine Korrektur, die aus deinen Runden lernt und das Gelernte als JSON-Profil speichert. Frühe Version: eine Tastatur, die du in Windows wie jede andere auswählst, auf Englisch oder Arabisch. Sie wird noch in alltäglichen Programmen getestet. Alles, was du tippst, bleibt auf deinem Computer.
 @id	readme.full_guide	Die vollständige Anleitung gibt es auf Englisch
 @id	howto.title	So benutzt du LexiDrift
 @id	howto.sample	Die Bilder zeigen erfundene Eingaben.

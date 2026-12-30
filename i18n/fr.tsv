@@ -2,7 +2,7 @@
 @id	product.tagline	Écrivez sans faute et lisiblement : des mesures de dictée en Rust qui apprennent vos écarts et alimentent votre correction automatique personnelle.
 @id	product.short_description	LexiDrift est un entraîneur de frappe en Rust, adapté au TDAH et à la dyslexie, qui apprend discrètement votre latence, votre précision et vos écarts de position sur différents claviers pour que vous écriviez lisiblement.
 @id	product.description	LexiDrift aide à écrire sans faute et lisiblement en transformant une dictée visuelle et sonore continue en un profil progressif de la façon dont chacun tape vraiment sur des dispositions comme QWERTY et l’arabe de Windows. Il sépare les écarts de position des inversions de lettres et des habitudes récurrentes comme teh → the, puis exporte un profil JSON, limité aux motifs suffisamment sûrs, prêt à être relié à un clavier système.
-@id	product.status	Disponible aujourd’hui, sous Windows : le test de frappe, la carte des erreurs et un correcteur qui apprend de vos séries et enregistre ce qu’il a appris dans un profil JSON. En construction : le clavier système. Tout ce que vous tapez reste sur votre ordinateur.
+@id	product.status	Disponible aujourd’hui, sous Windows : le test de frappe, la carte des erreurs et un correcteur qui apprend de vos séries et enregistre ce qu’il a appris dans un profil JSON. Première version : un clavier que vous choisissez dans Windows comme n’importe quel autre, en anglais ou en arabe. Il est encore en test dans les programmes de tous les jours. Tout ce que vous tapez reste sur votre ordinateur.
 @id	readme.full_guide	Le guide complet est en anglais
 @id	howto.title	Comment utiliser LexiDrift
 @id	howto.sample	Les images montrent une frappe inventée.

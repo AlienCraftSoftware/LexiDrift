@@ -38,7 +38,7 @@
 
 LexiDrift helpt mensen foutloos en leesbaar te schrijven door doorlopende dictees, gezien en gehoord, om te zetten in een groeiend profiel van hoe ze echt typen op indelingen zoals QWERTY en Arabisch (Windows). Het scheidt positieafwijkingen van verwisselde letters en terugkerende gewoonten zoals teh → the en exporteert daarna een JSON-profiel met alleen patronen die zeker genoeg zijn, klaar om aan een systeemtoetsenbord te koppelen.
 
-Werkt nu, op Windows: de typetest, de foutenkaart en een corrector die van je rondes leert en het geleerde opslaat in een JSON-profiel. Nog in de maak: het systeemtoetsenbord. Alles wat je typt blijft op je eigen computer.
+Werkt nu, op Windows: de typetest, de foutenkaart en een corrector die van je rondes leert en het geleerde opslaat in een JSON-profiel. Vroege versie: een toetsenbord dat je in Windows kiest zoals elk ander, in het Engels of Arabisch. Het wordt nog getest in alledaagse programma's. Alles wat je typt blijft op je eigen computer.
 
 **[Zo gebruik je LexiDrift](../howto/nl.md)**
 

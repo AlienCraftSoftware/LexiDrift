@@ -38,7 +38,7 @@
 
 LexiDrift helps people write flawlessly and legibly by turning continuous visual and audio dictation into an incremental profile of how they actually type across layouts like QWERTY and Arabic Windows. It separates positional drift from letter swaps and recurring habits like teh → the, then exports a confidence-gated JSON profile ready to plug into a system keyboard.
 
-Working today, on Windows: the typing test, the mistake map, and a corrector that learns from your rounds and saves what it learned as a JSON profile. Still being built: the system keyboard. Everything you type stays on your computer.
+Working today, on Windows: the typing test, the mistake map, and a corrector that learns from your rounds and saves what it learned as a JSON profile. Early version: a keyboard you pick in Windows like any other, in English or Arabic. It is still being tested in everyday programs. Everything you type stays on your computer.
 
 **[How to use LexiDrift](docs/howto/en.md)**
 <!-- The end of the part made by tools/readme. -->

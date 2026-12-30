@@ -2,7 +2,7 @@
 @id	product.tagline	Escreva sem erros e de forma legível: medições de ditado em Rust que aprendem seus desvios e alimentam sua correção automática pessoal.
 @id	product.short_description	LexiDrift é um treinador de digitação em Rust, amigável para quem tem TDAH e dislexia, que aprende discretamente sua latência, sua precisão e seu desvio espacial em vários layouts para que você escreva de forma legível.
 @id	product.description	LexiDrift ajuda as pessoas a escrever sem erros e de forma legível, transformando o ditado visual e sonoro contínuo em um perfil gradual de como elas realmente digitam em layouts como QWERTY e árabe do Windows. Ele separa o desvio de posição das trocas de letras e de hábitos recorrentes como teh → the e depois exporta um perfil JSON, apenas com padrões confiáveis o bastante, pronto para ser conectado a um teclado do sistema.
-@id	product.status	Já funciona, no Windows: o teste de digitação, o mapa de erros e um corretor que aprende com suas rodadas e salva o que aprendeu em um perfil JSON. Em construção: o teclado do sistema. Tudo o que você digita fica no seu computador.
+@id	product.status	Já funciona, no Windows: o teste de digitação, o mapa de erros e um corretor que aprende com suas rodadas e salva o que aprendeu em um perfil JSON. Versão inicial: um teclado que você escolhe no Windows como qualquer outro, em inglês ou árabe. Ele ainda está sendo testado nos programas do dia a dia. Tudo o que você digita fica no seu computador.
 @id	readme.full_guide	O guia completo está em inglês
 @id	howto.title	Como usar o LexiDrift
 @id	howto.sample	As imagens mostram digitação inventada.

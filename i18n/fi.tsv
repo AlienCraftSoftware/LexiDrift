@@ -2,7 +2,7 @@
 @id	product.tagline	Kirjoita virheettömästi ja selkeästi: Rustilla tehty sanelumittaus, joka oppii poikkeamasi ja ohjaa omaa automaattista korjaustasi.
 @id	product.short_description	LexiDrift on Rustilla tehty kirjoitusharjoittelija, joka sopii ihmisille, joilla on ADHD tai lukihäiriö. Se oppii huomaamatta viiveesi, tarkkuutesi ja sijaintipoikkeamasi eri näppäimistöasetteluilla, jotta kirjoitat selkeästi.
 @id	product.description	LexiDrift auttaa kirjoittamaan virheettömästi ja selkeästi. Se muuttaa jatkuvan nähdyn ja kuullun sanelun vähitellen karttuvaksi profiiliksi siitä, miten ihminen todella kirjoittaa esimerkiksi QWERTY-asettelulla ja Windowsin arabialaisella asettelulla. Se erottaa sijaintipoikkeamat kirjainten vaihtumisesta ja toistuvista tavoista, kuten teh → the, ja vie sitten JSON-profiilin, jossa on vain riittävän varmat kuviot ja jonka voi liittää järjestelmän näppäimistöön.
-@id	product.status	Toimii nyt Windowsissa: kirjoitustesti, virhekartta ja korjain, joka oppii kierroksistasi ja tallentaa oppimansa JSON-profiiliin. Vielä tekeillä: järjestelmän näppäimistö. Kaikki kirjoittamasi pysyy omalla tietokoneellasi.
+@id	product.status	Toimii nyt Windowsissa: kirjoitustesti, virhekartta ja korjain, joka oppii kierroksistasi ja tallentaa oppimansa JSON-profiiliin. Varhainen versio: näppäimistö, jonka valitset Windowsissa kuten minkä tahansa muun, englanniksi tai arabiaksi. Sitä testataan vielä arjen ohjelmissa. Kaikki kirjoittamasi pysyy omalla tietokoneellasi.
 @id	readme.full_guide	Täysi ohje on englanniksi
 @id	howto.title	Näin käytät LexiDriftiä
 @id	howto.sample	Kuvissa on keksittyä kirjoitusta.

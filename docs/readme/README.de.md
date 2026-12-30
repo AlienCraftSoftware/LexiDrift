@@ -38,7 +38,7 @@
 
 LexiDrift hilft Menschen, fehlerfrei und lesbar zu schreiben. Aus fortlaufenden Diktaten zum Sehen und Hören entsteht Schritt für Schritt ein Profil, das zeigt, wie jemand auf Layouts wie QWERTY und Arabisch (Windows) wirklich tippt. Es trennt Positionsabweichungen von Buchstabendrehern und wiederkehrenden Gewohnheiten wie teh → the und exportiert dann ein JSON-Profil, das nur ausreichend sichere Muster enthält und sich in eine Systemtastatur einbinden lässt.
 
-Heute nutzbar, unter Windows: der Tipptest, die Fehlerkarte und eine Korrektur, die aus deinen Runden lernt und das Gelernte als JSON-Profil speichert. Noch im Bau: die Systemtastatur. Alles, was du tippst, bleibt auf deinem Computer.
+Heute nutzbar, unter Windows: der Tipptest, die Fehlerkarte und eine Korrektur, die aus deinen Runden lernt und das Gelernte als JSON-Profil speichert. Frühe Version: eine Tastatur, die du in Windows wie jede andere auswählst, auf Englisch oder Arabisch. Sie wird noch in alltäglichen Programmen getestet. Alles, was du tippst, bleibt auf deinem Computer.
 
 **[So benutzt du LexiDrift](../howto/de.md)**
 

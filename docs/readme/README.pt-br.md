@@ -38,7 +38,7 @@
 
 LexiDrift ajuda as pessoas a escrever sem erros e de forma legível, transformando o ditado visual e sonoro contínuo em um perfil gradual de como elas realmente digitam em layouts como QWERTY e árabe do Windows. Ele separa o desvio de posição das trocas de letras e de hábitos recorrentes como teh → the e depois exporta um perfil JSON, apenas com padrões confiáveis o bastante, pronto para ser conectado a um teclado do sistema.
 
-Já funciona, no Windows: o teste de digitação, o mapa de erros e um corretor que aprende com suas rodadas e salva o que aprendeu em um perfil JSON. Em construção: o teclado do sistema. Tudo o que você digita fica no seu computador.
+Já funciona, no Windows: o teste de digitação, o mapa de erros e um corretor que aprende com suas rodadas e salva o que aprendeu em um perfil JSON. Versão inicial: um teclado que você escolhe no Windows como qualquer outro, em inglês ou árabe. Ele ainda está sendo testado nos programas do dia a dia. Tudo o que você digita fica no seu computador.
 
 **[Como usar o LexiDrift](../howto/pt-br.md)**
 

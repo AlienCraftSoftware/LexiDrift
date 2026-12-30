@@ -38,7 +38,7 @@
 
 A LexiDrift segít hibátlanul és olvashatóan írni: a folyamatos látott és hallott diktálásból fokozatosan bővülő profilt készít arról, hogyan gépel valaki valójában olyan kiosztásokon, mint a QWERTY és a Windows arab kiosztása. Különválasztja a helyzeti eltérést a betűcseréktől és a visszatérő szokásoktól, mint a teh → the, majd olyan JSON-profilt exportál, amely csak a kellően biztos mintákat tartalmazza, és rendszerbillentyűzethez csatlakoztatható.
 
-Ma működik Windowson: a gépelési teszt, a hibatérkép és egy javító, amely a köreidből tanul, és a tanultakat JSON-profilba menti. Még készül: a rendszerbillentyűzet. Minden, amit begépelsz, a saját gépeden marad.
+Ma működik Windowson: a gépelési teszt, a hibatérkép és egy javító, amely a köreidből tanul, és a tanultakat JSON-profilba menti. Korai változat: egy billentyűzet, amelyet a Windowsban ugyanúgy választasz ki, mint bármely másikat, angolul vagy arabul. A mindennapi programokban még teszteljük. Minden, amit begépelsz, a saját gépeden marad.
 
 **[A LexiDrift használata](../howto/hu.md)**
 

@@ -38,7 +38,7 @@
 
 LexiDrift auttaa kirjoittamaan virheettömästi ja selkeästi. Se muuttaa jatkuvan nähdyn ja kuullun sanelun vähitellen karttuvaksi profiiliksi siitä, miten ihminen todella kirjoittaa esimerkiksi QWERTY-asettelulla ja Windowsin arabialaisella asettelulla. Se erottaa sijaintipoikkeamat kirjainten vaihtumisesta ja toistuvista tavoista, kuten teh → the, ja vie sitten JSON-profiilin, jossa on vain riittävän varmat kuviot ja jonka voi liittää järjestelmän näppäimistöön.
 
-Toimii nyt Windowsissa: kirjoitustesti, virhekartta ja korjain, joka oppii kierroksistasi ja tallentaa oppimansa JSON-profiiliin. Vielä tekeillä: järjestelmän näppäimistö. Kaikki kirjoittamasi pysyy omalla tietokoneellasi.
+Toimii nyt Windowsissa: kirjoitustesti, virhekartta ja korjain, joka oppii kierroksistasi ja tallentaa oppimansa JSON-profiiliin. Varhainen versio: näppäimistö, jonka valitset Windowsissa kuten minkä tahansa muun, englanniksi tai arabiaksi. Sitä testataan vielä arjen ohjelmissa. Kaikki kirjoittamasi pysyy omalla tietokoneellasi.
 
 **[Näin käytät LexiDriftiä](../howto/fi.md)**
 

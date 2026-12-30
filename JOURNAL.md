@@ -2,6 +2,12 @@
 
 Newest entry first.
 
+## 2026-12-29 - The intro says it is a real keyboard
+
+Asked by the owner. The keyboard is installed and was seen in the Windows list, for English and for Arabic. The README intro
+said "still being built" in every language; it now says "early version", because typing in everyday programs is not
+confirmed yet. The slides have a new page with a picture of that list.
+
 ## 2026-12-29 - Reports as PDF
 
 Asked by the owner, who said yes to the plan. **Save as PDF** is on a round's report and on All reports. The file goes to

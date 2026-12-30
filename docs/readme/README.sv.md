@@ -38,7 +38,7 @@
 
 LexiDrift hjälper människor att skriva felfritt och läsbart genom att göra om löpande diktamen, sedd och hörd, till en växande profil av hur de faktiskt skriver på layouter som QWERTY och arabiska i Windows. Den skiljer positionsavvikelser från omkastade bokstäver och återkommande vanor som teh → the och exporterar sedan en JSON-profil med bara tillräckligt säkra mönster, redo att kopplas till ett systemtangentbord.
 
-Fungerar i dag i Windows: skrivtestet, felkartan och en rättare som lär sig av dina omgångar och sparar det den lärt sig i en JSON-profil. Byggs fortfarande: systemtangentbordet. Allt du skriver stannar på din dator.
+Fungerar i dag i Windows: skrivtestet, felkartan och en rättare som lär sig av dina omgångar och sparar det den lärt sig i en JSON-profil. Tidig version: ett tangentbord som du väljer i Windows som vilket annat som helst, på engelska eller arabiska. Det testas fortfarande i vardagliga program. Allt du skriver stannar på din dator.
 
 **[Så använder du LexiDrift](../howto/sv.md)**
 

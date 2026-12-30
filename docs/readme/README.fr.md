@@ -38,7 +38,7 @@
 
 LexiDrift aide à écrire sans faute et lisiblement en transformant une dictée visuelle et sonore continue en un profil progressif de la façon dont chacun tape vraiment sur des dispositions comme QWERTY et l’arabe de Windows. Il sépare les écarts de position des inversions de lettres et des habitudes récurrentes comme teh → the, puis exporte un profil JSON, limité aux motifs suffisamment sûrs, prêt à être relié à un clavier système.
 
-Disponible aujourd’hui, sous Windows : le test de frappe, la carte des erreurs et un correcteur qui apprend de vos séries et enregistre ce qu’il a appris dans un profil JSON. En construction : le clavier système. Tout ce que vous tapez reste sur votre ordinateur.
+Disponible aujourd’hui, sous Windows : le test de frappe, la carte des erreurs et un correcteur qui apprend de vos séries et enregistre ce qu’il a appris dans un profil JSON. Première version : un clavier que vous choisissez dans Windows comme n’importe quel autre, en anglais ou en arabe. Il est encore en test dans les programmes de tous les jours. Tout ce que vous tapez reste sur votre ordinateur.
 
 **[Comment utiliser LexiDrift](../howto/fr.md)**
 
