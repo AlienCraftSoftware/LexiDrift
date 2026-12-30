@@ -379,13 +379,15 @@ Altitude-neutral rules that apply regardless of task:
 | `crates/lexidrift-core` | Shared by every interface. No clock, files, threads or windows; must build for WebAssembly |
 | `crates/lexidrift-desktop` | Windows app (iced). Mobile and web get their own crates |
 | `crates/lexidrift-core/src/{profile,correct}.rs` | Learning what to correct, and correcting. A wrong correction is worse than none |
-| `crates/lexidrift-words` | Asks the computer whether something is a word |
+| `crates/lexidrift-core/src/{live,keyboard}.rs` | What a system keyboard does at each key, and its settings |
+| `drivers` | The system keyboards, one folder per system. They only pass on keys and text |
+| `crates/lexidrift-words` | Real words and spelling: the computer's own list, then Hunspell files |
 | `crates/lexidrift-correct` | The script: corrects text with `profile.json` |
 | `crates/lexidrift-core/src/theme` | All colours. Nothing else names one |
 | `crates/lexidrift-desktop/src/ui` | Reusable parts. Screens in `screens/` are built from these only |
 | `i18n` | Every word shown, one file for each language. English is the source: add a row there first |
 | `crates/lexidrift-i18n` | Finds a text in the user's language. No other crate holds words for the user; must build for WebAssembly |
-| `tools/readme` | Puts the product texts into `README.md` and `docs/readme`. Never edit those parts by hand |
+| `tools/readme` | Puts the product texts into `README.md` and `docs/readme`, and makes `docs/howto`. Never edit those parts by hand |
 | `docs/brand/style.md` | Brand colours and rules. The skill `.claude/skills/ld-style` points to it |
 | `tools/logo` | Makes `docs/brand/logo` from `source.jpeg`. Never edit its outputs |
 | `crates/lexidrift-core/layouts` | Keyboard layouts, read out of Windows with `ToUnicodeEx` |

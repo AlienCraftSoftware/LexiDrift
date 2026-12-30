@@ -4,3 +4,16 @@
 @id	product.description	LexiDrift는 보고 듣는 받아쓰기를 꾸준히 모아 QWERTY와 Windows 아랍어 같은 배열에서 실제로 어떻게 입력하는지를 점점 쌓이는 프로필로 만들고, 정확하고 읽기 쉽게 쓰도록 돕습니다. 위치 어긋남을 글자 뒤바뀜이나 teh → the 같은 반복 습관과 구분한 뒤, 충분히 확실한 패턴만 담아 시스템 키보드에 연결할 수 있는 JSON 프로필로 내보냅니다.
 @id	product.status	지금 Windows에서 되는 것: 타자 테스트, 실수 지도, 그리고 연습에서 배운 내용을 JSON 프로필로 저장하는 교정기. 만드는 중: 시스템 키보드. 입력한 내용은 모두 내 컴퓨터에만 남습니다.
 @id	readme.full_guide	전체 안내서는 영어로 되어 있습니다
+@id	howto.title	LexiDrift 사용법
+@id	howto.sample	그림 속 입력 내용은 지어낸 것입니다.
+@id	howto.app_languages	앱 자체는 아직 영어와 아랍어로만 제공됩니다.
+@id	howto.round	연습하기
+@id	howto.round_text	키보드를 고르고 **Start**(시작)를 누르세요. 보이거나 들리는 것을 입력하고 한 줄마다 Enter를 누르세요.
+@id	howto.mistakes	실수 보기
+@id	howto.mistakes_text	**My mistake map**(실수 지도)을 여세요. 키가 붉을수록 자주 틀린 키입니다. 몇 번 연습하면 **What I can fix now**(지금 고칠 수 있는 것)가 채워지기 시작합니다.
+@id	howto.look	읽기 쉽게 만들기
+@id	howto.look_text	위에서 언어와 색을 고르세요. **High Contrast**(고대비)는 밝은 색과 어두운 색이 있습니다.
+@id	howto.keyboard	다른 프로그램에서 고치기
+@id	howto.keyboard_install	이 부분은 새로 만들어 테스트에서만 확인했습니다. `drivers\\windows\\install.cmd`를 실행한 뒤 Windows + Space를 눌러 LexiDrift를 고르세요. 동작은 **Fix my typing in other programs**에서 정합니다.
+@id	howto.keyboard_use	Space는 자주 틀리는 단어를 고칩니다. 바로 Backspace를 누르면 원래 단어로 돌아갑니다. Tab은 제안을 받아들입니다.
+@id	howto.private	모든 것은 내 컴퓨터에만 남습니다. 비밀번호 칸은 건드리지 않습니다.

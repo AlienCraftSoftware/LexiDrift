@@ -184,3 +184,16 @@
 @id	keyboard.spelling_on	اقترح الإملاء
 @id	keyboard.spelling_off	لا تقترح
 @id	keyboard.spelling_more	تستخدم قوائم كلمات اللغات التي أضفتها إلى Windows. وللغات الأخرى ضع ملفات Hunspell مثل fa.aff و fa.dic في مجلد "dictionaries" بجانب جولاتك.
+@id	howto.title	كيف تستخدم LexiDrift
+@id	howto.sample	الصور تعرض كتابة مصطنعة.
+@id	howto.app_languages	التطبيق نفسه متاح بالإنجليزية والعربية حاليًا.
+@id	howto.round	ابدأ جولة
+@id	howto.round_text	اختر لوحة مفاتيحك واضغط **ابدأ**. اكتب ما تراه أو تسمعه، ثم اضغط Enter بعد كل سطر.
+@id	howto.mistakes	شاهد أخطاءك
+@id	howto.mistakes_text	افتح **خريطة أخطائي**. كلما احمرّ المفتاح زادت أخطاؤك عليه. وبعد بضع جولات يبدأ قسم **ما أستطيع تصحيحه الآن** بالامتلاء.
+@id	howto.look	اجعله سهل القراءة
+@id	howto.look_text	اختر اللغة والألوان من الأعلى. **تباين عالٍ** متاح بالفاتح والداكن.
+@id	howto.keyboard	صحّح كتابتك في البرامج الأخرى
+@id	howto.keyboard_install	هذا الجزء جديد ولم يُجرَّب إلا في الاختبارات. شغّل `drivers\\windows\\install.cmd` ثم اضغط Windows + مسافة واختر LexiDrift. ومن **صحّح كتابتي في البرامج الأخرى** تحدد ما تفعله.
+@id	howto.keyboard_use	المسافة تصحح كلمة تخطئ فيها كثيرًا. وBackspace بعدها مباشرة يعيد كلمتك. وTab يقبل الاقتراح.
+@id	howto.private	كل شيء يبقى على جهازك. ولا تدخّل في خانات كلمات المرور.

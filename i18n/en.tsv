@@ -184,3 +184,16 @@
 @id	keyboard.spelling_on	Suggest spelling
 @id	keyboard.spelling_off	Do not suggest
 @id	keyboard.spelling_more	Uses the word lists of the languages you added to Windows. For others, put Hunspell files such as fa.aff and fa.dic in the "dictionaries" folder beside your rounds.
+@id	howto.title	How to use LexiDrift
+@id	howto.sample	The pictures show made-up typing.
+@id	howto.app_languages	The app itself is in English and Arabic for now.
+@id	howto.round	Do a round
+@id	howto.round_text	Choose your keyboard and press **Start**. Type what you see or hear, and press Enter after each line.
+@id	howto.mistakes	See your mistakes
+@id	howto.mistakes_text	Open **My mistake map**. The redder a key, the more often you miss it. After a few rounds, **What I can fix now** begins to fill.
+@id	howto.look	Make it easy to read
+@id	howto.look_text	Choose the language and the colours at the top. **High Contrast** comes in light and dark.
+@id	howto.keyboard	Fix your typing in other programs
+@id	howto.keyboard_install	This part is new and only tried in tests. Run `drivers\\windows\\install.cmd`, then press Windows + Space and choose LexiDrift. **Fix my typing in other programs** sets what it does.
+@id	howto.keyboard_use	Space fixes a word you often get wrong. Backspace right after it brings your word back. Tab takes a suggestion.
+@id	howto.private	Everything stays on your computer. Password boxes are left alone.

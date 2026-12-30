@@ -4,3 +4,16 @@
 @id	product.description	A LexiDrift segít hibátlanul és olvashatóan írni: a folyamatos látott és hallott diktálásból fokozatosan bővülő profilt készít arról, hogyan gépel valaki valójában olyan kiosztásokon, mint a QWERTY és a Windows arab kiosztása. Különválasztja a helyzeti eltérést a betűcseréktől és a visszatérő szokásoktól, mint a teh → the, majd olyan JSON-profilt exportál, amely csak a kellően biztos mintákat tartalmazza, és rendszerbillentyűzethez csatlakoztatható.
 @id	product.status	Ma működik Windowson: a gépelési teszt, a hibatérkép és egy javító, amely a köreidből tanul, és a tanultakat JSON-profilba menti. Még készül: a rendszerbillentyűzet. Minden, amit begépelsz, a saját gépeden marad.
 @id	readme.full_guide	A teljes útmutató angol nyelvű
+@id	howto.title	A LexiDrift használata
+@id	howto.sample	A képeken kitalált gépelés látható.
+@id	howto.app_languages	Maga az alkalmazás egyelőre angolul és arabul érhető el.
+@id	howto.round	Csinálj egy kört
+@id	howto.round_text	Válaszd ki a billentyűzetedet, és nyomd meg a **Start** (indítás) gombot. Gépeld be, amit látsz vagy hallasz, és minden sor után nyomj Entert.
+@id	howto.mistakes	Nézd meg a hibáidat
+@id	howto.mistakes_text	Nyisd meg a **My mistake map** (hibatérkép) képernyőt. Minél pirosabb egy billentyű, annál többször hibázol rajta. Néhány kör után a **What I can fix now** (amit már javít) rész kezd megtelni.
+@id	howto.look	Legyen könnyen olvasható
+@id	howto.look_text	A nyelvet és a színeket felül választhatod ki. A **High Contrast** (nagy kontraszt) világos és sötét változatban is van.
+@id	howto.keyboard	Javítás más programokban
+@id	howto.keyboard_install	Ez a rész új, és csak tesztekben próbáltuk ki. Futtasd: `drivers\\windows\\install.cmd`, majd nyomd meg a Windows + szóköz billentyűket, és válaszd a LexiDriftet. A **Fix my typing in other programs** alatt állítod be, mit tegyen.
+@id	howto.keyboard_use	A szóköz kijavítja a szót, amelyet gyakran elrontasz. Az azonnal utána nyomott Backspace visszahozza a szavadat. A Tab elfogadja a javaslatot.
+@id	howto.private	Minden a saját gépeden marad. A jelszómezőkhöz nem nyúl.

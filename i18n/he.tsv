@@ -4,3 +4,16 @@
 @id	product.description	LexiDrift עוזר לאנשים לכתוב ללא שגיאות ובאופן קריא: הוא הופך הכתבה חזותית וקולית מתמשכת לפרופיל הדרגתי של אופן ההקלדה בפועל בפריסות כמו QWERTY וערבית של Windows. הוא מפריד בין סטיות מיקום לבין החלפות אותיות והרגלים חוזרים כמו teh → the, ואז מייצא פרופיל JSON, הכולל רק דפוסים ודאיים מספיק, המוכן לחיבור למקלדת מערכת.
 @id	product.status	עובד היום ב-Windows: מבחן ההקלדה, מפת השגיאות ומתקן שלומד מהסבבים שלך ושומר את מה שלמד בפרופיל JSON. עדיין בבנייה: מקלדת המערכת. כל מה שמוקלד נשאר במחשב שלך.
 @id	readme.full_guide	המדריך המלא באנגלית
+@id	howto.title	איך משתמשים ב-LexiDrift
+@id	howto.sample	בתמונות מופיעה הקלדה מומצאת.
+@id	howto.app_languages	האפליקציה עצמה זמינה כרגע באנגלית ובערבית.
+@id	howto.round	סבב תרגול
+@id	howto.round_text	בוחרים מקלדת ולוחצים על **Start** (התחלה). מקלידים את מה שרואים או שומעים, ולוחצים Enter אחרי כל שורה.
+@id	howto.mistakes	לראות את השגיאות
+@id	howto.mistakes_text	פותחים את **My mistake map** (מפת השגיאות). ככל שמקש אדום יותר, כך טועים בו יותר. אחרי כמה סבבים **What I can fix now** (מה שכבר מתוקן) מתחיל להתמלא.
+@id	howto.look	קריאה נוחה
+@id	howto.look_text	בוחרים שפה וצבעים למעלה. **High Contrast** (ניגודיות גבוהה) קיים בבהיר ובכהה.
+@id	howto.keyboard	תיקון הקלדה בתוכנות אחרות
+@id	howto.keyboard_install	החלק הזה חדש ונוסה רק בבדיקות. מריצים את `drivers\\windows\\install.cmd`, לוחצים Windows + רווח ובוחרים LexiDrift. ב-**Fix my typing in other programs** קובעים מה היא עושה.
+@id	howto.keyboard_use	רווח מתקן מילה שטועים בה הרבה. Backspace מיד אחריו מחזיר את המילה המקורית. Tab מקבל הצעה.
+@id	howto.private	הכול נשאר במחשב שלך. בשדות סיסמה לא נוגעים.

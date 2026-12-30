@@ -4,3 +4,16 @@
 @id	product.description	LexiDrift 把持续的视觉和听觉听写逐步转化为个人档案，记录人们在 QWERTY 和 Windows 阿拉伯语等布局上的真实打字方式，帮助他们写得准确、清晰。它把位置偏移与字母调换、以及 teh → the 这类反复出现的习惯区分开来，然后导出只包含足够可信模式的 JSON 档案，可接入系统键盘。
 @id	product.status	现已在 Windows 上可用：打字测试、错误地图，以及从你的练习中学习并把结果保存为 JSON 档案的更正工具。仍在开发：系统键盘。你输入的一切都只留在自己的电脑上。
 @id	readme.full_guide	完整指南为英文
+@id	howto.title	如何使用 LexiDrift
+@id	howto.sample	图片中的输入内容都是虚构的。
+@id	howto.app_languages	应用本身目前只有英语和阿拉伯语。
+@id	howto.round	做一轮练习
+@id	howto.round_text	选择你的键盘，按 **Start**（开始）。输入你看到或听到的内容，每行结束后按 Enter。
+@id	howto.mistakes	查看你的错误
+@id	howto.mistakes_text	打开 **My mistake map**（错误地图）。键越红，说明你越常按错。练几轮之后，**What I can fix now**（现在能更正的）会逐渐变多。
+@id	howto.look	让阅读更轻松
+@id	howto.look_text	在顶部选择语言和颜色。**High Contrast**（高对比度）有浅色和深色两种。
+@id	howto.keyboard	在其他程序中更正输入
+@id	howto.keyboard_install	这部分是新的，只在测试中试过。运行 `drivers\\windows\\install.cmd`，然后按 Windows + 空格，选择 LexiDrift。在 **Fix my typing in other programs** 中设置它做什么。
+@id	howto.keyboard_use	空格会更正你常打错的词。紧接着按 Backspace 可以恢复你原来的词。Tab 接受建议。
+@id	howto.private	一切都留在你的电脑上。不会碰密码框。

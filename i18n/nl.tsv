@@ -4,3 +4,16 @@
 @id	product.description	LexiDrift helpt mensen foutloos en leesbaar te schrijven door doorlopende dictees, gezien en gehoord, om te zetten in een groeiend profiel van hoe ze echt typen op indelingen zoals QWERTY en Arabisch (Windows). Het scheidt positieafwijkingen van verwisselde letters en terugkerende gewoonten zoals teh → the en exporteert daarna een JSON-profiel met alleen patronen die zeker genoeg zijn, klaar om aan een systeemtoetsenbord te koppelen.
 @id	product.status	Werkt nu, op Windows: de typetest, de foutenkaart en een corrector die van je rondes leert en het geleerde opslaat in een JSON-profiel. Nog in de maak: het systeemtoetsenbord. Alles wat je typt blijft op je eigen computer.
 @id	readme.full_guide	De volledige handleiding is in het Engels
+@id	howto.title	Zo gebruik je LexiDrift
+@id	howto.sample	De afbeeldingen tonen verzonnen typwerk.
+@id	howto.app_languages	De app zelf is voorlopig in het Engels en Arabisch.
+@id	howto.round	Doe een ronde
+@id	howto.round_text	Kies je toetsenbord en druk op **Start**. Typ wat je ziet of hoort en druk na elke regel op Enter.
+@id	howto.mistakes	Bekijk je fouten
+@id	howto.mistakes_text	Open **My mistake map** (foutenkaart). Hoe roder een toets, hoe vaker je die mist. Na een paar rondes begint **What I can fix now** (wat al verbeterd wordt) zich te vullen.
+@id	howto.look	Maak het goed leesbaar
+@id	howto.look_text	Kies bovenaan de taal en de kleuren. **High Contrast** (hoog contrast) is er licht en donker.
+@id	howto.keyboard	Verbeter je typwerk in andere programma’s
+@id	howto.keyboard_install	Dit deel is nieuw en alleen in tests geprobeerd. Start `drivers\\windows\\install.cmd`, druk op Windows + spatie en kies LexiDrift. Met **Fix my typing in other programs** kies je wat het doet.
+@id	howto.keyboard_use	De spatiebalk verbetert een woord dat je vaak fout typt. Backspace direct daarna haalt je eigen woord terug. Tab neemt een voorstel over.
+@id	howto.private	Alles blijft op je eigen computer. Wachtwoordvelden blijven ongemoeid.

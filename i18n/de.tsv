@@ -4,3 +4,16 @@
 @id	product.description	LexiDrift hilft Menschen, fehlerfrei und lesbar zu schreiben. Aus fortlaufenden Diktaten zum Sehen und Hören entsteht Schritt für Schritt ein Profil, das zeigt, wie jemand auf Layouts wie QWERTY und Arabisch (Windows) wirklich tippt. Es trennt Positionsabweichungen von Buchstabendrehern und wiederkehrenden Gewohnheiten wie teh → the und exportiert dann ein JSON-Profil, das nur ausreichend sichere Muster enthält und sich in eine Systemtastatur einbinden lässt.
 @id	product.status	Heute nutzbar, unter Windows: der Tipptest, die Fehlerkarte und eine Korrektur, die aus deinen Runden lernt und das Gelernte als JSON-Profil speichert. Noch im Bau: die Systemtastatur. Alles, was du tippst, bleibt auf deinem Computer.
 @id	readme.full_guide	Die vollständige Anleitung gibt es auf Englisch
+@id	howto.title	So benutzt du LexiDrift
+@id	howto.sample	Die Bilder zeigen erfundene Eingaben.
+@id	howto.app_languages	Die App selbst gibt es vorerst auf Englisch und Arabisch.
+@id	howto.round	Eine Runde machen
+@id	howto.round_text	Wähle deine Tastatur und drücke **Start**. Tippe, was du siehst oder hörst, und drücke nach jeder Zeile Enter.
+@id	howto.mistakes	Deine Fehler sehen
+@id	howto.mistakes_text	Öffne **My mistake map** (Fehlerkarte). Je röter eine Taste, desto öfter triffst du sie falsch. Nach einigen Runden füllt sich **What I can fix now** (was schon korrigiert wird).
+@id	howto.look	Gut lesbar machen
+@id	howto.look_text	Sprache und Farben wählst du ganz oben. **High Contrast** (hoher Kontrast) gibt es hell und dunkel.
+@id	howto.keyboard	In anderen Programmen korrigieren
+@id	howto.keyboard_install	Dieser Teil ist neu und nur in Tests erprobt. Starte `drivers\\windows\\install.cmd`, drücke dann Windows + Leertaste und wähle LexiDrift. **Fix my typing in other programs** legt fest, was sie tut.
+@id	howto.keyboard_use	Die Leertaste korrigiert ein Wort, das du oft falsch schreibst. Die Rücktaste direkt danach holt dein Wort zurück. Tab übernimmt einen Vorschlag.
+@id	howto.private	Alles bleibt auf deinem Computer. Passwortfelder werden nicht angerührt.

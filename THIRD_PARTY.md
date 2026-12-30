@@ -1,5 +1,10 @@
 # Third-party code
 
+## spellbook
+
+<https://github.com/helix-editor/spellbook>, under MPL-2.0. Used unchanged as a library, to read Hunspell word lists.
+No word lists come with LexiDrift.
+
 ## NoteCraft
 
 `crates/lexidrift-core/src/theme/` is adapted from `crates/ui-egui/src/theme.rs` in

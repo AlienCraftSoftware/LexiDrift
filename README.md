@@ -39,6 +39,8 @@
 LexiDrift helps people write flawlessly and legibly by turning continuous visual and audio dictation into an incremental profile of how they actually type across layouts like QWERTY and Arabic Windows. It separates positional drift from letter swaps and recurring habits like teh → the, then exports a confidence-gated JSON profile ready to plug into a system keyboard.
 
 Working today, on Windows: the typing test, the mistake map, and a corrector that learns from your rounds and saves what it learned as a JSON profile. Still being built: the system keyboard. Everything you type stays on your computer.
+
+**[How to use LexiDrift](docs/howto/en.md)**
 <!-- The end of the part made by tools/readme. -->
 
 A typing test that learns how *you* mistype. It shows or speaks a short line, you type it, and it records
@@ -93,6 +95,18 @@ It changes little on purpose, because a wrong correction is worse than none:
 It asks Windows which words are real, on your computer. After two rounds it also tests itself: each part of your
 typing is corrected with only what was learned before it.
 
+## In other programs
+
+A Windows keyboard uses the same profile while you type anywhere. It is new and only tried in tests. How to add it,
+what it does and its limits: [drivers/windows](drivers/windows/README.md).
+
+It also suggests spelling in the languages you added to Windows, or from Hunspell files you add yourself.
+
+## Easy to read and use
+
+There is a High Contrast theme, light and dark, and three letter sizes. Still missing: screen readers cannot read the
+app, Tab does not reach its buttons, and the Arabic layout is not mirrored.
+
 ## Languages
 
 The app is in English and Arabic; it follows Windows until you pick one. The words are in `i18n/`, one file for
@@ -103,5 +117,5 @@ After changing a product text, run `cargo run -p lexidrift-readme`.
 
 ## Status
 
-Steps 1 to 3 of 4: the typing test, the mistake map and the corrector. Next is a system keyboard. Mobile and web
-versions will share the same core.
+The typing test, the mistake map and the corrector work. The Windows keyboard is built but not yet proven in daily
+use. Mobile and web versions will share the same core.

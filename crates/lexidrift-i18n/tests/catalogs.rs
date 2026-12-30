@@ -44,8 +44,29 @@ fn every_translation_has_an_english_text_with_the_same_places() {
                 assert_eq!(places(form), places(source), "{language}: {key}");
             }
         }
-        for key in english.keys().filter(|k| k.starts_with("product.") || k.starts_with("readme.")) {
+        for key in english
+            .keys()
+            .filter(|k| ["product.", "readme.", "howto."].iter().any(|part| k.starts_with(part)))
+        {
             assert!(rows.contains_key(key), "{language}: {key} is missing");
+        }
+    }
+}
+
+/// A row with a mistake in it is left out, and English shows in its place without a word.
+#[test]
+fn no_row_is_left_out() {
+    let all = catalogs();
+    for t in Translator::for_documents().filter(|t| t.code() != "en") {
+        let (_, rows) = all.iter().find(|(name, _)| name.eq_ignore_ascii_case(t.code())).unwrap();
+        for (key, text) in
+            [("howto.keyboard_install", id::HOWTO_KEYBOARD_INSTALL), ("howto.title", id::HOWTO_TITLE)]
+        {
+            assert_eq!(t.text(text), rows[key].replace("\\\\", "\\"), "{}", t.code());
+        }
+        for words in rows.values() {
+            let plain = words.replace("\\\\", "").replace("\\n", "").replace("\\t", "");
+            assert!(!plain.contains('\\'), "{}: write \\ as \\\\ in: {words}", t.code());
         }
     }
 }

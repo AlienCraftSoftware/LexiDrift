@@ -4,3 +4,16 @@
 @id	product.description	LexiDrift pomaga pisać bezbłędnie i czytelnie, zamieniając ciągłe dyktando wzrokowe i słuchowe w stopniowo rosnący profil tego, jak ktoś naprawdę pisze na układach takich jak QWERTY i arabski Windows. Oddziela odchylenia położenia od zamiany liter i powtarzających się nawyków, takich jak teh → the, a potem eksportuje profil JSON zawierający tylko dostatecznie pewne wzorce, gotowy do podłączenia do klawiatury systemowej.
 @id	product.status	Działa już w systemie Windows: test pisania, mapa błędów i korektor, który uczy się z twoich rund i zapisuje to w profilu JSON. W budowie: klawiatura systemowa. Wszystko, co piszesz, zostaje na twoim komputerze.
 @id	readme.full_guide	Pełny przewodnik jest po angielsku
+@id	howto.title	Jak używać LexiDrift
+@id	howto.sample	Obrazki pokazują zmyślone pisanie.
+@id	howto.app_languages	Sama aplikacja jest na razie po angielsku i arabsku.
+@id	howto.round	Zrób rundę
+@id	howto.round_text	Wybierz klawiaturę i naciśnij **Start**. Pisz to, co widzisz lub słyszysz, a po każdym wierszu naciśnij Enter.
+@id	howto.mistakes	Zobacz swoje błędy
+@id	howto.mistakes_text	Otwórz **My mistake map** (mapa błędów). Im bardziej czerwony klawisz, tym częściej się na nim mylisz. Po kilku rundach zacznie się zapełniać **What I can fix now** (co już poprawia).
+@id	howto.look	Ułatw sobie czytanie
+@id	howto.look_text	Język i kolory wybierzesz u góry. **High Contrast** (wysoki kontrast) jest w wersji jasnej i ciemnej.
+@id	howto.keyboard	Poprawiaj pisanie w innych programach
+@id	howto.keyboard_install	Ta część jest nowa i sprawdzona tylko w testach. Uruchom `drivers\\windows\\install.cmd`, potem naciśnij Windows + spacja i wybierz LexiDrift. W **Fix my typing in other programs** ustawisz, co ma robić.
+@id	howto.keyboard_use	Spacja poprawia słowo, w którym często się mylisz. Backspace zaraz po niej przywraca twoje słowo. Tab przyjmuje podpowiedź.
+@id	howto.private	Wszystko zostaje na twoim komputerze. Pola haseł są pomijane.

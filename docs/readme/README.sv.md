@@ -40,4 +40,6 @@ LexiDrift hjälper människor att skriva felfritt och läsbart genom att göra o
 
 Fungerar i dag i Windows: skrivtestet, felkartan och en rättare som lär sig av dina omgångar och sparar det den lärt sig i en JSON-profil. Byggs fortfarande: systemtangentbordet. Allt du skriver stannar på din dator.
 
+**[Så använder du LexiDrift](../howto/sv.md)**
+
 <p align="center"><a href="../../README.md">Den fullständiga guiden är på engelska</a></p>

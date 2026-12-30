@@ -4,3 +4,16 @@
 @id	product.description	LexiDrift, sürekli görsel ve sesli dikteyi, insanların QWERTY ve Arapça Windows gibi düzenlerde gerçekte nasıl yazdığını gösteren, zamanla büyüyen bir profile dönüştürerek hatasız ve okunaklı yazmalarına yardım eder. Konum sapmasını harf yer değiştirmelerinden ve teh → the gibi yinelenen alışkanlıklardan ayırır, ardından yalnızca yeterince güvenilir örüntüleri içeren ve sistem klavyesine bağlanmaya hazır bir JSON profili dışa aktarır.
 @id	product.status	Bugün Windows üzerinde çalışanlar: yazma testi, hata haritası ve turlarınızdan öğrenip öğrendiklerini JSON profiline kaydeden bir düzeltici. Yapım aşamasında: sistem klavyesi. Yazdığınız her şey bilgisayarınızda kalır.
 @id	readme.full_guide	Kılavuzun tamamı İngilizcedir
+@id	howto.title	LexiDrift nasıl kullanılır
+@id	howto.sample	Resimlerde uydurma yazılar görünür.
+@id	howto.app_languages	Uygulamanın kendisi şimdilik İngilizce ve Arapça.
+@id	howto.round	Bir tur yapın
+@id	howto.round_text	Klavyenizi seçin ve **Start** (başla) düğmesine basın. Gördüğünüzü veya duyduğunuzu yazın, her satırdan sonra Enter’a basın.
+@id	howto.mistakes	Hatalarınızı görün
+@id	howto.mistakes_text	**My mistake map** (hata haritası) ekranını açın. Bir tuş ne kadar kırmızıysa onda o kadar sık hata yapıyorsunuz. Birkaç turdan sonra **What I can fix now** (şimdi düzeltebildikleri) dolmaya başlar.
+@id	howto.look	Okumayı kolaylaştırın
+@id	howto.look_text	Dili ve renkleri üstten seçin. **High Contrast** (yüksek karşıtlık) açık ve koyu olarak var.
+@id	howto.keyboard	Diğer programlarda yazınızı düzeltin
+@id	howto.keyboard_install	Bu bölüm yeni ve yalnızca testlerde denendi. `drivers\\windows\\install.cmd` dosyasını çalıştırın, sonra Windows + Boşluk’a basıp LexiDrift’i seçin. Ne yapacağını **Fix my typing in other programs** belirler.
+@id	howto.keyboard_use	Boşluk, sık yanlış yazdığınız sözcüğü düzeltir. Hemen ardından Backspace sizin sözcüğünüzü geri getirir. Tab öneriyi kabul eder.
+@id	howto.private	Her şey bilgisayarınızda kalır. Parola kutularına dokunulmaz.

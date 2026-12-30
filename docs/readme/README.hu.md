@@ -40,4 +40,6 @@ A LexiDrift segít hibátlanul és olvashatóan írni: a folyamatos látott és 
 
 Ma működik Windowson: a gépelési teszt, a hibatérkép és egy javító, amely a köreidből tanul, és a tanultakat JSON-profilba menti. Még készül: a rendszerbillentyűzet. Minden, amit begépelsz, a saját gépeden marad.
 
+**[A LexiDrift használata](../howto/hu.md)**
+
 <p align="center"><a href="../../README.md">A teljes útmutató angol nyelvű</a></p>

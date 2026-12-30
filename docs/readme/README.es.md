@@ -40,4 +40,6 @@ LexiDrift ayuda a escribir sin errores y de forma legible: convierte el dictado 
 
 Ya funciona, en Windows: la prueba de escritura, el mapa de errores y un corrector que aprende de tus rondas y guarda lo aprendido en un perfil JSON. En construcción: el teclado del sistema. Todo lo que escribes se queda en tu ordenador.
 
+**[Cómo usar LexiDrift](../howto/es.md)**
+
 <p align="center"><a href="../../README.md">La guía completa está en inglés</a></p>

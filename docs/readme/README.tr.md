@@ -40,4 +40,6 @@ LexiDrift, sürekli görsel ve sesli dikteyi, insanların QWERTY ve Arapça Wind
 
 Bugün Windows üzerinde çalışanlar: yazma testi, hata haritası ve turlarınızdan öğrenip öğrendiklerini JSON profiline kaydeden bir düzeltici. Yapım aşamasında: sistem klavyesi. Yazdığınız her şey bilgisayarınızda kalır.
 
+**[LexiDrift nasıl kullanılır](../howto/tr.md)**
+
 <p align="center"><a href="../../README.md">Kılavuzun tamamı İngilizcedir</a></p>

@@ -40,4 +40,6 @@ LexiDrift aide à écrire sans faute et lisiblement en transformant une dictée 
 
 Disponible aujourd’hui, sous Windows : le test de frappe, la carte des erreurs et un correcteur qui apprend de vos séries et enregistre ce qu’il a appris dans un profil JSON. En construction : le clavier système. Tout ce que vous tapez reste sur votre ordinateur.
 
+**[Comment utiliser LexiDrift](../howto/fr.md)**
+
 <p align="center"><a href="../../README.md">Le guide complet est en anglais</a></p>

@@ -4,3 +4,16 @@
 @id	product.description	LexiDrift auttaa kirjoittamaan virheettömästi ja selkeästi. Se muuttaa jatkuvan nähdyn ja kuullun sanelun vähitellen karttuvaksi profiiliksi siitä, miten ihminen todella kirjoittaa esimerkiksi QWERTY-asettelulla ja Windowsin arabialaisella asettelulla. Se erottaa sijaintipoikkeamat kirjainten vaihtumisesta ja toistuvista tavoista, kuten teh → the, ja vie sitten JSON-profiilin, jossa on vain riittävän varmat kuviot ja jonka voi liittää järjestelmän näppäimistöön.
 @id	product.status	Toimii nyt Windowsissa: kirjoitustesti, virhekartta ja korjain, joka oppii kierroksistasi ja tallentaa oppimansa JSON-profiiliin. Vielä tekeillä: järjestelmän näppäimistö. Kaikki kirjoittamasi pysyy omalla tietokoneellasi.
 @id	readme.full_guide	Täysi ohje on englanniksi
+@id	howto.title	Näin käytät LexiDriftiä
+@id	howto.sample	Kuvissa on keksittyä kirjoitusta.
+@id	howto.app_languages	Itse sovellus on toistaiseksi englanniksi ja arabiaksi.
+@id	howto.round	Tee kierros
+@id	howto.round_text	Valitse näppäimistösi ja paina **Start** (aloita). Kirjoita, mitä näet tai kuulet, ja paina Enter jokaisen rivin jälkeen.
+@id	howto.mistakes	Katso virheesi
+@id	howto.mistakes_text	Avaa **My mistake map** (virhekartta). Mitä punaisempi näppäin, sitä useammin se menee väärin. Muutaman kierroksen jälkeen **What I can fix now** (mitä jo korjataan) alkaa täyttyä.
+@id	howto.look	Tee lukemisesta helppoa
+@id	howto.look_text	Valitse kieli ja värit ylhäältä. **High Contrast** (suuri kontrasti) on vaaleana ja tummana.
+@id	howto.keyboard	Korjaa kirjoitustasi muissa ohjelmissa
+@id	howto.keyboard_install	Tämä osa on uusi ja kokeiltu vain testeissä. Suorita `drivers\\windows\\install.cmd`, paina Windows + välilyönti ja valitse LexiDrift. **Fix my typing in other programs** määrää, mitä se tekee.
+@id	howto.keyboard_use	Välilyönti korjaa sanan, jonka kirjoitat usein väärin. Askelpalautin heti sen jälkeen palauttaa sanasi. Tab hyväksyy ehdotuksen.
+@id	howto.private	Kaikki pysyy omalla tietokoneellasi. Salasanakenttiin ei kosketa.

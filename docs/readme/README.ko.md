@@ -40,4 +40,6 @@ LexiDrift는 보고 듣는 받아쓰기를 꾸준히 모아 QWERTY와 Windows �
 
 지금 Windows에서 되는 것: 타자 테스트, 실수 지도, 그리고 연습에서 배운 내용을 JSON 프로필로 저장하는 교정기. 만드는 중: 시스템 키보드. 입력한 내용은 모두 내 컴퓨터에만 남습니다.
 
+**[LexiDrift 사용법](../howto/ko.md)**
+
 <p align="center"><a href="../../README.md">전체 안내서는 영어로 되어 있습니다</a></p>

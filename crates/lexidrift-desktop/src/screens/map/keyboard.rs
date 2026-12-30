@@ -31,6 +31,11 @@ pub fn view<'a>(ui: Ui, map: &'a MistakeMap, layout: &'a Layout) -> Element<'a, 
             row.push((x, code, letter));
         }
     }
+    // Colour alone sets the keys apart, unless the theme wants thick edges.
+    let edge = match ui.tokens.edge {
+        0 | 1 => border::rounded(6),
+        line => border::rounded(6).width(f32::from(line)).color(colour(ui.tokens.border)),
+    };
     let rows = rows.into_iter().map(|mut keys| {
         keys.sort_by(|a, b| a.0.total_cmp(&b.0));
         let indent = keys.first().map_or(0.0, |k| k.0 * KEY);
@@ -38,7 +43,7 @@ pub fn view<'a>(ui: Ui, map: &'a MistakeMap, layout: &'a Layout) -> Element<'a, 
             let fill = heat(&ui.tokens, map.keys.iter().find(|k| k.code == code));
             container(ui.text(letter, 22.0, ui.tokens.text))
                 .center(KEY - GAP)
-                .style(move |_| filled(colour(fill)).border(border::rounded(6)))
+                .style(move |_| filled(colour(fill)).border(edge))
                 .into()
         });
         row![space().width(indent), row(keys).spacing(GAP)].into()

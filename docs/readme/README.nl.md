@@ -40,4 +40,6 @@ LexiDrift helpt mensen foutloos en leesbaar te schrijven door doorlopende dictee
 
 Werkt nu, op Windows: de typetest, de foutenkaart en een corrector die van je rondes leert en het geleerde opslaat in een JSON-profiel. Nog in de maak: het systeemtoetsenbord. Alles wat je typt blijft op je eigen computer.
 
+**[Zo gebruik je LexiDrift](../howto/nl.md)**
+
 <p align="center"><a href="../../README.md">De volledige handleiding is in het Engels</a></p>

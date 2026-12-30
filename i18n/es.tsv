@@ -4,3 +4,16 @@
 @id	product.description	LexiDrift ayuda a escribir sin errores y de forma legible: convierte el dictado visual y sonoro continuo en un perfil gradual de cómo escribe realmente cada persona en teclados como QWERTY y el árabe de Windows. Separa el desvío de posición de los cambios de letras y de hábitos repetidos como teh → the, y luego exporta un perfil JSON, solo con patrones de confianza suficiente, listo para conectarse a un teclado del sistema.
 @id	product.status	Ya funciona, en Windows: la prueba de escritura, el mapa de errores y un corrector que aprende de tus rondas y guarda lo aprendido en un perfil JSON. En construcción: el teclado del sistema. Todo lo que escribes se queda en tu ordenador.
 @id	readme.full_guide	La guía completa está en inglés
+@id	howto.title	Cómo usar LexiDrift
+@id	howto.sample	Las imágenes muestran escritura inventada.
+@id	howto.app_languages	Por ahora, la aplicación está en inglés y árabe.
+@id	howto.round	Haz una ronda
+@id	howto.round_text	Elige tu teclado y pulsa **Start** (empezar). Escribe lo que ves u oyes y pulsa Intro después de cada línea.
+@id	howto.mistakes	Mira tus errores
+@id	howto.mistakes_text	Abre **My mistake map** (mapa de errores). Cuanto más roja es una tecla, más fallas en ella. Tras unas rondas, **What I can fix now** (lo que ya corrige) empieza a llenarse.
+@id	howto.look	Haz que sea fácil de leer
+@id	howto.look_text	Elige el idioma y los colores arriba. **High Contrast** (alto contraste) existe en claro y oscuro.
+@id	howto.keyboard	Corrige en otros programas
+@id	howto.keyboard_install	Esta parte es nueva y solo se ha probado en pruebas. Ejecuta `drivers\\windows\\install.cmd`, pulsa Windows + Espacio y elige LexiDrift. **Fix my typing in other programs** decide lo que hace.
+@id	howto.keyboard_use	Espacio corrige una palabra que sueles escribir mal. Retroceso justo después devuelve tu palabra. Tab acepta una sugerencia.
+@id	howto.private	Todo se queda en tu ordenador. No toca los campos de contraseña.

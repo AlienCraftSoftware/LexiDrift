@@ -40,4 +40,6 @@ LexiDrift auttaa kirjoittamaan virheettömästi ja selkeästi. Se muuttaa jatkuv
 
 Toimii nyt Windowsissa: kirjoitustesti, virhekartta ja korjain, joka oppii kierroksistasi ja tallentaa oppimansa JSON-profiiliin. Vielä tekeillä: järjestelmän näppäimistö. Kaikki kirjoittamasi pysyy omalla tietokoneellasi.
 
+**[Näin käytät LexiDriftiä](../howto/fi.md)**
+
 <p align="center"><a href="../../README.md">Täysi ohje on englanniksi</a></p>

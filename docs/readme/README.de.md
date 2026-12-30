@@ -40,4 +40,6 @@ LexiDrift hilft Menschen, fehlerfrei und lesbar zu schreiben. Aus fortlaufenden 
 
 Heute nutzbar, unter Windows: der Tipptest, die Fehlerkarte und eine Korrektur, die aus deinen Runden lernt und das Gelernte als JSON-Profil speichert. Noch im Bau: die Systemtastatur. Alles, was du tippst, bleibt auf deinem Computer.
 
+**[So benutzt du LexiDrift](../howto/de.md)**
+
 <p align="center"><a href="../../README.md">Die vollständige Anleitung gibt es auf Englisch</a></p>

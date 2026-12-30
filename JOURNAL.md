@@ -2,6 +2,26 @@
 
 Newest entry first.
 
+## 2026-12-29 - Step 4: Windows keyboard, spelling, High Contrast and the how-to
+
+Built, **not installed**: adding it to Windows needs the owner and an administrator. Decisions:
+
+- `drivers/<system>/` holds one folder per system. The thinking stays in the core (`live.rs`, `keyboard.rs`), so the
+  next driver only passes on keys and text.
+- It is a Windows text service, not a key logger: it reads only the text around the cursor, when Space or Backspace
+  is pressed.
+- **Spelling is only suggested.** Windows' own list comes first, `spellbook` with the person's Hunspell files second.
+  Only proven habits are fixed without asking.
+- Coral is the first theme. High Contrast was added, light and dark, with thick edges instead of colour alone.
+- `docs/howto/` is made by `lexidrift-readme`: 23 languages share 8 pictures (about 300 KB) of simulated typing.
+
+A `\` in a catalogue must be written twice; a wrong row is skipped without a word and English shows instead. A test
+now catches it.
+
+Tested with real Edit and RichEdit boxes: fix, undo, Tab, Learning, skipped programs, passwords. Not tested: the
+installed keyboard, browsers, Word, Store apps, terminals. 32-bit programs are not covered.
+Accessibility gaps, from iced 0.14: no screen reader support, and Tab does not reach buttons.
+
 ## 2026-12-29 - Step 3: the corrector and profile.json
 
 `core/profile.rs` learns, `core/correct.rs` corrects, and `correct.cmd` runs it on any text. The app writes
