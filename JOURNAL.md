@@ -2,6 +2,22 @@
 
 Newest entry first.
 
+## 2026-12-29 - The keyboard counts, beside the rounds
+
+Asked by the owner: speed, typos, and corrections by the person or by the keyboard, to stand beside the results of the app.
+Learning and Both now save numbers for each day in `usage.json`; Off and Assistive still save nothing. **All reports** shows them
+above the rounds. A key press only moves a clock: what was typed is read once, at Space, as before.
+Misspelled words themselves can be kept too, behind a switch that starts off, because names may be among them. Nothing
+learns from those: the meaning is only a guess.
+The options can open the folder, and delete everything the keyboard collected after asking once more. The rounds stay.
+Tested in real Windows text boxes, not yet in daily use. Not counted: a word ended with Enter, and fixes made with the mouse,
+the arrows or Ctrl + Backspace. The PDF reports do not have these numbers yet.
+
+## 2026-12-29 - `models` stays out of git
+
+Asked by the owner. `/models/`, common model files anywhere, and coverage files are ignored. `AGENTS.md` now says that
+`.gitignore` is kept up to date with each change.
+
 ## 2026-12-29 - Made-up typing in `data/synthetic`
 
 Asked by the owner. `tools/synthetic` makes it from our own sentences and six made-up people, always the same. `/data/` was

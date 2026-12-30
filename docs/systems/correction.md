@@ -59,6 +59,10 @@ Other misspelled words are only **suggested**. They change when you press Tab.
 | Assistive | yes | no |
 | Both | yes | yes |
 
+The modes that learn also count how much and how fast you type, and who fixed the mistakes (`usage.rs`). The app shows
+that above your rounds in **All reports**. It uses the same measure, five characters for a word, but keeps the two apart:
+a round has a right answer, everyday typing only has a word list.
+
 Practice rounds are always collected. The app makes a new profile when it opens and after each round, so a fix you make
 in another program counts from then on.
 
@@ -70,5 +74,7 @@ They are in the `LexiDrift` folder in your home folder.
 |---|---|---|
 | `sessions` | Your practice rounds, key by key | the app |
 | `noticed.json` | Pairs such as `teh` and `the`, how often and on how many days. Never the text around them | the keyboard |
+| `usage.json` | Numbers for each day: speed, misspelled words, and who fixed what. Never the text | the keyboard, in the modes that learn |
+| `misspelled.json` | Misspelled words with a guess, only if you want that. Nothing learns from them yet | the keyboard, in the modes that learn |
 | `profile.json` | What to fix | the app |
 | `keyboard.json` | The mode and other choices | the app |

@@ -296,7 +296,7 @@ fn clues(expected: &str, typed: &str, layout: &Layout) -> Vec<Clue> {
 }
 
 /// Lowercase, without the punctuation around it, so `The`, `the` and `the.` are one word.
-pub(crate) fn plain_word(word: &str) -> String {
+pub fn plain_word(word: &str) -> String {
     word.trim_matches(is_punctuation).to_lowercase()
 }
 

@@ -249,8 +249,31 @@
 @id	keyboard.remove	Kaldır
 @id	keyboard.privacy	Ne saklar
 @id	keyboard.privacy_typing	Yazdıklarınız asla kaydedilmez veya gönderilmez. Parola kutularına dokunulmaz.
-@id	keyboard.privacy_words	Öğrenme ve İkisi de, yalnızca düzelttiğiniz sözcük çiftlerini ("teh" ve "the" gibi) bu bilgisayara kaydeder.
+@id	keyboard.privacy_words	Öğrenme ve İkisi de, her gün için sayıları ve düzelttiğiniz sözcük çiftlerini ("teh" ve "the" gibi) bu bilgisayara kaydeder.
 @id	keyboard.spelling_more	Windows'a eklediğiniz dillerin sözcük listelerini kullanır. Diğerleri için fa.aff ve fa.dic gibi Hunspell dosyalarını turlarınızın yanındaki "dictionaries" klasörüne koyun.
+@id	usage.title	Günlük yazma
+@id	usage.today	Bugün
+@id	usage.total	Toplam
+@id	usage.typed	Sözcük: {words}
+@id	usage.speed	Hız: dakikada {words} sözcük, {characters} karakter
+@id	usage.misspelled	Yanlış yazılan: {count}
+@id	usage.by_you	Sizin düzelttiğiniz: {count}
+@id	usage.by_keyboard	Klavyenin düzelttiği: {count}
+@id	usage.suggestions	Kabul ettiğiniz öneriler: {count}
+@id	usage.taken_back	Geri aldığınız: {count}
+@id	usage.word	{typed} → {word} ({count})
+@id	usage.about	LexiDrift klavyesi Öğrenme ve İkisi de modlarında sayar, turlarınızdan ayrı. Boşluk tuşuna basınca sözcük sayılır.
+@id	usage.words	Yanlış yazılan sözcükler
+@id	usage.keep	Yanlış yazılan sözcükleri de bir tahminle sakla
+@id	usage.keep_more	Yalnızca Öğrenme ve İkisi de modlarında. Adlar da olabilir. Sözcükler bu bilgisayarda kalır ve henüz bunlarla bir şey düzeltilmez.
+@id	data.folder	Klasörü aç
+@id	data.folder_failed	Klasör açılamadı: {details}
+@id	data.delete	Klavyenin topladıklarını sil
+@id	data.ask	Klavyenin topladığı tüm sayılar ve sözcükler silinsin mi? Turlarınız ve ayarlarınız kalır. Bu geri alınamaz.
+@id	data.delete_yes	Evet, sil
+@id	data.keep	Hayır, kalsın
+@id	data.deleted	Silindi. Sıfırdan başlıyor.
+@id	data.delete_failed	Her şey silinemedi: {details}
 @id	home.automatic	Otomatik: {language}
 @id	options.title	Seçenekler
 @id	options.tray	Sistem tepsisine kapat

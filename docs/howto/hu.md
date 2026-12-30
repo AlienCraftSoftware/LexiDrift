@@ -41,6 +41,8 @@ Egy kör után három mutató jelzi, hogyan sikerült, csak a saját korábbi k�
 
 <p align="center"><img src="images/report.png" width="600" alt="Report"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="All reports"></p>
+
 A **Save as PDF** megőrizhető vagy kinyomtatható jelentést készít, diagramokkal és a számok magyarázatával. Az általad gépelt szavak is látszanak benne, ezért döntsd el, ki láthatja.
 
 ## 2. Nézd meg a hibáidat

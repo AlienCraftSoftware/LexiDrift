@@ -1,8 +1,10 @@
 //! Every round as a report: the gauges after a round, one round in full, and the list of all of them.
 
 use super::{App, Done, Screen};
+use lexidrift_core::keyboard::NoticedWord;
 use lexidrift_core::map::{Entry, MistakeMap, build};
 use lexidrift_core::score::{Kind, Places, Score, places};
+use lexidrift_core::usage::Counts;
 
 /// Unique for each round across all sessions: when the session started, and the round in it.
 pub type RoundId = (u64, u32);
@@ -50,6 +52,15 @@ pub struct ReportsScreen {
     /// Newest first.
     pub rounds: Vec<RoundScore>,
     pub shown: usize,
+    pub everyday: Option<Everyday>,
+}
+
+/// Typing in other programs, as the system keyboard counted it.
+pub struct Everyday {
+    pub today: Counts,
+    pub total: Counts,
+    /// Kept misspelled words, most often first.
+    pub misspelled: Vec<NoticedWord>,
 }
 
 impl App {
@@ -63,10 +74,21 @@ impl App {
             Show::All(shown) => {
                 let mut rounds = self.round_scores();
                 rounds.reverse();
-                Some(Screen::Reports(ReportsScreen { rounds, shown }))
+                Some(Screen::Reports(ReportsScreen { rounds, shown, everyday: self.everyday() }))
             }
         };
         self.screen = screen.unwrap_or(Screen::Home);
+    }
+
+    /// `None` when the system keyboard has counted nothing.
+    fn everyday(&self) -> Option<Everyday> {
+        let store = self.store.as_ref()?;
+        let usage = store.load_usage();
+        let total = usage.total();
+        let mut misspelled = store.load_misspelled().words;
+        misspelled.sort_by(|a, b| b.count.cmp(&a.count).then_with(|| a.typed.cmp(&b.typed)));
+        let today = usage.on(&jiff::Zoned::now().date().to_string());
+        (!total.is_empty()).then_some(Everyday { today, total, misspelled })
     }
 
     fn report(&self, round: RoundId, from_list: bool) -> Option<ReportScreen> {

@@ -43,6 +43,8 @@
 
 <p align="center"><img src="images/report.png" width="600" alt="Report"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="All reports"></p>
+
 **Save as PDF** יוצר דוח לשמירה או להדפסה, עם תרשימים והסבר על המספרים. הוא מציג מילים שהקלדת, אז כדאי לבחור מי יראה אותו.
 
 ## 2. לראות את השגיאות

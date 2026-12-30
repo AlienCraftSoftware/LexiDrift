@@ -41,6 +41,8 @@
 
 <p align="center"><img src="images/report.png" width="600" alt="Report"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="All reports"></p>
+
 **Save as PDF** रखने या छापने के लिए एक रिपोर्ट बनाता है, जिसमें चार्ट और संख्याओं की व्याख्या होती है। इसमें आपके टाइप किए शब्द दिखते हैं, इसलिए चुनें कि इसे कौन देखे।
 
 ## 2. अपनी गलतियाँ देखें

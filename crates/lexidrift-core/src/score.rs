@@ -5,7 +5,7 @@ use crate::record::{Cue, Source};
 use std::collections::BTreeMap;
 
 /// Five characters count as one word, the usual typing measure.
-const WORD: f64 = 5.0;
+pub const WORD: f64 = 5.0;
 /// A round stopped before this many lines says too little: one lucky line would stay the best for ever.
 pub const ENOUGH_LINES: usize = 3;
 

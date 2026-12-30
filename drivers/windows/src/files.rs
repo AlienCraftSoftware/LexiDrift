@@ -1,13 +1,17 @@
 //! The person's files in the LexiDrift folder: `profile.json` and `keyboard.json`, read again when they
-//! change, and `noticed.json`, which this keyboard writes.
+//! change, and `noticed.json`, `misspelled.json` and `usage.json`, which this keyboard writes.
 //!
 //! Programs from the Store may not see that folder. There the keyboard only types.
 
 use lexidrift_core::keyboard::{KeyboardSettings, Noticed};
 use lexidrift_core::profile::{KeyboardProfile, Profile};
+use lexidrift_core::usage::Usage;
+use serde::Serialize;
+use serde::de::DeserializeOwned;
 use std::fs::{self, File};
 use std::path::PathBuf;
 use std::time::SystemTime;
+use windows::Win32::System::SystemInformation::GetLocalTime;
 
 /// A file that is only read again after it changed.
 struct Watched<T> {
@@ -68,23 +72,50 @@ impl Files {
         self.keyboards.get().iter().find(known)
     }
 
-    /// Adds one word pair. Several programs may do this at once, so it takes turns; when another one is
-    /// busy this pair is let go, because nobody should wait for it while typing.
+    /// Adds one word pair that the person fixed.
     pub fn notice(&self, lang: &str, typed: String, word: String) -> Option<()> {
-        let turn = File::create(self.folder.join("noticed.lock")).ok()?;
+        let day = today()?;
+        self.update("noticed", |noticed: &mut Noticed| noticed.add(lang, typed, word, day))
+    }
+
+    /// Adds a misspelled word, with a guess of what was meant.
+    pub fn misspelled(&self, lang: &str, typed: String, guess: String) -> Option<()> {
+        let day = today()?;
+        self.update("misspelled", |words: &mut Noticed| words.add(lang, typed, guess, day))
+    }
+
+    /// Adds what was counted since the last time.
+    pub fn count(&self, more: &Usage) -> Option<()> {
+        self.update("usage", |usage: &mut Usage| usage.merge(more))
+    }
+
+    /// Changes one file. Several programs may do this at once, so they take turns; when another one is busy
+    /// this change is let go, because nobody should wait for it while typing.
+    fn update<T>(&self, name: &str, change: impl FnOnce(&mut T)) -> Option<()>
+    where
+        T: Default + Serialize + DeserializeOwned,
+    {
+        let turn = File::create(self.folder.join(format!("{name}.lock"))).ok()?;
         turn.try_lock().ok()?;
-        let path = self.folder.join("noticed.json");
-        let mut noticed: Noticed = match fs::read_to_string(&path) {
+        let path = self.folder.join(format!("{name}.json"));
+        let mut value: T = match fs::read_to_string(&path) {
             // A damaged file is left as it is.
             Ok(json) => serde_json::from_str(&json).ok()?,
-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Noticed::default(),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => T::default(),
             Err(_) => return None,
         };
-        noticed.add(lang, typed, word, today()?);
+        change(&mut value);
         let draft = path.with_extension("json.tmp");
-        fs::write(&draft, serde_json::to_string_pretty(&noticed).ok()?).ok()?;
+        fs::write(&draft, serde_json::to_string_pretty(&value).ok()?).ok()?;
         fs::rename(draft, path).ok()
     }
+}
+
+/// Today where the person is, such as `2026-12-29`.
+pub fn date() -> String {
+    // SAFETY: only reads the clock.
+    let now = unsafe { GetLocalTime() };
+    format!("{:04}-{:02}-{:02}", now.wYear, now.wMonth, now.wDay)
 }
 
 fn today() -> Option<u64> {

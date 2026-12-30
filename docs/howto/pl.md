@@ -41,6 +41,8 @@ Po rundzie trzy wskaźniki pokazują, jak poszło, w porównaniu tylko z twoimi 
 
 <p align="center"><img src="images/report.png" width="600" alt="Report"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="All reports"></p>
+
 **Save as PDF** tworzy raport do zachowania lub wydrukowania, z wykresami i objaśnieniem liczb. Widać w nim wpisane przez ciebie słowa, więc zdecyduj, kto go zobaczy.
 
 ## 2. Zobacz swoje błędy

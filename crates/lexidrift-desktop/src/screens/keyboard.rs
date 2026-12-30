@@ -37,6 +37,7 @@ fn keyboard<'a>(app: &'a App, screen: &'a KeyboardScreen) -> Column<'a, Message>
     let modes = KeyboardMode::ALL.map(|mode| mode_line(ui, mode, screen.settings.mode == mode));
     let suggest = Message::Keyboard(KeyboardChange::Suggest);
     let tray = Message::Set(Setting::CloseToTray(!app.settings.close_to_tray));
+    let keep = Message::Keyboard(KeyboardChange::KeepMisspelled);
     column![
         ui.section(
             words(id::KEYBOARD_TITLE),
@@ -54,6 +55,13 @@ fn keyboard<'a>(app: &'a App, screen: &'a KeyboardScreen) -> Column<'a, Message>
             ]
         ),
         ui.section(
+            words(id::USAGE_WORDS),
+            vec![
+                ui.switch(words(id::USAGE_KEEP), screen.settings.keep_misspelled, keep),
+                ui.small(words(id::USAGE_KEEP_MORE)).into(),
+            ]
+        ),
+        ui.section(
             words(id::OPTIONS_TRAY),
             vec![ui.switch(words(id::OPTIONS_TRAY_ABOUT), app.settings.close_to_tray, tray)]
         ),
@@ -62,10 +70,31 @@ fn keyboard<'a>(app: &'a App, screen: &'a KeyboardScreen) -> Column<'a, Message>
             words(id::KEYBOARD_PRIVACY),
             vec![
                 ui.body(words(id::KEYBOARD_PRIVACY_TYPING)).into(),
-                ui.body(words(id::KEYBOARD_PRIVACY_WORDS)).into()
+                ui.body(words(id::KEYBOARD_PRIVACY_WORDS)).into(),
+                data(ui, screen.deleting),
             ]
         ),
     ]
+}
+
+/// Opens the folder, and deletes what the keyboard collected after asking once more.
+fn data<'a>(ui: Ui, deleting: bool) -> Element<'a, Message> {
+    let button = |text, change| ui.button(ui.words.text(text), Message::Keyboard(change));
+    if deleting {
+        let answers = row![
+            button(id::DATA_KEEP, KeyboardChange::AskDelete(false)),
+            button(id::DATA_DELETE_YES, KeyboardChange::Delete),
+        ];
+        return column![ui.ink(ui.words.text(id::DATA_ASK), ui.tokens.bad), answers.spacing(12)]
+            .spacing(8)
+            .into();
+    }
+    row![
+        button(id::DATA_FOLDER, KeyboardChange::OpenFolder),
+        button(id::DATA_DELETE, KeyboardChange::AskDelete(true)),
+    ]
+    .spacing(12)
+    .into()
 }
 
 /// A mode to choose, with what it does beside it.

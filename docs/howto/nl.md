@@ -41,6 +41,8 @@ Na een ronde tonen drie meters hoe het ging, alleen vergeleken met je eigen eerd
 
 <p align="center"><img src="images/report.png" width="600" alt="Report"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="All reports"></p>
+
 **Save as PDF** maakt een rapport om te bewaren of af te drukken, met grafieken en uitleg bij de getallen. Er staan woorden in die je hebt getypt, dus kies wie het ziet.
 
 ## 2. Bekijk je fouten

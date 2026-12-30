@@ -41,6 +41,8 @@ Après une série, trois jauges montrent le résultat, comparé seulement à vos
 
 <p align="center"><img src="images/report.png" width="600" alt="Rapport"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="Tous les rapports"></p>
+
 **Enregistrer en PDF** crée un rapport à garder ou à imprimer, avec des graphiques et une explication des chiffres. Il montre des mots que vous avez tapés : choisissez qui le voit.
 
 ## 2. Voir vos erreurs

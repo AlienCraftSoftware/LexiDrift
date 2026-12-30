@@ -43,6 +43,8 @@
 
 <p align="center"><img src="images/report.png" width="600" alt="Report"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="All reports"></p>
+
 **Save as PDF** گزارشی برای نگه‌داشتن یا چاپ می‌سازد، با نمودار و توضیح عددها. واژه‌هایی را که نوشته‌اید نشان می‌دهد، پس خودتان انتخاب کنید چه کسی آن را ببیند.
 
 ## 2. خطاهایتان را ببینید

@@ -41,6 +41,8 @@ After a round, three gauges show how it went, compared only with your own earlie
 
 <p align="center"><img src="images/report.png" width="600" alt="Report"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="All reports"></p>
+
 **Save as PDF** makes a report to keep or print, with charts and an explanation of the numbers. It shows words you typed, so choose who sees it.
 
 ## 2. See your mistakes

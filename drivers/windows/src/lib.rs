@@ -8,6 +8,7 @@
 #![allow(linker_messages)]
 
 mod bubble;
+mod counter;
 mod files;
 mod server;
 pub mod service;

@@ -41,6 +41,8 @@ Bir turdan sonra üç gösterge, yalnızca kendi önceki turlarınıza göre nas
 
 <p align="center"><img src="images/report.png" width="600" alt="Rapor"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="Tüm raporlar"></p>
+
 **PDF olarak kaydet**, saklamak ya da yazdırmak için grafikli ve sayıları açıklayan bir rapor hazırlar. Yazdığınız sözcükleri gösterir, bu yüzden kimin göreceğini siz seçin.
 
 ## 2. Hatalarınızı görün

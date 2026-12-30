@@ -24,6 +24,14 @@ map.json
 keyboard.json
 noticed.json
 
+# Downloaded or trained models: too big for git. The endings catch a copy put anywhere else.
+/models/
+*.safetensors
+*.gguf
+*.onnx
+*.pt
+*.pth
+
 # Private: secrets and personal settings.
 .env
 .env.*
@@ -36,6 +44,8 @@ noticed.json
 /.agents/records/
 __pycache__/
 *.log
+*.profraw
+*.profdata
 
 # Windows.
 Thumbs.db

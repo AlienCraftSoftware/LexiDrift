@@ -249,8 +249,31 @@
 @id	keyboard.remove	Togli
 @id	keyboard.privacy	Che cosa conserva
 @id	keyboard.privacy_typing	Ciò che scrivi non viene mai salvato né inviato. I campi delle password non vengono toccati.
-@id	keyboard.privacy_words	Impara ed Entrambi salvano solo le coppie di parole che hai corretto, come "teh" e "the", su questo computer.
+@id	keyboard.privacy_words	Impara ed Entrambi salvano numeri per ogni giorno e le coppie di parole che hai corretto, come "teh" e "the", su questo computer.
 @id	keyboard.spelling_more	Usa gli elenchi di parole delle lingue aggiunte a Windows. Per le altre, metti file Hunspell come fa.aff e fa.dic nella cartella "dictionaries", accanto ai tuoi turni.
+@id	usage.title	Scrittura quotidiana
+@id	usage.today	Oggi
+@id	usage.total	In totale
+@id	usage.typed	Parole: {words}
+@id	usage.speed	Velocità: {words} parole, {characters} caratteri al minuto
+@id	usage.misspelled	Scritte male: {count}
+@id	usage.by_you	Corrette da te: {count}
+@id	usage.by_keyboard	Corrette dalla tastiera: {count}
+@id	usage.suggestions	Suggerimenti accettati: {count}
+@id	usage.taken_back	Annullate da te: {count}
+@id	usage.word	{typed} → {word} ({count})
+@id	usage.about	Contato dalla tastiera LexiDrift in Impara ed Entrambi, separato dai tuoi turni. Una parola conta quando premi Spazio.
+@id	usage.words	Parole scritte male
+@id	usage.keep	Conserva anche le parole scritte male, con un'ipotesi
+@id	usage.keep_more	Solo in Impara ed Entrambi. Può includere nomi. Le parole restano su questo computer e per ora non correggono nulla.
+@id	data.folder	Apri la cartella
+@id	data.folder_failed	Impossibile aprire la cartella: {details}
+@id	data.delete	Elimina ciò che la tastiera ha raccolto
+@id	data.ask	Eliminare tutti i numeri e le parole raccolti dalla tastiera? I tuoi turni e le impostazioni restano. Non si può annullare.
+@id	data.delete_yes	Sì, elimina
+@id	data.keep	No, conserva
+@id	data.deleted	Eliminato. Si riparte da zero.
+@id	data.delete_failed	Non è stato possibile eliminare tutto: {details}
 @id	home.automatic	Automatico: {language}
 @id	options.title	Opzioni
 @id	options.tray	Chiudi nell'area di notifica

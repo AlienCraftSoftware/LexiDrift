@@ -41,6 +41,8 @@ Kierroksen jälkeen kolme mittaria näyttää, miten se sujui, verrattuna vain o
 
 <p align="center"><img src="images/report.png" width="600" alt="Report"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="All reports"></p>
+
 **Save as PDF** tekee raportin talteen tai tulostettavaksi, kaavioineen ja lukujen selityksineen. Siinä näkyy kirjoittamiasi sanoja, joten valitse, kuka sen näkee.
 
 ## 2. Katso virheesi

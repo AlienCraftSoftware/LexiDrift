@@ -249,8 +249,31 @@
 @id	keyboard.remove	Retirer
 @id	keyboard.privacy	Ce qu’il garde
 @id	keyboard.privacy_typing	Votre frappe n’est jamais enregistrée ni envoyée. Il ne touche pas aux champs de mot de passe.
-@id	keyboard.privacy_words	Apprendre et Les deux gardent seulement les paires de mots que vous avez corrigées, comme « teh » et « the », sur cet ordinateur.
+@id	keyboard.privacy_words	Apprendre et Les deux gardent des chiffres pour chaque jour et les paires de mots que vous avez corrigées, comme « teh » et « the », sur cet ordinateur.
 @id	keyboard.spelling_more	Utilise les listes de mots des langues ajoutées à Windows. Pour les autres, mettez des fichiers Hunspell comme fa.aff et fa.dic dans le dossier « dictionaries », à côté de vos séries.
+@id	usage.title	Frappe au quotidien
+@id	usage.today	Aujourd’hui
+@id	usage.total	Au total
+@id	usage.typed	Mots : {words}
+@id	usage.speed	Vitesse : {words} mots, {characters} caractères par minute
+@id	usage.misspelled	Mal écrits : {count}
+@id	usage.by_you	Corrigés par vous : {count}
+@id	usage.by_keyboard	Corrigés par le clavier : {count}
+@id	usage.suggestions	Suggestions acceptées : {count}
+@id	usage.taken_back	Annulés par vous : {count}
+@id	usage.word	{typed} → {word} ({count})
+@id	usage.about	Compté par le clavier LexiDrift dans Apprendre et Les deux, à part de vos séries. Un mot compte quand vous appuyez sur Espace.
+@id	usage.words	Mots mal écrits
+@id	usage.keep	Garder aussi les mots mal écrits, avec une supposition
+@id	usage.keep_more	Seulement dans Apprendre et Les deux. Cela peut inclure des noms. Les mots restent sur cet ordinateur et ne servent encore à aucune correction.
+@id	data.folder	Ouvrir le dossier
+@id	data.folder_failed	Impossible d’ouvrir le dossier : {details}
+@id	data.delete	Supprimer ce que le clavier a recueilli
+@id	data.ask	Supprimer tous les chiffres et mots recueillis par le clavier ? Vos séries et réglages restent. C’est définitif.
+@id	data.delete_yes	Oui, supprimer
+@id	data.keep	Non, garder
+@id	data.deleted	Supprimé. On repart de zéro.
+@id	data.delete_failed	Tout n’a pas pu être supprimé : {details}
 @id	home.automatic	Automatique : {language}
 @id	options.title	Options
 @id	options.tray	Fermer dans la zone de notification

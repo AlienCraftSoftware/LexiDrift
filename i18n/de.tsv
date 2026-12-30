@@ -249,8 +249,31 @@
 @id	keyboard.remove	Entfernen
 @id	keyboard.privacy	Was sie behält
 @id	keyboard.privacy_typing	Was du tippst, wird nie gespeichert oder gesendet. Passwortfelder bleiben unberührt.
-@id	keyboard.privacy_words	Lernen und Beides speichern nur die Wortpaare, die du korrigiert hast, etwa "teh" und "the", auf diesem Computer.
+@id	keyboard.privacy_words	Lernen und Beides speichern Zahlen für jeden Tag und die Wortpaare, die du korrigiert hast, etwa "teh" und "the", auf diesem Computer.
 @id	keyboard.spelling_more	Nutzt die Wortlisten der Sprachen, die du in Windows hinzugefügt hast. Für andere lege Hunspell-Dateien wie fa.aff und fa.dic in den Ordner "dictionaries" neben deinen Runden.
+@id	usage.title	Tippen im Alltag
+@id	usage.today	Heute
+@id	usage.total	Insgesamt
+@id	usage.typed	Wörter: {words}
+@id	usage.speed	Tempo: {words} Wörter, {characters} Zeichen pro Minute
+@id	usage.misspelled	Falsch geschrieben: {count}
+@id	usage.by_you	Von dir korrigiert: {count}
+@id	usage.by_keyboard	Von der Tastatur korrigiert: {count}
+@id	usage.suggestions	Angenommene Vorschläge: {count}
+@id	usage.taken_back	Von dir zurückgenommen: {count}
+@id	usage.word	{typed} → {word} ({count})
+@id	usage.about	Gezählt von der LexiDrift-Tastatur in Lernen und Beides, getrennt von deinen Runden. Ein Wort zählt, wenn du die Leertaste drückst.
+@id	usage.words	Falsch geschriebene Wörter
+@id	usage.keep	Auch die falsch geschriebenen Wörter behalten, mit einer Vermutung
+@id	usage.keep_more	Nur in Lernen und Beides. Das können auch Namen sein. Die Wörter bleiben auf diesem Computer, und noch wird nichts damit korrigiert.
+@id	data.folder	Ordner öffnen
+@id	data.folder_failed	Der Ordner ließ sich nicht öffnen: {details}
+@id	data.delete	Gesammeltes der Tastatur löschen
+@id	data.ask	Alle Zahlen und Wörter löschen, die die Tastatur gesammelt hat? Deine Runden und Einstellungen bleiben. Das lässt sich nicht rückgängig machen.
+@id	data.delete_yes	Ja, löschen
+@id	data.keep	Nein, behalten
+@id	data.deleted	Gelöscht. Es beginnt wieder bei null.
+@id	data.delete_failed	Nicht alles ließ sich löschen: {details}
 @id	home.automatic	Automatisch: {language}
 @id	options.title	Optionen
 @id	options.tray	In den Infobereich schließen

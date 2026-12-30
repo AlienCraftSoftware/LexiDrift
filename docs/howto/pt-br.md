@@ -41,6 +41,8 @@ Depois de uma rodada, três medidores mostram como foi, comparada só com as sua
 
 <p align="center"><img src="images/report.png" width="600" alt="Relatório"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="Todos os relatórios"></p>
+
 **Salvar como PDF** cria um relatório para guardar ou imprimir, com gráficos e uma explicação dos números. Ele mostra palavras que você digitou, então escolha quem vai ver.
 
 ## 2. Veja seus erros

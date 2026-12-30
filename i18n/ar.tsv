@@ -232,8 +232,31 @@
 @id	keyboard.remove	احذف
 @id	keyboard.privacy	ما الذي تحفظه
 @id	keyboard.privacy_typing	لا تُحفظ كتابتك ولا تُرسل أبدًا. ولا تتدخل في خانات كلمات المرور.
-@id	keyboard.privacy_words	في وضعي التعلم وكلاهما تُحفظ فقط أزواج الكلمات التي صححتها، مثل "teh" و"the"، على هذا الجهاز.
+@id	keyboard.privacy_words	في وضعي التعلم وكلاهما تُحفظ أرقام لكل يوم، وأزواج الكلمات التي صححتها، مثل "teh" و"the"، على هذا الجهاز.
 @id	keyboard.spelling_more	تستخدم قوائم كلمات اللغات التي أضفتها إلى Windows. وللغات الأخرى ضع ملفات Hunspell مثل fa.aff و fa.dic في مجلد "dictionaries" بجانب جولاتك.
+@id	usage.title	الكتابة اليومية
+@id	usage.today	اليوم
+@id	usage.total	المجموع
+@id	usage.typed	الكلمات: {words}
+@id	usage.speed	السرعة: {words} كلمة، {characters} حرفًا في الدقيقة
+@id	usage.misspelled	كلمات بها خطأ: {count}
+@id	usage.by_you	صححتها أنت: {count}
+@id	usage.by_keyboard	صححتها لوحة المفاتيح: {count}
+@id	usage.suggestions	اقتراحات قبلتها: {count}
+@id	usage.taken_back	تراجعت عنها: {count}
+@id	usage.word	{typed} ← {word} ({count})
+@id	usage.about	تعدّها لوحة مفاتيح LexiDrift في وضعي التعلم وكلاهما، منفصلة عن جولاتك. تُحسب الكلمة عند ضغط المسافة.
+@id	usage.words	كلمات بها خطأ
+@id	usage.keep	احفظ أيضًا الكلمات الخاطئة مع تخمين للصواب
+@id	usage.keep_more	فقط في وضعي التعلم وكلاهما. قد يشمل ذلك أسماء. تبقى الكلمات على هذا الجهاز، ولا يُصحح بها شيء بعد.
+@id	data.folder	افتح المجلد
+@id	data.folder_failed	تعذر فتح المجلد: {details}
+@id	data.delete	احذف ما جمعته لوحة المفاتيح
+@id	data.ask	هل تريد حذف كل الأرقام والكلمات التي جمعتها لوحة المفاتيح؟ تبقى جولاتك وإعداداتك. لا يمكن التراجع عن ذلك.
+@id	data.delete_yes	نعم، احذف
+@id	data.keep	لا، أبقها
+@id	data.deleted	تم الحذف. يبدأ العد من الصفر.
+@id	data.delete_failed	تعذر حذف كل شيء: {details}
 @id	howto.title	كيف تستخدم LexiDrift
 @id	howto.sample	الصور تعرض كتابة مصطنعة.
 @id	howto.app_languages	التطبيق نفسه ليس بهذه اللغة بعد.

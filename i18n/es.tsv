@@ -249,8 +249,31 @@
 @id	keyboard.remove	Quitar
 @id	keyboard.privacy	Qué guarda
 @id	keyboard.privacy_typing	Lo que escribes nunca se guarda ni se envía. No toca los campos de contraseña.
-@id	keyboard.privacy_words	Aprender y Ambos guardan solo los pares de palabras que corregiste, como "teh" y "the", en este ordenador.
+@id	keyboard.privacy_words	Aprender y Ambos guardan números de cada día y los pares de palabras que corregiste, como "teh" y "the", en este ordenador.
 @id	keyboard.spelling_more	Usa las listas de palabras de los idiomas que añadiste a Windows. Para otros, pon archivos Hunspell como fa.aff y fa.dic en la carpeta "dictionaries", junto a tus rondas.
+@id	usage.title	Escritura diaria
+@id	usage.today	Hoy
+@id	usage.total	En total
+@id	usage.typed	Palabras: {words}
+@id	usage.speed	Velocidad: {words} palabras, {characters} caracteres por minuto
+@id	usage.misspelled	Mal escritas: {count}
+@id	usage.by_you	Corregidas por ti: {count}
+@id	usage.by_keyboard	Corregidas por el teclado: {count}
+@id	usage.suggestions	Sugerencias aceptadas: {count}
+@id	usage.taken_back	Deshechas por ti: {count}
+@id	usage.word	{typed} → {word} ({count})
+@id	usage.about	Lo cuenta el teclado LexiDrift en Aprender y Ambos, aparte de tus rondas. Una palabra cuenta al pulsar Espacio.
+@id	usage.words	Palabras mal escritas
+@id	usage.keep	Guardar también las palabras mal escritas, con una suposición
+@id	usage.keep_more	Solo en Aprender y Ambos. Puede incluir nombres. Las palabras se quedan en este ordenador y aún no se corrige nada con ellas.
+@id	data.folder	Abrir la carpeta
+@id	data.folder_failed	No se pudo abrir la carpeta: {details}
+@id	data.delete	Borrar lo que reunió el teclado
+@id	data.ask	¿Borrar todos los números y palabras que reunió el teclado? Tus rondas y ajustes se quedan. No se puede deshacer.
+@id	data.delete_yes	Sí, borrar
+@id	data.keep	No, conservar
+@id	data.deleted	Borrado. Empieza otra vez desde cero.
+@id	data.delete_failed	No se pudo borrar todo: {details}
 @id	home.automatic	Automático: {language}
 @id	options.title	Opciones
 @id	options.tray	Cerrar a la bandeja del sistema

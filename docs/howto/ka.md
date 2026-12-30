@@ -41,6 +41,8 @@
 
 <p align="center"><img src="images/report.png" width="600" alt="Report"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="All reports"></p>
+
 **Save as PDF** ქმნის ანგარიშს შესანახად ან დასაბეჭდად, დიაგრამებითა და რიცხვების ახსნით. მასში ჩანს თქვენი აკრეფილი სიტყვები, ამიტომ თავად აირჩიეთ, ვინ ნახავს.
 
 ## 2. ნახეთ თქვენი შეცდომები

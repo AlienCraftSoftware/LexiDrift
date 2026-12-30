@@ -41,6 +41,8 @@ Efter en omgång visar tre mätare hur det gick, bara jämfört med dina egna ti
 
 <p align="center"><img src="images/report.png" width="600" alt="Report"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="All reports"></p>
+
 **Save as PDF** gör en rapport att spara eller skriva ut, med diagram och en förklaring av siffrorna. Den visar ord som du har skrivit, så välj vem som får se den.
 
 ## 2. Se dina fel

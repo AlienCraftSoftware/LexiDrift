@@ -20,3 +20,4 @@ pub mod stats;
 pub mod text;
 pub mod theme;
 pub mod trial;
+pub mod usage;

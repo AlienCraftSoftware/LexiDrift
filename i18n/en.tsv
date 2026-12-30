@@ -232,8 +232,31 @@
 @id	keyboard.remove	Remove
 @id	keyboard.privacy	What it keeps
 @id	keyboard.privacy_typing	Your typing is never saved or sent. Password boxes are left alone.
-@id	keyboard.privacy_words	Learning and Both save only the word pairs you fixed, such as "teh" and "the", on this computer.
+@id	keyboard.privacy_words	Learning and Both save numbers for each day, and the word pairs you fixed, such as "teh" and "the", on this computer.
 @id	keyboard.spelling_more	Uses the word lists of the languages you added to Windows. For others, put Hunspell files such as fa.aff and fa.dic in the "dictionaries" folder beside your rounds.
+@id	usage.title	Everyday typing
+@id	usage.today	Today
+@id	usage.total	In total
+@id	usage.typed	Words: {words}
+@id	usage.speed	Speed: {words} words, {characters} characters a minute
+@id	usage.misspelled	Misspelled: {count}
+@id	usage.by_you	Fixed by you: {count}
+@id	usage.by_keyboard	Fixed by the keyboard: {count}
+@id	usage.suggestions	Suggestions you took: {count}
+@id	usage.taken_back	Taken back by you: {count}
+@id	usage.word	{typed} → {word} ({count})
+@id	usage.about	Counted by the LexiDrift keyboard in Learning and Both, apart from your rounds. Words count when you press Space.
+@id	usage.words	Misspelled words
+@id	usage.keep	Also keep the misspelled words, with a guess
+@id	usage.keep_more	Only in Learning and Both. This can include names. The words stay on this computer, and nothing is corrected with them yet.
+@id	data.folder	Open the folder
+@id	data.folder_failed	The folder could not be opened: {details}
+@id	data.delete	Delete what the keyboard collected
+@id	data.ask	Delete all numbers and words the keyboard collected? Your rounds and settings stay. This cannot be undone.
+@id	data.delete_yes	Yes, delete
+@id	data.keep	No, keep them
+@id	data.deleted	Deleted. It starts again from zero.
+@id	data.delete_failed	Not everything could be deleted: {details}
 @id	howto.title	How to use LexiDrift
 @id	howto.sample	The pictures show made-up typing.
 @id	howto.app_languages	The app itself is not in this language yet.

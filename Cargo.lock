@@ -2249,6 +2249,7 @@ version = "0.0.1"
 dependencies = [
  "lexidrift-core",
  "lexidrift-words",
+ "serde",
  "serde_json",
  "windows 0.62.2",
  "windows-core 0.62.2",

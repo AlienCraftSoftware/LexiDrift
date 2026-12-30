@@ -41,6 +41,8 @@ Nach einer Runde zeigen drei Anzeigen, wie es lief, nur mit deinen eigenen früh
 
 <p align="center"><img src="images/report.png" width="600" alt="Bericht"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="Alle Berichte"></p>
+
 **Als PDF speichern** macht einen Bericht zum Aufheben oder Drucken, mit Diagrammen und einer Erklärung der Zahlen. Er zeigt Wörter, die du getippt hast. Überlege also, wer ihn sieht.
 
 ## 2. Deine Fehler sehen

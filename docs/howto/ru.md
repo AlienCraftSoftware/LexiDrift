@@ -41,6 +41,8 @@
 
 <p align="center"><img src="images/report.png" width="600" alt="Report"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="All reports"></p>
+
 **Save as PDF** создаёт отчёт, который можно сохранить или напечатать, с графиками и объяснением чисел. В нём видны набранные вами слова, поэтому решите, кому его показать.
 
 ## 2. Посмотрите свои ошибки

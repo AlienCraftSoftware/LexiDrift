@@ -15,7 +15,7 @@ pub use frame::{Frame, Menu};
 pub use go::Place;
 pub use map::MapScreen;
 pub use pad::{Did, PAD, PadChange, PadLine, PadScreen};
-pub use reports::{PAGE, ReportScreen, ReportsScreen, RoundId, RoundScore, Show};
+pub use reports::{Everyday, PAGE, ReportScreen, ReportsScreen, RoundId, RoundScore, Show};
 pub use rounds::Round;
 pub use system_keyboard::{KeyboardChange, KeyboardScreen};
 

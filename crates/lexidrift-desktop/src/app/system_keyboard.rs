@@ -4,6 +4,7 @@ use super::{App, Screen};
 use crate::store::Store;
 use crate::tray::Tray;
 use lexidrift_core::keyboard::{KeyboardMode, KeyboardSettings};
+use lexidrift_core::profile::Profile;
 use lexidrift_i18n::id;
 
 /// The keyboard settings screen.
@@ -11,6 +12,8 @@ pub struct KeyboardScreen {
     pub settings: KeyboardSettings,
     /// The program name being typed.
     pub program: String,
+    /// Asking whether everything it collected should go.
+    pub deleting: bool,
 }
 
 #[derive(Debug, Clone)]
@@ -18,9 +21,16 @@ pub enum KeyboardChange {
     Mode(KeyboardMode),
     /// Turns suggesting on or off.
     Suggest,
+    /// Turns keeping misspelled words on or off.
+    KeepMisspelled,
     Program(String),
     AddProgram,
     RemoveProgram(String),
+    OpenFolder,
+    /// Asks first, or stops asking.
+    AskDelete(bool),
+    /// Deletes everything the keyboard collected.
+    Delete,
 }
 
 impl App {
@@ -30,22 +40,34 @@ impl App {
             self.finish_round();
         }
         let settings = self.keyboard_settings();
-        self.screen = Screen::Keyboard(KeyboardScreen { settings, program: String::new() });
+        self.screen = Screen::Keyboard(KeyboardScreen { settings, program: String::new(), deleting: false });
     }
 
     /// Also from the icon by the clock, so on any screen.
     pub(super) fn change_keyboard(&mut self, change: KeyboardChange) {
+        match change {
+            KeyboardChange::OpenFolder => return self.open_folder(),
+            KeyboardChange::Delete => return self.forget_keyboard(),
+            _ => {}
+        }
         let mut settings = self.keyboard_settings();
         let screen = if let Screen::Keyboard(screen) = &mut self.screen { Some(screen) } else { None };
         let mut added = false;
         match (change, &screen) {
             (KeyboardChange::Mode(mode), _) => settings.mode = mode,
             (KeyboardChange::Suggest, _) => settings.suggest = !settings.suggest,
+            (KeyboardChange::KeepMisspelled, _) => settings.keep_misspelled = !settings.keep_misspelled,
             (KeyboardChange::RemoveProgram(name), _) => settings.off_in.retain(|p| *p != name),
             (KeyboardChange::AddProgram, Some(screen)) if settings.turn_off_in(&screen.program) => {
                 added = true
             }
-            (KeyboardChange::AddProgram, _) => return,
+            (KeyboardChange::AddProgram | KeyboardChange::OpenFolder | KeyboardChange::Delete, _) => return,
+            (KeyboardChange::AskDelete(ask), _) => {
+                if let Some(screen) = screen {
+                    screen.deleting = ask;
+                }
+                return;
+            }
             (KeyboardChange::Program(name), _) => {
                 if let Some(screen) = screen {
                     screen.program = name;
@@ -60,6 +82,27 @@ impl App {
             screen.settings = settings.clone();
         }
         self.save_keyboard(&settings);
+    }
+
+    fn open_folder(&mut self) {
+        if let Some(Err(e)) = self.store.as_ref().map(|s| crate::print::pdf::open(s.dir())) {
+            self.notice = self.problem(id::DATA_FOLDER_FAILED, &e);
+        }
+    }
+
+    /// Also forgets the corrections that came from it, and learns again from the rounds alone.
+    fn forget_keyboard(&mut self) {
+        let Some(store) = self.store.clone() else { return };
+        if let Screen::Keyboard(screen) = &mut self.screen {
+            screen.deleting = false;
+        }
+        self.keyboards.clear();
+        let deleted = store.forget_keyboard().and_then(|()| store.save_profile(&Profile::new(vec![])));
+        self.notice = match deleted {
+            Ok(()) => Some(self.words().text(id::DATA_DELETED).to_owned()),
+            Err(e) => self.problem(id::DATA_DELETE_FAILED, &e),
+        };
+        self.learn();
     }
 
     /// Shows or takes away the icon by the clock, in the language in use.

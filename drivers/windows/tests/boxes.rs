@@ -4,6 +4,7 @@
 
 use lexidrift_core::keyboard::{KeyboardMode, KeyboardSettings, Noticed};
 use lexidrift_core::profile::{KeyboardProfile, Profile, WordFix};
+use lexidrift_core::usage::Usage;
 use lexidrift_keyboard::service::Service;
 use std::path::{Path, PathBuf};
 use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
@@ -45,7 +46,7 @@ fn folder(name: &str, mode: KeyboardMode) -> PathBuf {
     };
     let profile = serde_json::to_string(&Profile::new(vec![keyboard])).unwrap();
     std::fs::write(dir.join("profile.json"), profile).unwrap();
-    choose(&dir, &KeyboardSettings { mode, suggest: false, off_in: vec![] });
+    choose(&dir, &KeyboardSettings { mode, suggest: false, ..KeyboardSettings::default() });
     dir
 }
 
@@ -146,6 +147,16 @@ impl Typist {
         String::from_utf16_lossy(&buffer[..length]).replace("\r\n", "\n")
     }
 
+    /// The person clicks somewhere else.
+    fn leave(&self) {
+        unsafe { self.sink.OnSetFocus(false).unwrap() };
+    }
+
+    fn usage(&self) -> Option<Usage> {
+        let json = std::fs::read_to_string(self.dir.join("usage.json")).ok()?;
+        Some(serde_json::from_str(&json).unwrap())
+    }
+
     fn noticed(&self) -> Vec<(String, String, usize)> {
         let Ok(json) = std::fs::read_to_string(self.dir.join("noticed.json")) else { return vec![] };
         let noticed: Noticed = serde_json::from_str(&json).unwrap();
@@ -181,6 +192,8 @@ fn assistive_fixes_and_backspace_brings_it_back() {
         assert_eq!(typist.types("<< "), "The dog, becus ", "then it erases as always");
         assert_eq!(typist.types("teh cat< "), "The dog, becus the ca ");
         assert_eq!(typist.noticed(), [], "this mode does not learn");
+        typist.leave();
+        assert!(typist.usage().is_none(), "and it does not count");
     });
 }
 
@@ -205,6 +218,44 @@ fn learning_only_notices() {
         let files: Vec<_> = std::fs::read_dir(&typist.dir).unwrap().map(|f| f.unwrap().file_name()).collect();
         assert_eq!(files.len(), 4, "two files to read, the word pairs and their lock: {files:?}");
     });
+}
+
+#[test]
+fn counts_without_keeping_the_text() {
+    each_box("counts", KeyboardMode::Both, |typist| {
+        typist.types("teh cta <<<at qwrtz ");
+        assert!(typist.usage().is_none(), "saved now and then, not at every word");
+        typist.leave();
+        let counts = typist.usage().unwrap().total();
+        assert_eq!((counts.words, counts.characters), (4, 18), "teh, cta, cat and qwrtz with their spaces");
+        assert_eq!((counts.misspelled, counts.fixed_by_you, counts.fixed_by_keyboard), (3, 1, 1));
+        typist.types("teh <");
+        typist.leave();
+        let counts = typist.usage().unwrap().total();
+        assert_eq!((counts.words, counts.fixed_by_keyboard, counts.taken_back), (5, 2, 1));
+        let saved = std::fs::read_to_string(typist.dir.join("usage.json")).unwrap();
+        assert!(!saved.contains("teh") && !saved.contains("cat"), "{saved}");
+        assert!(!typist.dir.join("misspelled.json").exists(), "only when the person wants it");
+    });
+}
+
+#[test]
+fn misspelled_words_are_kept_when_wanted() {
+    let dir = folder("kept", KeyboardMode::Learning);
+    choose(
+        &dir,
+        &KeyboardSettings {
+            mode: KeyboardMode::Learning,
+            keep_misspelled: true,
+            ..KeyboardSettings::default()
+        },
+    );
+    let typist = Typist::new("Edit", 0, dir);
+    typist.types("recieve Recieve table ");
+    let kept: Noticed =
+        serde_json::from_str(&std::fs::read_to_string(typist.dir.join("misspelled.json")).unwrap()).unwrap();
+    let kept: Vec<_> = kept.words.iter().map(|w| (w.typed.as_str(), w.word.as_str(), w.count)).collect();
+    assert_eq!(kept, [("recieve", "receive", 1)], "a capital may be a name");
 }
 
 #[test]
@@ -247,11 +298,14 @@ fn off_and_skipped_programs_only_type() {
     let typist = Typist::new("Edit", 0, dir.clone());
     assert_eq!(typist.types("teh "), "teh ");
     let this = std::env::current_exe().unwrap().file_name().unwrap().to_string_lossy().to_lowercase();
-    choose(&dir, &KeyboardSettings { mode: KeyboardMode::Both, suggest: true, off_in: vec![this] });
+    choose(
+        &dir,
+        &KeyboardSettings { mode: KeyboardMode::Both, off_in: vec![this], ..KeyboardSettings::default() },
+    );
     assert_eq!(typist.types("teh cta <<<at "), "teh teh cat ");
     assert_eq!(typist.noticed(), []);
     // A change in the app counts at once.
-    choose(&dir, &KeyboardSettings { mode: KeyboardMode::Assistive, suggest: true, off_in: vec![] });
+    choose(&dir, &KeyboardSettings::default());
     assert_eq!(typist.types("teh "), "teh teh cat the ");
 }
 

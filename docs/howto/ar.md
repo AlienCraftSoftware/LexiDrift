@@ -43,6 +43,8 @@
 
 <p align="center"><img src="images/report-ar.png" width="600" alt="التقرير"></p>
 
+<p align="center"><img src="images/reports-ar.png" width="600" alt="كل التقارير"></p>
+
 **حفظ بصيغة PDF** ينشئ تقريرًا للحفظ أو الطباعة، فيه رسوم بيانية وشرح للأرقام. ويُظهر كلمات كتبتها، فاختر من يراه.
 
 ## 2. شاهد أخطاءك

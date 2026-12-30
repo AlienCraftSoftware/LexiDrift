@@ -55,8 +55,19 @@ The keyboard itself is offered in English and Arabic, because Windows lists ever
 ## Privacy
 
 It looks at the word before the cursor only when you press Space or Backspace. It never saves or sends your typing.
-Learning and Both save the word pairs you fixed yourself, such as `teh` and `the`, in `noticed.json` on your
-computer. Password, sign-in, address and email boxes are left alone.
+Learning and Both save on your computer, and only there:
+
+| File | What |
+|---|---|
+| `noticed.json` | The word pairs you fixed yourself, such as `teh` and `the` |
+| `usage.json` | Numbers for each day and language: words, characters, typing time, misspelled words, and what you or the keyboard fixed |
+| `misspelled.json` | Misspelled words with a guess. Only if you turn that on in the options; words with a capital are left out |
+
+A word counts when you press Space. Pauses of more than 2 seconds are not typing time. The options have a button that
+opens the folder, and one that deletes these three files. A program may still add numbers it had not
+saved yet.
+
+ Password, sign-in, address and email boxes are left alone.
 
 ## Limits
 
@@ -72,6 +83,7 @@ computer. Password, sign-in, address and email boxes are left alone.
 | `service.rs` | Answers Windows when a key is pressed |
 | `text.rs` | Reads and changes the text in a box |
 | `files.rs` | The settings and what was learned |
+| `counter.rs` | Counts words, speed and corrections |
 | `bubble.rs` | The suggestion under the word |
 | `server.rs`, `setup.rs` | Loading, adding and removing it |
 

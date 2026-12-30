@@ -325,6 +325,76 @@ fn with_pad(dir: &std::path::Path) -> App {
 }
 
 #[test]
+fn everyday_typing_stands_beside_the_rounds() {
+    let dir = std::env::temp_dir().join(format!("lexidrift-everyday-{}", std::process::id()));
+    let mut app = App::new(dir.clone());
+    let open = |app: &mut App| {
+        let _ = app.update(Message::Show(Show::All(PAGE)));
+    };
+    open(&mut app);
+    let Screen::Reports(list) = &app.screen else { unreachable!() };
+    assert!(list.everyday.is_none());
+
+    let today = jiff::Zoned::now().date().to_string();
+    let counts = |words, misspelled| serde_json::json!({ "words": words, "characters": words * 5, "typing_ms": 60_000, "misspelled": misspelled });
+    let usage = serde_json::json!({ "days": { "2020-01-01": { "ar": counts(20, 2) }, today: { "en": counts(40, 3) } } });
+    std::fs::write(dir.join("usage.json"), usage.to_string()).unwrap();
+    let mut kept = Noticed::default();
+    kept.add("en", "recieve".into(), "receive".into(), 1);
+    std::fs::write(dir.join("misspelled.json"), serde_json::to_string(&kept).unwrap()).unwrap();
+    open(&mut app);
+    let mut screen = iced_test::simulator(crate::screens::view(&app));
+    for text in [
+        "Speed: 40 words, 200 characters a minute",
+        "Speed: 30 words, 150 characters a minute",
+        "Misspelled: 5",
+        "recieve \u{2192} receive (1)",
+    ] {
+        assert!(screen.find(text).is_ok(), "{text}");
+    }
+    drop(screen);
+
+    app.learn();
+    assert!(app.keyboards.is_empty(), "nothing is corrected with a guess");
+    let _ = app.update(Message::Keyboard(KeyboardChange::KeepMisspelled));
+    assert!(app.store.as_ref().unwrap().load_keyboard().keep_misspelled);
+    drop(app);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn deleting_asks_first_and_leaves_the_rounds() {
+    let dir = std::env::temp_dir().join(format!("lexidrift-forget-{}", std::process::id()));
+    let mut noticed = Noticed::default();
+    (1..=5).for_each(|day| noticed.add("en", "becuse".into(), "because".into(), day));
+    std::fs::create_dir_all(dir.join("sessions")).unwrap();
+    let collected = ["noticed.json", "misspelled.json", "usage.json"];
+    for name in collected {
+        std::fs::write(dir.join(name), serde_json::to_string(&noticed).unwrap()).unwrap();
+    }
+    std::fs::write(dir.join("sessions").join("kept.txt"), "a round").unwrap();
+    let mut app = App::new(dir.clone());
+    let there = || collected.iter().filter(|name| dir.join(name).exists()).count();
+    let fixes = || std::fs::read_to_string(dir.join("profile.json")).unwrap().contains("becuse");
+    assert!(fixes());
+
+    let _ = app.update(Message::OpenKeyboard);
+    let _ = app.update(Message::Keyboard(KeyboardChange::Mode(KeyboardMode::Both)));
+    click(&mut app, app_text(id::DATA_DELETE));
+    assert_eq!(there(), 3, "it only asks");
+    click(&mut app, app_text(id::DATA_KEEP));
+    assert_eq!(there(), 3);
+    click(&mut app, app_text(id::DATA_DELETE));
+    click(&mut app, app_text(id::DATA_DELETE_YES));
+    assert_eq!(there(), 0);
+    assert!(!fixes() && app.keyboards.is_empty(), "the corrections that came from it are gone too");
+    assert!(dir.join("sessions").join("kept.txt").exists());
+    assert_eq!(app.store.as_ref().unwrap().load_keyboard().mode, KeyboardMode::Both);
+    drop(app);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
 fn the_pad_does_what_the_keyboard_does_and_says_why() {
     use lexidrift_core::correct::Reason;
     let dir = std::env::temp_dir().join(format!("lexidrift-pad-{}", std::process::id()));

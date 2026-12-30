@@ -41,6 +41,8 @@
 
 <p align="center"><img src="images/report.png" width="600" alt="Report"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="All reports"></p>
+
 **Save as PDF** は、保存や印刷ができるレポートを作ります。グラフと数字の説明が付きます。入力した言葉が載るので、見せる相手を選んでください。
 
 ## 2. ミスを見る

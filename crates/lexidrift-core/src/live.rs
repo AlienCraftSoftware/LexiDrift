@@ -9,6 +9,7 @@ use crate::correct::{Corrector, Dictionary, is_word, spelling};
 use crate::keyboard::KeyboardMode;
 use crate::map::plain_word;
 use crate::profile::KeyboardProfile;
+use crate::text::is_punctuation;
 use std::collections::BTreeSet;
 
 /// How many characters before the cursor a driver has to supply. Longer words are left alone.
@@ -40,6 +41,18 @@ pub struct Space {
     pub act: Act,
     /// A mistake and the word it became, to be learned.
     pub noticed: Option<(String, String)>,
+    /// What to count, in the modes that learn.
+    pub word: Option<Word>,
+}
+
+/// The word that Space ended.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Word {
+    /// Its letters and signs, without the space.
+    pub characters: usize,
+    pub misspelled: bool,
+    /// It replaces a mistake that was fixed before it was ended, so that one was not counted yet.
+    pub fixed_early: bool,
 }
 
 #[derive(Debug, Default)]
@@ -77,9 +90,22 @@ impl Live {
         before: &str,
         after: Option<char>,
     ) -> Space {
+        let early = self.erased.as_ref().is_some_and(|erased| !erased.finished);
         let noticed = if mode.learns() { self.noticed(dictionary, before) } else { None };
+        let word = mode.learns().then(|| {
+            let typed = last_word(before).1;
+            let core = typed.trim_matches(is_punctuation);
+            let letters = !core.is_empty() && core.chars().all(|c| c.is_alphabetic() || c == '\'');
+            Word {
+                characters: typed.chars().count(),
+                misspelled: letters
+                    && !is_word(dictionary, core)
+                    && !is_word(dictionary, &core.to_lowercase()),
+                fixed_early: early && noticed.is_some(),
+            }
+        });
         if mode == KeyboardMode::Off || !suggest && !mode.fixes() {
-            return Space { act: Act::Type, noticed };
+            return Space { act: Act::Type, noticed, word };
         }
         let own = keyboard.and_then(|k| self.space(&Corrector::new(k, dictionary), before, after));
         let act = match own {
@@ -89,7 +115,7 @@ impl Live {
             }
             _ => Act::Type,
         };
-        Space { act, noticed }
+        Space { act, noticed, word }
     }
 
     /// What Backspace should do instead of erasing. Then call [`Self::undone`].

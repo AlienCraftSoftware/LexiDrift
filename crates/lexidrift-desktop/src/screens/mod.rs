@@ -1,5 +1,6 @@
 //! The screens: large type, short lines, one obvious next step.
 
+mod everyday;
 mod header;
 mod home;
 mod keyboard;

@@ -249,8 +249,31 @@
 @id	keyboard.remove	Remover
 @id	keyboard.privacy	O que ele guarda
 @id	keyboard.privacy_typing	O que você digita nunca é salvo nem enviado. Os campos de senha não são tocados.
-@id	keyboard.privacy_words	Aprender e Ambos salvam só os pares de palavras que você corrigiu, como "teh" e "the", neste computador.
+@id	keyboard.privacy_words	Aprender e Ambos salvam números de cada dia e os pares de palavras que você corrigiu, como "teh" e "the", neste computador.
 @id	keyboard.spelling_more	Usa as listas de palavras dos idiomas que você adicionou ao Windows. Para outros, coloque arquivos Hunspell como fa.aff e fa.dic na pasta "dictionaries", ao lado das suas rodadas.
+@id	usage.title	Digitação do dia a dia
+@id	usage.today	Hoje
+@id	usage.total	No total
+@id	usage.typed	Palavras: {words}
+@id	usage.speed	Velocidade: {words} palavras, {characters} caracteres por minuto
+@id	usage.misspelled	Com erro: {count}
+@id	usage.by_you	Corrigidas por você: {count}
+@id	usage.by_keyboard	Corrigidas pelo teclado: {count}
+@id	usage.suggestions	Sugestões aceitas: {count}
+@id	usage.taken_back	Desfeitas por você: {count}
+@id	usage.word	{typed} → {word} ({count})
+@id	usage.about	Contado pelo teclado LexiDrift em Aprender e Ambos, separado das suas rodadas. A palavra conta quando você aperta Espaço.
+@id	usage.words	Palavras com erro
+@id	usage.keep	Guardar também as palavras com erro, com um palpite
+@id	usage.keep_more	Só em Aprender e Ambos. Pode incluir nomes. As palavras ficam neste computador e ainda não corrigem nada.
+@id	data.folder	Abrir a pasta
+@id	data.folder_failed	Não foi possível abrir a pasta: {details}
+@id	data.delete	Apagar o que o teclado coletou
+@id	data.ask	Apagar todos os números e palavras que o teclado coletou? Suas rodadas e configurações ficam. Não dá para desfazer.
+@id	data.delete_yes	Sim, apagar
+@id	data.keep	Não, manter
+@id	data.deleted	Apagado. Começa de novo do zero.
+@id	data.delete_failed	Não foi possível apagar tudo: {details}
 @id	home.automatic	Automático: {language}
 @id	options.title	Opções
 @id	options.tray	Fechar para a bandeja do sistema

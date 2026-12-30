@@ -41,6 +41,8 @@
 
 <p align="center"><img src="images/report.png" width="600" alt="Report"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="All reports"></p>
+
 **Save as PDF** 会生成可保存或打印的报告，带有图表和数字说明。报告里有你输入过的词，请自己决定给谁看。
 
 ## 2. 查看你的错误

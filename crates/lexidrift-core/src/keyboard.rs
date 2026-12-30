@@ -38,13 +38,15 @@ pub struct KeyboardSettings {
     /// Offers a fix for any other word that looks wrong, and makes it only when asked. Works beside every
     /// mode but Off.
     pub suggest: bool,
+    /// In the modes that learn, also keeps misspelled words with a guess of what was meant.
+    pub keep_misspelled: bool,
     /// Programs where the keyboard is always off, by file name: `code.exe`.
     pub off_in: Vec<String>,
 }
 
 impl Default for KeyboardSettings {
     fn default() -> Self {
-        Self { mode: KeyboardMode::default(), suggest: true, off_in: Vec::new() }
+        Self { mode: KeyboardMode::default(), suggest: true, keep_misspelled: false, off_in: Vec::new() }
     }
 }
 
@@ -75,6 +77,9 @@ impl KeyboardSettings {
 
 /// Words the person fixed themselves in other programs. Saved as `noticed.json`: only these word pairs and
 /// how often, never the text around them.
+///
+/// `misspelled.json` has the same form for words that were not in the word list, with a guess. Nothing learns
+/// from those yet.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Noticed {

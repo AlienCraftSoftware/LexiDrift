@@ -41,6 +41,8 @@
 
 <p align="center"><img src="images/report.png" width="600" alt="Report"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="All reports"></p>
+
 **Save as PDF**는 보관하거나 인쇄할 보고서를 만듭니다. 차트와 숫자 설명이 들어 있습니다. 입력한 단어가 보이므로 누구에게 보여 줄지 정하세요.
 
 ## 2. 실수 보기

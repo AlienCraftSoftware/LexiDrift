@@ -43,6 +43,8 @@
 
 <p align="center"><img src="images/report.png" width="600" alt="Report"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="All reports"></p>
+
 **Save as PDF** رکھنے یا چھاپنے کے لیے رپورٹ بناتا ہے، جس میں چارٹ اور اعداد کی وضاحت ہوتی ہے۔ اس میں آپ کے ٹائپ کیے ہوئے الفاظ نظر آتے ہیں، اس لیے خود طے کریں کہ اسے کون دیکھے۔
 
 ## 2. اپنی غلطیاں دیکھیں

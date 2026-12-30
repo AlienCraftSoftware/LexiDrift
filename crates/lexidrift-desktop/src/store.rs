@@ -4,6 +4,7 @@ use lexidrift_core::keyboard::{KeyboardSettings, Noticed};
 use lexidrift_core::profile::Profile;
 use lexidrift_core::record::{Cue, Input, SCHEMA, Session, SessionHeader, Source, Trial};
 use lexidrift_core::theme::{Accent, ModeChoice};
+use lexidrift_core::usage::Usage;
 use lexidrift_i18n::AUTO;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -106,6 +107,34 @@ impl Store {
     pub fn load_noticed(&self) -> Noticed {
         let text = fs::read_to_string(self.dir.join("noticed.json")).unwrap_or_default();
         serde_json::from_str(&text).unwrap_or_default()
+    }
+
+    /// Misspelled words the system keyboard kept, with a guess. Only when the person wants that.
+    pub fn load_misspelled(&self) -> Noticed {
+        let text = fs::read_to_string(self.dir.join("misspelled.json")).unwrap_or_default();
+        serde_json::from_str(&text).unwrap_or_default()
+    }
+
+    /// What the system keyboard counted.
+    pub fn load_usage(&self) -> Usage {
+        let text = fs::read_to_string(self.dir.join("usage.json")).unwrap_or_default();
+        serde_json::from_str(&text).unwrap_or_default()
+    }
+
+    /// Deletes everything the system keyboard collected. The rounds stay.
+    pub fn forget_keyboard(&self) -> Result<(), String> {
+        for name in ["noticed", "misspelled", "usage"] {
+            let path = self.dir.join(format!("{name}.json"));
+            if !path.exists() {
+                continue;
+            }
+            // The keyboard takes the same turn before it writes.
+            let lock = self.dir.join(format!("{name}.lock"));
+            let turn = fs::File::create(&lock).map_err(|e| describe(&lock, &e))?;
+            turn.lock().map_err(|e| describe(&lock, &e))?;
+            fs::remove_file(&path).map_err(|e| describe(&path, &e))?;
+        }
+        Ok(())
     }
 
     /// Writes the mistake map for other programs. It is rebuilt from the sessions every time.

@@ -1,11 +1,13 @@
 //! The part Windows talks to: it hears about keys and decides whether to fix a word.
 
 use crate::bubble::Bubble;
+use crate::counter::Counter;
 use crate::files::{Files, standard_folder};
 use crate::text::TextBox;
-use lexidrift_core::correct::Dictionary;
+use lexidrift_core::correct::{Dictionary, spelling};
 use lexidrift_core::keyboard::KeyboardMode;
-use lexidrift_core::live::{Act, Change, Live};
+use lexidrift_core::live::{Act, Change, Live, last_word};
+use lexidrift_core::map::plain_word;
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::panic::{AssertUnwindSafe, catch_unwind};
@@ -40,6 +42,7 @@ struct State {
     /// `None` for a language Windows has no word list for.
     lists: HashMap<String, Option<Box<dyn Dictionary>>>,
     bubble: Bubble,
+    counter: Counter,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -63,6 +66,7 @@ impl Service {
             files: Files::new(folder),
             lists: HashMap::new(),
             bubble: Bubble::default(),
+            counter: Counter::default(),
         };
         Self {
             connection: RefCell::default(),
@@ -77,8 +81,8 @@ impl Service {
     fn change(&self, key: Key, text: &TextBox) -> Option<Change> {
         // Asking Windows about a word can let another key in. That one just types.
         let mut state = self.state.try_borrow_mut().ok()?;
-        let State { live, files, lists, bubble } = &mut *state;
-        let suggest = files.settings().suggest;
+        let State { live, files, lists, bubble, counter } = &mut *state;
+        let (suggest, keep) = (files.settings().suggest, files.settings().keep_misspelled);
         let mode = files.settings().mode_in(&self.program);
         if mode == KeyboardMode::Off {
             return None;
@@ -87,7 +91,10 @@ impl Service {
             Key::Tab => bubble.is_shown().then(|| live.accept(&text.around()?.before)).flatten(),
             Key::Backspace => live.on_backspace(mode, &text.around()?.before),
             Key::Space => {
-                let around = text.around()?;
+                let Some(around) = text.around() else {
+                    counter.left();
+                    return None;
+                };
                 let tag = self.lang.clone().or_else(language)?;
                 let folder = files.dictionaries();
                 let open = || lexidrift_words::open_quickly(&tag, &folder);
@@ -96,9 +103,20 @@ impl Service {
                 let lang = tag.split('-').next()?;
                 let keyboard = files.keyboard(lang);
                 let done = live.on_space((mode, suggest), keyboard, list, &around.before, around.after);
+                if let Some(word) = done.word
+                    && counter.word(lang, &word, done.noticed.is_some())
+                    && word.misspelled
+                    && keep
+                {
+                    let typed = last_word(&around.before).1;
+                    if let Some(guess) = spelling(list, typed) {
+                        let _ = files.misspelled(lang, plain_word(typed), plain_word(&guess));
+                    }
+                }
                 if let Some((typed, word)) = done.noticed {
                     let _ = files.notice(lang, typed, word);
                 }
+                counter.save_sometimes(files);
                 match done.act {
                     Act::Fix(change) => return Some(change),
                     // An offer that cannot be seen must not change what Tab does.
@@ -118,7 +136,12 @@ impl Service {
     fn moved_on(&self, key: WPARAM) {
         if let Ok(mut state) = self.state.try_borrow_mut() {
             state.bubble.hide();
-            if goes_elsewhere(key) { state.live.left() } else { state.live.moved_on() }
+            if goes_elsewhere(key) {
+                state.live.left();
+                state.counter.left();
+            } else {
+                state.live.moved_on();
+            }
         }
     }
 
@@ -126,6 +149,11 @@ impl Service {
     fn key_down(&self, context: Option<&ITfContext>, key: WPARAM, act: bool) -> Option<()> {
         if is_modifier(key) {
             return None;
+        }
+        if let Ok(mut state) = self.state.try_borrow_mut()
+            && !shortcut()
+        {
+            state.counter.key(key.0 != usize::from(VK_SPACE.0));
         }
         let change = plain_key(key).and_then(|kind| {
             if kind == Key::Space {
@@ -150,6 +178,14 @@ impl Service {
         }
         let mut state = self.state.try_borrow_mut().ok()?;
         state.bubble.hide();
+        let mode = state.files.settings().mode_in(&self.program);
+        if mode.learns() {
+            state.counter.change(match kind {
+                Key::Space => |counts| counts.fixed_by_keyboard += 1,
+                Key::Tab => |counts| counts.suggestions_taken += 1,
+                Key::Backspace => |counts| counts.taken_back += 1,
+            });
+        }
         match kind {
             Key::Space | Key::Tab => state.live.fixed(change),
             Key::Backspace => state.live.undone(),
@@ -170,11 +206,16 @@ impl Default for Service {
     }
 }
 
-/// Space, Backspace or Tab pressed without Ctrl, Alt or the Windows key.
-fn plain_key(key: WPARAM) -> Option<Key> {
+/// Ctrl, Alt or the Windows key is held.
+fn shortcut() -> bool {
     // SAFETY: only reads the state of the keys.
     let held = |key: VIRTUAL_KEY| unsafe { GetKeyState(i32::from(key.0)) } < 0;
-    if [VK_CONTROL, VK_MENU, VK_LWIN, VK_RWIN].into_iter().any(held) {
+    [VK_CONTROL, VK_MENU, VK_LWIN, VK_RWIN].into_iter().any(held)
+}
+
+/// Space, Backspace or Tab pressed without Ctrl, Alt or the Windows key.
+fn plain_key(key: WPARAM) -> Option<Key> {
+    if shortcut() {
         return None;
     }
     match VIRTUAL_KEY(key.0 as u16) {
@@ -221,6 +262,8 @@ impl ITfTextInputProcessor_Impl for Service_Impl {
         if let Ok(mut state) = self.state.try_borrow_mut() {
             state.live.left();
             state.bubble = Bubble::default();
+            let State { counter, files, .. } = &mut *state;
+            counter.save(files);
         }
         Ok(())
     }
@@ -247,6 +290,9 @@ impl ITfKeyEventSink_Impl for Service_Impl {
         if let Ok(mut state) = self.state.try_borrow_mut() {
             state.live.left();
             state.bubble.hide();
+            let State { counter, files, .. } = &mut *state;
+            counter.left();
+            counter.save(files);
         }
         Ok(())
     }

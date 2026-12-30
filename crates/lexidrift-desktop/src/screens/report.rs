@@ -1,6 +1,6 @@
 //! One round in full, and the list of all rounds.
 
-use super::{correct_keys, map, map_button, when};
+use super::{correct_keys, everyday, map, map_button, when};
 use crate::app::{App, Done, Message, PAGE, ReportScreen, ReportsScreen, RoundScore, Show};
 use crate::ui::Ui;
 use iced::widget::{Button, Column, column, row, scrollable, space};
@@ -87,8 +87,10 @@ pub fn list<'a>(app: &'a App, screen: &'a ReportsScreen) -> Element<'a, Message>
     .spacing(8)
     .align_y(Center);
     if screen.rounds.is_empty() {
-        return column![header, ui.body(words.text(id::REPORT_NONE))].spacing(20).into();
+        let everyday = screen.everyday.as_ref().map(|e| everyday::view(ui, e));
+        return column![header, everyday, ui.body(words.text(id::REPORT_NONE))].spacing(20).into();
     }
+    let everyday = screen.everyday.as_ref().map(|e| everyday::view(ui, e));
     let names = row![
         space().width(Fill),
         ui.small(words.text(id::RESULTS_GAUGE_RIGHT)).width(NUMBER),
@@ -100,9 +102,11 @@ pub fn list<'a>(app: &'a App, screen: &'a ReportsScreen) -> Element<'a, Message>
     let rounds = screen.rounds.iter().take(screen.shown).map(|r| line(app, r));
     let more = (screen.rounds.len() > screen.shown)
         .then(|| ui.button(words.text(id::REPORT_MORE), Message::Show(Show::All(screen.shown + PAGE))));
-    let rounds = Column::with_children(rounds).push(more).spacing(8).padding(iced::padding::right(16));
     let star = row![ui.star(), ui.small(words.text(id::REPORT_STAR))].spacing(8).align_y(Center);
-    column![header, star, names, scrollable(rounds).height(Fill).width(Fill).spacing(8)].spacing(16).into()
+    let rounds = Column::with_children(rounds).push(more).spacing(8).padding(iced::padding::right(16));
+    // Together, so that a small window can still show the rounds.
+    let content = column![everyday, star, names, rounds].spacing(16);
+    column![header, scrollable(content).height(Fill).width(Fill).spacing(8)].spacing(16).into()
 }
 
 fn line<'a>(app: &'a App, round: &'a RoundScore) -> Element<'a, Message> {

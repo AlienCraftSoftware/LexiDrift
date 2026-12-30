@@ -41,6 +41,8 @@ Dopo un giro, tre indicatori mostrano com'è andata, solo rispetto ai tuoi giri 
 
 <p align="center"><img src="images/report.png" width="600" alt="Rapporto"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="Tutti i rapporti"></p>
+
 **Salva come PDF** crea un rapporto da tenere o stampare, con grafici e una spiegazione dei numeri. Mostra parole che hai scritto, quindi scegli chi lo vede.
 
 ## 2. Guarda i tuoi errori

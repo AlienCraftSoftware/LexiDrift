@@ -84,6 +84,7 @@ fn how_to(t: Translator) -> String {
         line(id::HOWTO_REPORT),
         picture(&format!("gauges{own}"), 600, id::HOWTO_ROUND),
         picture(&format!("report{own}"), 600, id::REPORT_TITLE),
+        picture(&format!("reports{own}"), 600, id::REPORT_ALL),
         line(id::HOWTO_PDF),
         step(2, id::HOWTO_MISTAKES),
         line(id::HOWTO_MISTAKES_TEXT),

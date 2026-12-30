@@ -7,6 +7,7 @@ use super::*;
 use image::{RgbImage, imageops};
 use lexidrift_core::correct::Dictionary;
 use lexidrift_core::score::Place;
+use lexidrift_core::usage::Counts;
 use std::collections::{BTreeSet, HashMap};
 use std::fs::File;
 use std::path::Path;
@@ -36,18 +37,20 @@ struct Picture {
     show: fn(&mut App),
 }
 
-const PICTURES: [Picture; 13] = [
+const PICTURES: [Picture; 15] = [
     Picture { name: "home", lang: "en", height: 760.0, show: |_| {} },
     Picture { name: "home-ar", lang: "ar", height: 760.0, show: |_| {} },
     Picture { name: "gauges", lang: "en", height: 620.0, show: gauges },
     Picture { name: "gauges-ar", lang: "ar", height: 620.0, show: gauges },
     Picture { name: "report", lang: "en", height: 1240.0, show: report },
     Picture { name: "report-ar", lang: "ar", height: 1240.0, show: report },
+    Picture { name: "reports", lang: "en", height: 760.0, show: reports },
+    Picture { name: "reports-ar", lang: "ar", height: 760.0, show: reports },
     Picture { name: "map", lang: "en", height: 860.0, show: map },
     Picture { name: "map-ar", lang: "ar", height: 860.0, show: map },
     Picture { name: "contrast", lang: "en", height: 760.0, show: contrast },
-    Picture { name: "keyboard", lang: "en", height: 1070.0, show: options },
-    Picture { name: "keyboard-ar", lang: "ar", height: 1070.0, show: options },
+    Picture { name: "keyboard", lang: "en", height: 1290.0, show: options },
+    Picture { name: "keyboard-ar", lang: "ar", height: 1290.0, show: options },
     Picture { name: "pad", lang: "en", height: 760.0, show: |app| pad(app, "teh hoe recieve ") },
     Picture {
         name: "pad-ar", lang: "ar", height: 760.0, show: |app| pad(app, "هدا كتاب مدرصة ")
@@ -72,6 +75,25 @@ fn report(app: &mut App) {
     let Screen::Results(screen) = &app.screen else { panic!("the gauges should be open") };
     let round = screen.round.id;
     let _ = app.update(Message::Show(Show::Report { round, from_list: false }));
+}
+
+/// Everyday typing above the rounds, with made-up numbers.
+fn reports(app: &mut App) {
+    let counts = Counts {
+        words: 640,
+        characters: 3_380,
+        typing_ms: 1_100_000,
+        misspelled: 31,
+        fixed_by_you: 12,
+        fixed_by_keyboard: 9,
+        suggestions_taken: 4,
+        taken_back: 1,
+    };
+    let _ = app.update(Message::Show(Show::All(PAGE)));
+    let Screen::Reports(list) = &mut app.screen else { panic!("the list should be open") };
+    let mut total = counts;
+    (0..4).for_each(|_| total += counts);
+    list.everyday = Some(Everyday { today: counts, total, misspelled: vec![] });
 }
 
 fn map(app: &mut App) {

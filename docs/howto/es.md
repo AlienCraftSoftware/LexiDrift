@@ -41,6 +41,8 @@ Tras una ronda, tres indicadores muestran cómo fue, comparada solo con tus rond
 
 <p align="center"><img src="images/report.png" width="600" alt="Informe"></p>
 
+<p align="center"><img src="images/reports.png" width="600" alt="Todos los informes"></p>
+
 **Guardar como PDF** crea un informe para guardar o imprimir, con gráficos y una explicación de los números. Muestra palabras que escribiste, así que elige quién lo ve.
 
 ## 2. Mira tus errores
