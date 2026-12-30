@@ -2236,6 +2236,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "lexidrift-synthetic"
+version = "0.0.1"
+dependencies = [
+ "lexidrift-core",
+ "lexidrift-words",
+]
+
+[[package]]
 name = "lexidrift-windows"
 version = "0.0.1"
 dependencies = [

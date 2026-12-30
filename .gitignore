@@ -14,7 +14,9 @@
 *.ipa
 
 # Typing data is personal and must never be published. Use one of these folders with --data.
-/data/
+/data/*
+# Made up by tools/synthetic, so nobody's typing.
+!/data/synthetic/
 /LexiDrift/
 *.jsonl
 profile.json

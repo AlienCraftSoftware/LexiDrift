@@ -2,6 +2,13 @@
 
 Newest entry first.
 
+## 2026-12-29 - Made-up typing in `data/synthetic`
+
+Asked by the owner. `tools/synthetic` makes it from our own sentences and six made-up people, always the same. `/data/` was
+ignored by git to protect real typing; only `data/synthetic` is let through, and `*.jsonl` stays blocked there too.
+Today's corrector fixes 46 of 368 English and 0 of 130 Arabic mistakes in the test part and spoils no right word. A mistake
+seen fewer than 4 times is not fixed, and real words never are. A test fails when a right word is spoiled.
+
 ## 2026-12-29 - A place for how each system is built
 
 Asked by the owner: `docs/systems`, one page per system. The first is `correction.md`, with a block diagram of typing and

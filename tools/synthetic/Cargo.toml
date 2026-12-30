@@ -1,0 +1,11 @@
+[package]
+name = "lexidrift-synthetic"
+description = "Makes the made-up typing in data/synthetic."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+lexidrift-core = { path = "../../crates/lexidrift-core" }
+lexidrift-words = { path = "../../crates/lexidrift-words" }
