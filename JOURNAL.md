@@ -2,6 +2,13 @@
 
 Newest entry first.
 
+## 2026-12-30 - Slides for round 2
+
+`docs/promos/20261230_2/`: what the locked test showed, and what it changed in the app. Round 1 stays as it was, and links to it.
+
+- The simple fixer corrects 162 of the 249 misspelled words, about 2 in 3. The 162 of 497 (1 in 3) also counts real words in the wrong place, which it cannot see.
+- Half of the practice texts gave slips to train on, so the practice numbers of tries 2 and 3 were also too good for that reason.
+
 ## 2026-12-30 - ML suggests real words, with BERT-Mini in the app
 
 With ML on, a real word that looks wrong in its sentence gets a suggestion, such as `than` for `then`. It is never changed by itself, unless the person
