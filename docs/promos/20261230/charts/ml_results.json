@@ -1,5 +1,142 @@
 {
  "tested": "2026-12-29",
+ "typos": {
+  "documents": 373,
+  "ways": [
+   {
+    "name": "simple fixer",
+    "right": {
+     "of": 59333,
+     "changed": 59
+    },
+    "groups": [
+     {
+      "name": "real mistakes",
+      "Fixed": 89,
+      "Changed to a wrong word": 19,
+      "Left alone": 152
+     },
+     {
+      "name": "of these, not a word",
+      "Fixed": 89,
+      "Changed to a wrong word": 19,
+      "Left alone": 23
+     },
+     {
+      "name": "of these, another real word",
+      "Fixed": 0,
+      "Changed to a wrong word": 0,
+      "Left alone": 129
+     },
+     {
+      "name": "words kept out of training",
+      "Fixed": 728,
+      "Changed to a wrong word": 80,
+      "Left alone": 31
+     }
+    ]
+   },
+   {
+    "name": "with neighbour counts",
+    "right": {
+     "of": 59333,
+     "changed": 59
+    },
+    "groups": [
+     {
+      "name": "real mistakes",
+      "Fixed": 90,
+      "Changed to a wrong word": 19,
+      "Left alone": 151
+     },
+     {
+      "name": "of these, not a word",
+      "Fixed": 89,
+      "Changed to a wrong word": 19,
+      "Left alone": 23
+     },
+     {
+      "name": "of these, another real word",
+      "Fixed": 1,
+      "Changed to a wrong word": 0,
+      "Left alone": 128
+     },
+     {
+      "name": "words kept out of training",
+      "Fixed": 728,
+      "Changed to a wrong word": 80,
+      "Left alone": 31
+     }
+    ]
+   },
+   {
+    "name": "with the model",
+    "right": {
+     "of": 59333,
+     "changed": 55
+    },
+    "groups": [
+     {
+      "name": "real mistakes",
+      "Fixed": 86,
+      "Changed to a wrong word": 9,
+      "Left alone": 165
+     },
+     {
+      "name": "of these, not a word",
+      "Fixed": 85,
+      "Changed to a wrong word": 9,
+      "Left alone": 37
+     },
+     {
+      "name": "of these, another real word",
+      "Fixed": 1,
+      "Changed to a wrong word": 0,
+      "Left alone": 128
+     },
+     {
+      "name": "words kept out of training",
+      "Fixed": 573,
+      "Changed to a wrong word": 55,
+      "Left alone": 211
+     }
+    ]
+   },
+   {
+    "name": "the model alone",
+    "right": {
+     "of": 59333,
+     "changed": 55
+    },
+    "groups": [
+     {
+      "name": "real mistakes",
+      "Fixed": 72,
+      "Changed to a wrong word": 18,
+      "Left alone": 170
+     },
+     {
+      "name": "of these, not a word",
+      "Fixed": 70,
+      "Changed to a wrong word": 18,
+      "Left alone": 43
+     },
+     {
+      "name": "of these, another real word",
+      "Fixed": 2,
+      "Changed to a wrong word": 0,
+      "Left alone": 127
+     },
+     {
+      "name": "words kept out of training",
+      "Fixed": 424,
+      "Changed to a wrong word": 98,
+      "Left alone": 317
+     }
+    ]
+   }
+  ]
+ },
  "gate": 1.653,
  "mistakes": 368,
  "right_words": 2728,

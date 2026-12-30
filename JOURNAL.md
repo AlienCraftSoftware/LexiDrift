@@ -2,6 +2,20 @@
 
 Newest entry first.
 
+## 2026-12-30 - A fair test, on typos of real people
+
+`ML/lexidrift_ml/fair.py` and `python ML/lexi.py fair`. The treebank marks 757 usable typos: 260 to practise on, 497 locked away.
+On the practice part the model adds nothing to a simple fixer that knows how common words are (86 against 89 of 260), and makes fewer
+wrong changes (9 against 19). Found on the way: a fixer that only counts letters is too weak to compare with. It made the model look 7 in 100
+better. The test asks the word list of the computer, as the app does (`crates/lexidrift-words/examples/known.rs`). Not locked yet, nothing
+trained. The texts moved to `data/download`. The charts page and `ml.pdf` of `docs/promos/20261230` show this test and name the datasets.
+
+## 2026-12-30 - Texts for more training and a better test
+
+`python ML/lexi.py texts` gets Tatoeba (training) and the English Web Treebank r2.19 (testing) and checks them by SHA-256. Sources and
+licences: `ML/texts/sources.toml`. A second download into an empty folder gave the same files. Nothing was trained on them yet. Tatoeba
+replaces its file every week, so a copy has to be kept.
+
 ## 2026-12-30 - Correction: the model is not shown to be better
 
 The owner asked whether the numbers are sound. They were counted right, but a comparison was missing. A simple fixer without ML, that takes

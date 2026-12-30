@@ -13,9 +13,15 @@ def main() -> int:
     parser.add_argument("--recipe", default="bert-tiny", help="a file in ML/recipes")
     steps = parser.add_subparsers(dest="step", required=True)
     steps.add_parser("download", help="get the base model")
+    others = steps.add_parser("texts", help="get the texts of others that ML/texts/sources.toml names")
+    others.add_argument("--new", metavar="NAME", help="take this one as it is today, and write down which files those are")
     train = steps.add_parser("train", help="train, or go on from the last checkpoint")
     train.add_argument("--again", action="store_true", help="start from the beginning")
     steps.add_parser("eval", help="test the deployed model")
+    fair = steps.add_parser("fair", help="compare the deployed model with a simple fixer on mistakes of real people")
+    fair.add_argument("--checkpoint", action="store_true", help="the newest checkpoint of the recipe, not the deployed model")
+    fair.add_argument("--lock", action="store_true", help="fix the test and its rules, before training")
+    fair.add_argument("--final", action="store_true", help="the locked part. Meant for one time: every run is written down")
     steps.add_parser("bench", help="measure how fast training and asking are, on the graphics card and the processor")
     deploy = steps.add_parser("deploy", help="put the newest checkpoint into the app, if it is better")
     deploy.add_argument("--stamp", action="store_true", help="only give the deployed model the version of the app")
@@ -32,7 +38,7 @@ def main() -> int:
     choice = parser.parse_args()
 
     from lexidrift_ml import deploy as deploying
-    from lexidrift_ml import places
+    from lexidrift_ml import places, texts
     from lexidrift_ml.download import download
     from lexidrift_ml.train import newest
     from lexidrift_ml.train import train as training
@@ -42,6 +48,11 @@ def main() -> int:
     match choice.step:
         case "download":
             print(f"Ready in {download(recipe)}")
+        case "texts" if choice.new:
+            print(f"Ready in {texts.renew(choice.new)}")
+        case "texts":
+            for name in texts.sources():
+                print(f"Ready in {texts.get(name)}")
         case "train":
             training(recipe, again=choice.again)
         case "eval":
@@ -49,6 +60,18 @@ def main() -> int:
             print(f"without a model: {deploying.today(about['lang'])}")
             print(f"simple fixer:    {deploying.simple(model, recipe['gate'], about['lang'])}")
             print(f"with the model:  {deploying.tested(model, gate, about['lang'])}")
+        case "fair":
+            from lexidrift_ml import fair as comparing
+            from lexidrift_ml.download import base
+            from lexidrift_ml.model import load
+
+            weights = newest(recipe) if choice.checkpoint else places.RELEASED / "model.safetensors"
+            model = load(recipe, base(recipe), weights) if choice.checkpoint else deploying.opened(places.RELEASED)[0]
+            if choice.lock:
+                print(comparing.lock(model.words))
+            else:
+                run = comparing.final if choice.final else comparing.compare
+                print(comparing.show(run(comparing.fast(model), *([places.sha256(weights)] if choice.final else []))))
         case "bench":
             from lexidrift_ml.bench import bench
 

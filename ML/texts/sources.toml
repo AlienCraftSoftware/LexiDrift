@@ -1,0 +1,36 @@
+# Texts from others, for training and testing. Get them with: python ML/lexi.py texts
+# The files go to data/download, which git ignores. `--new <name>` writes "got", "made" and the SHA-256 lines.
+
+[tatoeba]
+about = "Everyday English sentences"
+for = "training"
+page = "https://tatoeba.org/en/downloads"
+licence = "CC BY 2.0 FR"
+licence_page = "https://creativecommons.org/licenses/by/2.0/fr/"
+credit = "Sentences from Tatoeba (tatoeba.org) and its contributors, CC BY 2.0 FR"
+from = "https://downloads.tatoeba.org/exports/per_language/eng/"
+changes = true # replaced every Saturday, and we know of no address for old ones. Keep a copy of the file
+got = "2026-12-30"
+made = "2026-12-26"
+
+[tatoeba.files] # name = SHA-256
+"eng_sentences.tsv.bz2" = "97eeb4cdb9ea60c4c90501fbf50b39896e2effa99bf44690da876e5b74f83ebf"
+
+[ewt]
+about = "English Web Treebank, r2.19: blogs, forums, emails, reviews and answers"
+for = "testing"
+page = "https://github.com/UniversalDependencies/UD_English-EWT"
+licence = "CC BY-SA 4.0"
+licence_page = "https://creativecommons.org/licenses/by-sa/4.0/"
+credit = "Universal Dependencies English Web Treebank (UD_English-EWT) r2.19, CC BY-SA 4.0"
+from = "https://raw.githubusercontent.com/UniversalDependencies/UD_English-EWT/6b021622f3ab7902730f313fa5955a8b8cdd52b8/"
+changes = false # the address names one commit
+got = "2026-12-30"
+made = ""
+
+[ewt.files]
+"en_ewt-ud-train.conllu" = "fa6b2c9fc048273ee52f9609bcdc5880df366b6b72847e01a353259ea78c2a37"
+"en_ewt-ud-dev.conllu" = "ebd876f58675824910a380e1c28145739856a0d595fc44851d577d0e7047f356"
+"en_ewt-ud-test.conllu" = "5b5df91ca23677345b941dc58d81617753e0d2d8bee12094e2a25cead3c18973"
+"README.md" = "4827131e4a0653951a4a0bb8c32c28c5ddf76b1c7d04a9a5f317b641fa32f032"
+"LICENSE.txt" = "b3d1b0f4c6ae151f7eb78738f46ebd5ee140f8a7f76501ba26af123140d35ae7"

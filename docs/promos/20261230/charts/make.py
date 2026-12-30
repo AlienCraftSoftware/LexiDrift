@@ -77,7 +77,7 @@ def measure() -> dict:
     sys.dont_write_bytecode = True
     import numpy as np
     import torch
-    from lexidrift_ml import places
+    from lexidrift_ml import fair, places
     from lexidrift_ml.data import bare, examples, rare_unused, rows, sentences
     from lexidrift_ml.deploy import opened, tested, today
     from lexidrift_ml.evaluate import Gate, decide, nearest, nearest_gate, score
@@ -180,6 +180,15 @@ def measure() -> dict:
     own = {p: frozenset((t, r) for q, t, r in pairs if q == p and pairs.count((p, t, r)) >= 2) for p in people}
     known = [score(model, [d for (q, _, _), d in zip(asked, decided, strict=True) if q == p], gate, own[p]) for p in people]
 
+    # Typos of real people. Only the practice part: the locked one is for one final test.
+    typos = fair.compare(fair.fast(model))
+    kinds = ("real mistakes", "of these, not a word", "of these, another real word", "words kept out of training")
+    typos = {"documents": typos["documents"], "ways": [
+        {"name": way, "right": found["right words"], "groups": [
+            {"name": g, FIXED: found[g]["fixed"], WRONG: found[g]["wrong"],
+             LEFT: found[g]["of"] - found[g]["fixed"] - found[g]["wrong"]} for g in kinds]}
+        for way, found in typos["ways"].items()]}  # fmt: skip
+
     score_, habits = tested(model, gate, lang), today(lang)
     ends = {end: sum(n for key, n in flows.items() if key[2] == end) for end in (FIXED, WRONG, LEFT)}
     if (ends[FIXED], ends[WRONG], sum(ends.values())) != (score_.fixed, score_.wrong, score_.mistakes):
@@ -187,7 +196,7 @@ def measure() -> dict:
     if any(about["test"][k] != v for k, v in score_.dict().items()):
         sys.exit("The result is not the one in ML/model/released/model.toml.")
     return {
-        "tested": about["made"],
+        "tested": about["made"], "typos": typos,
         "gate": round(gate.not_a_word, 4),
         "mistakes": score_.mistakes, "right_words": score_.right_words, "unknown": len(unknown), "sentences": len({r["meant"] for r in test}),
         "strange_right": sum(e.typed == e.right for e, _, _ in strange),

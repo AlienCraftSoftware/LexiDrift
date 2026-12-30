@@ -52,6 +52,23 @@ Tested 2026-12-29 on the made-up typing in `data/synthetic`, English, on sentenc
 The last row was measured on single words of the model's own list, without a sentence. The gate of the model is set to spare such words;
 the simple fixer has no such rule. "0 of 2728" says little: only 16 of those words could be changed at all, and all 16 are "plums".
 
+### On mistakes of real people
+
+`python ML/lexi.py fair` compares on typos that the [English Web Treebank](texts/README.md) marks, with the right word. All ways may change
+the same number of right words. Practice part, 2026-12-30:
+
+| | Real mistakes fixed, of 260 | Changed to a wrong word | Right words changed, of 59,333 |
+|---|---|---|---|
+| Simple fixer: a close and common word | 89 | 19 | 59 |
+| It, and counts of neighbouring words | 90 | 19 | 59 |
+| It, and this model | 86 | 9 | 55 |
+| This model alone | 72 | 18 | 55 |
+
+**The model does not fix more here either.** It made fewer wrong changes. 129 of the 260 are real words in the wrong place, and hardly any
+of those is fixed by any way. These numbers are for trying things out: the settings were chosen on the same part. Another part, twice as big, stays
+locked for one final test: `fair --lock` before training, `fair --final` after it. This simple fixer is stronger than the one above,
+because it also uses how common a word is. Needs Rust and an English word list on the computer, like the app.
+
 How fast it is: [benchmarks](../docs/systems/benchmarks.md).
 
 > [!WARNING]
@@ -69,6 +86,7 @@ It knows only English, and only the 21,721 words in its list. Names and rare wor
 | `lexidrift_ml` | The code | yes |
 | `RLHF` | Learning from corrections | yes |
 | `sentences-en.txt`, `mixed-up.txt` | Written for this project | yes |
+| `texts` | Where texts of others come from, and [how to get them](texts/README.md) | yes, without the texts |
 | `model/download` | The base model, checked by hash | no |
 | `model/checkpoints` | Saved while training | no |
 | `model/released` | The model for the app, with its version, test and hashes in `model.toml` | yes |

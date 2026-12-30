@@ -9,6 +9,8 @@ ML = ROOT / "ML"
 DOWNLOAD = ML / "model" / "download"
 CHECKPOINTS = ML / "model" / "checkpoints"
 RELEASED = ML / "model" / "released"
+TEXTS = ML / "texts"
+TEXTS_KEPT = ROOT / "data" / "download"
 SYNTHETIC = ROOT / "data" / "synthetic"
 
 

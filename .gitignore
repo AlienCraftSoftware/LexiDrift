@@ -14,6 +14,7 @@
 *.ipa
 
 # Typing data is personal and must never be published. Use one of these folders with --data.
+# Also here: data/download, texts of others with their own licences. ML/texts/sources.toml says how to get them.
 /data/*
 # Made up by tools/synthetic, so nobody's typing.
 !/data/synthetic/

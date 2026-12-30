@@ -5,12 +5,13 @@ import random
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from lexidrift_ml import deploy, places  # noqa: E402
+from lexidrift_ml import deploy, fair, places, texts  # noqa: E402
 from lexidrift_ml.data import Example, Maker, examples, rare, rare_unused, rows, sentences  # noqa: E402
 from lexidrift_ml.evaluate import Gate, nearest, score  # noqa: E402
 from lexidrift_ml.model import load, new, save  # noqa: E402
@@ -169,3 +170,85 @@ def test_better():
     assert not refine.better(pair(3, 0, 50), pair(3, 0, 60)), "not better for this person"
     assert not refine.better(pair(3, 0, 50), pair(5, 1, 50)), "spoils a word"
     assert not refine.better(pair(3, 0, 50), pair(5, 0, 40)), "forgets ordinary text"
+
+
+def test_texts_are_kept_only_when_they_are_the_named_ones(tmp_path):
+    (tmp_path / "server").mkdir()
+    (tmp_path / "server" / "a.txt").write_text("one", "utf-8")
+    file, kept = tmp_path / "sources.toml", tmp_path / "download" / "some" / "a.txt"
+    where = (tmp_path / "server").as_uri()
+    other = '[other]\ngot = ""\nmade = ""\n\n[other.files]\n"a.txt" = ""\n'
+    file.write_text(
+        f'[some]\nfrom = "{where}/"\nchanges = true\ngot = ""\nmade = ""\n\n[some.files]\n"a.txt" = ""\n\n{other}', "utf-8"
+    )
+    with pytest.raises(SystemExit, match="never downloaded"):
+        texts.get("some", file, tmp_path / "download")
+    texts.renew("some", file, tmp_path / "download")
+    assert texts.sources(file)["some"]["files"]["a.txt"] == places.sha256(kept)
+    assert file.read_text("utf-8").endswith(other), "the other source stays as it was"
+    with pytest.raises(SystemExit, match="somewhere safe"):
+        texts.renew("some", file, tmp_path / "download")
+
+    kept.unlink()
+    texts.get("some", file, tmp_path / "download")
+    assert kept.read_text("utf-8") == "one"
+    kept.unlink()
+    (tmp_path / "server" / "a.txt").write_text("two", "utf-8")
+    with pytest.raises(SystemExit, match="replaced now and then"):
+        texts.get("some", file, tmp_path / "download")
+    assert not list(kept.parent.iterdir()), "nothing is kept"
+
+
+def test_every_text_names_its_licence_and_files():
+    for source in texts.sources().values():
+        assert all(source[key] for key in ("page", "licence", "licence_page", "credit", "got"))
+        assert source["made"] or not source["changes"]
+        assert all(len(value) == 64 for value in source["files"].values())
+
+
+def test_the_fair_test_reads_real_typos():
+    def row(number, form, correct="", deprel="x", more=""):
+        misc = "|".join(x for x in (f"CorrectForm={correct}" if correct else "", more) if x) or "_"
+        return "\t".join([str(number), form, "_", "_", "_", "Typo=Yes" if correct else "_", "0", deprel, "_", misc])
+
+    lines = ["# text = x", row(1, "I"), row(2, "saw"), row(3, "teh", "the"), row("4-5", "dog's", more="SpaceAfter=No"), row(4, "dog"),
+             row(5, "'s"), row(6, "."), row(7, "well", more="SpaceAfter=No"), row(8, "-"), row(9, "known")]  # fmt: skip
+    assert list(fair.pieces(lines)) == [
+        ("I", "I", "I"), ("saw", "saw", "saw"), ("teh", "teh", "the"), ("dog's.", "dog's", None), ("well-", "well", "well"),
+        ("known", "known", "known"),
+    ]  # fmt: skip
+
+
+def test_a_slip_of_a_real_person_fits_other_words():
+    assert fair.edit("recieve", "receive") == ("c", "ei", "ie")
+    assert fair.edit("becuse", "because") == ("c", "a", "")
+    assert fair.edit("comming", "coming") == ("m", "", "m")
+    assert fair.edit("xyz", "abc") is None
+
+
+def test_the_gate_keeps_to_its_limit():
+    def of(*cases):  # how sure, a mistake, the best word is right
+        better, mistake, right = (np.array(x) for x in zip(*cases, strict=True))
+        no = np.zeros(len(cases), bool)
+        return fair.Answers(better.astype(float), right.astype(bool)), fair.Groups(no, mistake.astype(bool), no)
+
+    a, g = of((9, 1, 1), (8, 1, 1), (7, 0, 0), (6, 1, 1), (5, 0, 0), (5, 1, 1), (5, 1, 1))
+    assert list(fair.fixed(a, g, fair.careful(a, g, 0))) == [1, 1, 0, 0, 0, 0, 0]
+    assert list(fair.fixed(a, g, fair.careful(a, g, 1))) == [1, 1, -1, 1, 0, 0, 0], "the three with 5 go together"
+    assert list(fair.fixed(a, g, fair.careful(a, g, 2))) == [1, 1, -1, 1, -1, 1, 1]
+
+
+def test_no_document_is_in_both_parts():
+    assert fair.part("a") == fair.part("a")
+    assert {fair.part(str(i)) for i in range(20)} == {fair.PRACTICE, fair.LOCKED}
+
+
+def test_neighbours_know_which_word_follows(words):
+    know = fair.Neighbours(["I sat over there", "over there it is", "their dog"], words)
+    assert know.fits("over", "there") > know.fits("over", "their")
+
+
+def test_the_locked_part_needs_the_lock(tmp_path, monkeypatch):
+    monkeypatch.setattr(fair, "LOCK", tmp_path / "none.json")
+    with pytest.raises(SystemExit, match="Lock the test first"):
+        fair.final(None, "")

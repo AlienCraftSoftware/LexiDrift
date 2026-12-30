@@ -16,6 +16,7 @@ picture; git ignores it.
 | Training data and RLHF | [How the model learns](../../systems/model-training.md) |
 | Times | [Benchmarks](../../systems/benchmarks.md) |
 | Outcome | [Results](../../../ML/README.md#results) |
+| Datasets | [Texts of others](../../../ML/texts/README.md) |
 
 The `form` and `from` examples are tested in `crates/lexidrift-model/src/lib.rs`. The numbers on the model are those of 2026-12-29. After
 new training, change them here too.
@@ -25,7 +26,7 @@ ML fixes more in the same test.
 
 ## Charts
 
-[charts/ml_results.embedded.html](charts/ml_results.embedded.html) is an interactive page with nine charts on the same model. It is
+[charts/ml_results.embedded.html](charts/ml_results.embedded.html) is an interactive page with ten charts on the same model. It is
 one file that loads nothing, so it opens with a double click. GitHub shows only its code: download it first, or put it on a web page.
 
 | File in `charts` | What it is |
@@ -38,6 +39,6 @@ one file that loads nothing, so it opens with a double click. GitHub shows only 
 python charts/make.py
 ```
 
-`--measure` runs the model on the test again, in about a minute. It needs what [ML](../../../ML/README.md) needs, and the checkpoints
-from training. It stops when the result is not the one in `ML/model/released/model.toml`. The times come from
+`--measure` runs the model on both tests again, in under two minutes. It needs the texts from
+`python ML/lexi.py texts`, what [ML](../../../ML/README.md) needs, and the checkpoints from training. It stops when the result is not the one in `ML/model/released/model.toml`. The times come from
 [Benchmarks](../../systems/benchmarks.md).
