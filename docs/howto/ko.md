@@ -27,7 +27,7 @@
 
 # LexiDrift 사용법
 
-앱 자체는 아직 영어와 아랍어로만 제공됩니다. 그림 속 입력 내용은 지어낸 것입니다.
+앱 자체는 아직 이 언어로 제공되지 않습니다. 그림 속 입력 내용은 지어낸 것입니다.
 
 ## 1. 연습하기
 
@@ -49,7 +49,7 @@
 
 ## 4. 다른 프로그램에서 고치기
 
-이 부분은 새로 만들어 테스트에서만 확인했습니다. `drivers\windows\install.cmd`를 실행한 뒤 Windows + Space를 눌러 LexiDrift를 고르세요. 동작은 **Fix my typing in other programs**에서 정합니다.
+이 부분은 새로 만들어 테스트에서만 확인했습니다. `install.cmd on`를 실행한 뒤 Windows + Space를 눌러 LexiDrift를 고르세요. 동작은 **Fix my typing in other programs**에서 정합니다.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="다른 프로그램에서 고치기"></p>
 

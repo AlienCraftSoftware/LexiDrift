@@ -19,7 +19,7 @@ pub fn view<'a>(app: &'a App, screen: &'a MapScreen) -> Element<'a, Message> {
     let words_in = |text| ui.words.text(text);
     let period = |name, value| ui.choice(words_in(name), screen.period == value, Message::Map(value));
     let header = row![
-        ui.text(words_in(id::MAP_TITLE), 32.0, ui.tokens.text),
+        ui.title(words_in(id::MAP_TITLE), Message::Home),
         space().width(Fill),
         period(id::MAP_ALL_TIME, Period::AllTime),
         period(id::MAP_LAST_SESSION, Period::LastSession),

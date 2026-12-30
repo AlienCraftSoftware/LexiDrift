@@ -27,7 +27,7 @@
 
 # Zo gebruik je LexiDrift
 
-De app zelf is voorlopig in het Engels en Arabisch. De afbeeldingen tonen verzonnen typwerk.
+De app zelf is er nog niet in deze taal. De afbeeldingen tonen verzonnen typwerk.
 
 ## 1. Doe een ronde
 
@@ -49,7 +49,7 @@ Kies bovenaan de taal en de kleuren. **High Contrast** (hoog contrast) is er lic
 
 ## 4. Verbeter je typwerk in andere programma’s
 
-Dit deel is nieuw en alleen in tests geprobeerd. Start `drivers\windows\install.cmd`, druk op Windows + spatie en kies LexiDrift. Met **Fix my typing in other programs** kies je wat het doet.
+Dit deel is nieuw en alleen in tests geprobeerd. Start `install.cmd on`, druk op Windows + spatie en kies LexiDrift. Met **Fix my typing in other programs** kies je wat het doet.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Verbeter je typwerk in andere programma’s"></p>
 

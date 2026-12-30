@@ -24,11 +24,13 @@ impl App {
             return;
         }
         let Screen::Typing(round) = &mut self.screen else {
-            // A program name can be typed on the keyboard screen, so there only Escape means something.
-            let naming = matches!(self.screen, Screen::Keyboard(_));
-            if escape {
+            // These screens have a box to type in, so there only Escape means something.
+            let has_box = matches!(self.screen, Screen::Keyboard(_) | Screen::Pad(_));
+            if escape && matches!(self.screen, Screen::Pad(_)) {
+                self.open_keyboard();
+            } else if escape {
                 self.screen = Screen::Home;
-            } else if naming {
+            } else if has_box {
             } else if enter {
                 self.start_round();
             } else if down && !repeat && physical == Physical::Code(keyboard::key::Code::KeyM) {

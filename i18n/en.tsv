@@ -167,7 +167,7 @@
 @id	keyboard.learning	Learning
 @id	keyboard.learning_about	Changes nothing. Learns from words you go back to and fix.
 @id	keyboard.suggest	Suggest
-@id	keyboard.suggest_about	Shows the fix under the word. Press Tab to take it.
+@id	keyboard.suggest_about	Shows the right spelling under a word that looks wrong. Press Tab to take it.
 @id	keyboard.assistive	Assistive
 @id	keyboard.assistive_about	Fixes a word when you press Space. Press Backspace right away to undo it.
 @id	keyboard.both	Both
@@ -179,14 +179,10 @@
 @id	keyboard.privacy	What it keeps
 @id	keyboard.privacy_typing	Your typing is never saved or sent. Password boxes are left alone.
 @id	keyboard.privacy_words	Learning and Both save only the word pairs you fixed, such as "teh" and "the", on this computer.
-@id	keyboard.spelling	Spelling
-@id	keyboard.spelling_about	Also suggests a spelling for other words that look wrong. Press Tab to take it.
-@id	keyboard.spelling_on	Suggest spelling
-@id	keyboard.spelling_off	Do not suggest
 @id	keyboard.spelling_more	Uses the word lists of the languages you added to Windows. For others, put Hunspell files such as fa.aff and fa.dic in the "dictionaries" folder beside your rounds.
 @id	howto.title	How to use LexiDrift
 @id	howto.sample	The pictures show made-up typing.
-@id	howto.app_languages	The app itself is in English and Arabic for now.
+@id	howto.app_languages	The app itself is not in this language yet.
 @id	howto.round	Do a round
 @id	howto.round_text	Choose your keyboard and press **Start**. Type what you see or hear, and press Enter after each line.
 @id	howto.mistakes	See your mistakes
@@ -194,6 +190,32 @@
 @id	howto.look	Make it easy to read
 @id	howto.look_text	Choose the language and the colours at the top. **High Contrast** comes in light and dark.
 @id	howto.keyboard	Fix your typing in other programs
-@id	howto.keyboard_install	This part is new and only tried in tests. Run `drivers\\windows\\install.cmd`, then press Windows + Space and choose LexiDrift. **Fix my typing in other programs** sets what it does.
+@id	howto.keyboard_install	This part is new and only tried in tests. Run `install.cmd on`, then press Windows + Space and choose LexiDrift. **Fix my typing in other programs** sets what it does.
 @id	howto.keyboard_use	Space fixes a word you often get wrong. Backspace right after it brings your word back. Tab takes a suggestion.
 @id	howto.private	Everything stays on your computer. Password boxes are left alone.
+@id	home.automatic	Automatic: {language}
+@id	options.title	Options
+@id	options.tray	Icon by the clock
+@id	options.tray_about	Switch modes from any program. Closing the window then keeps LexiDrift running there.
+@id	tray.open	Open LexiDrift
+@id	tray.quit	Quit
+@id	notice.no_tray	The icon by the clock could not be shown. {details}
+@id	pad.title	Try it
+@id	pad.about	Type here to see what the keyboard would do. Nothing here is saved.
+@id	pad.hint	Type a word, then Space
+@id	pad.offer	{word}: press Tab to take it
+@id	pad.why	What it did
+@id	pad.fixed	Fixed
+@id	pad.offered	Suggested
+@id	pad.taken	You took it
+@id	pad.undone	You undid it
+@id	pad.left	Left alone
+@id	pad.noticed	Would learn this
+@id	pad.own_mistake	One of your mistakes
+@id	pad.letter_habit	One of your letter habits
+@id	pad.word_list	Guess from the word list
+@id	pad.real_word	A real word
+@id	pad.nothing_fits	No fix found
+@id	pad.no_list	There is no word list for this language, so nothing is fixed.
+@id	pad.copy	Copy
+@id	pad.clear	Clear

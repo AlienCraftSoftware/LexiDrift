@@ -388,6 +388,7 @@ Altitude-neutral rules that apply regardless of task:
 | `i18n` | Every word shown, one file for each language. English is the source: add a row there first |
 | `crates/lexidrift-i18n` | Finds a text in the user's language. No other crate holds words for the user; must build for WebAssembly |
 | `tools/readme` | Puts the product texts into `README.md` and `docs/readme`, and makes `docs/howto`. Never edit those parts by hand |
+| `docs/science` | The research and the method. A change to how it learns changes `method.md` too |
 | `docs/brand/style.md` | Brand colours and rules. The skill `.claude/skills/ld-style` points to it |
 | `tools/logo` | Makes `docs/brand/logo` from `source.jpeg`. Never edit its outputs |
 | `crates/lexidrift-core/layouts` | Keyboard layouts, read out of Windows with `ToUnicodeEx` |

@@ -27,29 +27,29 @@
 
 # LexiDrift nasıl kullanılır
 
-Uygulamanın kendisi şimdilik İngilizce ve Arapça. Resimlerde uydurma yazılar görünür.
+Resimlerde uydurma yazılar görünür.
 
 ## 1. Bir tur yapın
 
-Klavyenizi seçin ve **Start** (başla) düğmesine basın. Gördüğünüzü veya duyduğunuzu yazın, her satırdan sonra Enter’a basın.
+Klavyenizi seçin ve **Başla** düğmesine basın. Gördüğünüzü veya duyduğunuzu yazın, her satırdan sonra Enter’a basın.
 
 <p align="center"><img src="images/home.png" width="600" alt="Bir tur yapın"></p>
 
 ## 2. Hatalarınızı görün
 
-**My mistake map** (hata haritası) ekranını açın. Bir tuş ne kadar kırmızıysa onda o kadar sık hata yapıyorsunuz. Birkaç turdan sonra **What I can fix now** (şimdi düzeltebildikleri) dolmaya başlar.
+**Hata haritam** ekranını açın. Bir tuş ne kadar kırmızıysa onda o kadar sık hata yapıyorsunuz. Birkaç turdan sonra **Şimdi düzeltebildiklerim** dolmaya başlar.
 
 <p align="center"><img src="images/map.png" width="600" alt="Hatalarınızı görün"></p>
 
 ## 3. Okumayı kolaylaştırın
 
-Dili ve renkleri üstten seçin. **High Contrast** (yüksek karşıtlık) açık ve koyu olarak var.
+Dili ve renkleri üstten seçin. **Yüksek karşıtlık** açık ve koyu olarak var.
 
 <p align="center"><img src="images/contrast.png" width="600" alt="Okumayı kolaylaştırın"></p>
 
 ## 4. Diğer programlarda yazınızı düzeltin
 
-Bu bölüm yeni ve yalnızca testlerde denendi. `drivers\windows\install.cmd` dosyasını çalıştırın, sonra Windows + Boşluk’a basıp LexiDrift’i seçin. Ne yapacağını **Fix my typing in other programs** belirler.
+Bu bölüm yeni ve yalnızca testlerde denendi. `install.cmd on` dosyasını çalıştırın, sonra Windows + Boşluk’a basıp LexiDrift’i seçin. Ne yapacağını **Diğer programlarda yazımı düzelt** belirler.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Diğer programlarda yazınızı düzeltin"></p>
 

@@ -27,7 +27,7 @@
 
 # Så använder du LexiDrift
 
-Själva appen finns än så länge på engelska och arabiska. Bilderna visar påhittad skrift.
+Själva appen finns ännu inte på det här språket. Bilderna visar påhittad skrift.
 
 ## 1. Gör en omgång
 
@@ -49,7 +49,7 @@ Välj språk och färger högst upp. **High Contrast** (hög kontrast) finns i l
 
 ## 4. Rätta skrivandet i andra program
 
-Den här delen är ny och bara prövad i tester. Kör `drivers\windows\install.cmd`, tryck på Windows + blanksteg och välj LexiDrift. I **Fix my typing in other programs** väljer du vad det gör.
+Den här delen är ny och bara prövad i tester. Kör `install.cmd on`, tryck på Windows + blanksteg och välj LexiDrift. I **Fix my typing in other programs** väljer du vad det gör.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Rätta skrivandet i andra program"></p>
 

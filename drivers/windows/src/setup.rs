@@ -11,28 +11,29 @@ use windows::Win32::UI::Input::KeyboardAndMouse::HKL;
 use windows::Win32::UI::TextServices::{
     CLSID_TF_CategoryMgr, CLSID_TF_InputProcessorProfiles, GUID_TFCAT_TIP_KEYBOARD,
     GUID_TFCAT_TIPCAP_IMMERSIVESUPPORT, GUID_TFCAT_TIPCAP_SYSTRAYSUPPORT, ITfCategoryMgr,
-    ITfInputProcessorProfileMgr,
+    ITfInputProcessorProfileMgr, ITfInputProcessorProfiles,
 };
-use windows::core::{GUID, HSTRING, Result};
+use windows::core::{GUID, HSTRING, Interface, Result};
 
 pub const SERVICE: GUID = GUID::from_u128(0xe342653f_523d_4e66_8715_7dd6b534fea2);
 const PROFILE: GUID = GUID::from_u128(0x3a8da49e_3aa6_4cac_86f3_70db3d39e003);
 const NAME: &str = "LexiDrift";
-/// The languages it is offered in, by Windows' number for language and country. The person sees it only in
-/// languages they have added to Windows. Chinese, Japanese and Korean need keyboards of another kind.
-const LANGUAGES: [u16; 21] = [
-    0x0409, 0x0809, 0x0401, 0x0407, 0x040a, 0x0c0a, 0x0429, 0x040b, 0x040c, 0x040d, 0x0439, 0x040e, 0x0410,
-    0x0437, 0x0413, 0x0415, 0x0416, 0x0419, 0x041d, 0x041f, 0x0422,
-];
+/// The languages it is offered in, by Windows' number for language and country: English and Arabic. Windows
+/// lists every one of these by the clock, also languages the person never added, so keep to those needed.
+const LANGUAGES: [u16; 2] = [0x0409, 0x0401];
 /// A keyboard, for Store apps too, and shown in the list by the clock.
 const CATEGORIES: [GUID; 3] =
     [GUID_TFCAT_TIP_KEYBOARD, GUID_TFCAT_TIPCAP_IMMERSIVESUPPORT, GUID_TFCAT_TIPCAP_SYSTRAYSUPPORT];
 
 /// The ordinary keyboard that supplies the letters: the standard one of that language.
 fn letters(language: u16) -> HKL {
-    // Spain's language number has another one than its keyboard.
-    let layout = if language == 0x0c0a { 0x040a } else { language };
-    HKL(((isize::from(layout as i16) << 16) | isize::from(language as i16)) as *mut _)
+    HKL(((isize::from(language as i16) << 16) | isize::from(language as i16)) as *mut _)
+}
+
+/// Takes it out of the list by the clock in every language, also those an earlier version was offered in.
+fn leave_list(profiles: &ITfInputProcessorProfileMgr) {
+    // SAFETY: a plain COM call. When it is not in the list, it only reports so.
+    let _ = profiles.cast::<ITfInputProcessorProfiles>().and_then(|all| unsafe { all.Unregister(&SERVICE) });
 }
 
 static MODULE: AtomicIsize = AtomicIsize::new(0);
@@ -88,6 +89,7 @@ pub fn install() -> Result<()> {
     write(&server, None, &file)?;
     write(&server, Some(&"ThreadingModel".into()), &HSTRING::from("Apartment"))?;
     let (profiles, categories) = managers()?;
+    leave_list(&profiles);
     // SAFETY: plain COM calls with values that outlive them.
     unsafe {
         for language in LANGUAGES {
@@ -109,10 +111,8 @@ pub fn uninstall() -> Result<()> {
             for category in &CATEGORIES {
                 let _ = categories.UnregisterCategory(&SERVICE, category, &SERVICE);
             }
-            for language in LANGUAGES {
-                let _ = profiles.UnregisterProfile(&SERVICE, language, &PROFILE, 0);
-            }
         }
+        leave_list(&profiles);
     }
     // SAFETY: removes only the key of this keyboard's own id.
     let gone = unsafe { RegDeleteTreeW(HKEY_LOCAL_MACHINE, &class_key()) };

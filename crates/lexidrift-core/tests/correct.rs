@@ -209,6 +209,8 @@ fn noticed_words_count_like_rounds() {
 fn keyboard_settings_are_careful() {
     assert_eq!(KeyboardSettings::read(None).mode, KeyboardMode::Assistive);
     assert_eq!(KeyboardSettings::read(Some("{ damaged")).mode, KeyboardMode::Off);
+    let old = KeyboardSettings::read(Some(r#"{"mode":"suggest","spelling":false,"off_in":["code.exe"]}"#));
+    assert_eq!((old.mode, old.off_in.len()), (KeyboardMode::Off, 1), "suggesting was a mode once");
     let mut settings = KeyboardSettings::default();
     assert!(settings.turn_off_in(" Code ") && settings.turn_off_in("code.exe"));
     assert!(!settings.turn_off_in("C:\\x.exe") && !settings.turn_off_in(" "));

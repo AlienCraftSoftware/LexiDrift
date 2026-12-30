@@ -27,29 +27,29 @@
 
 # Come usare LexiDrift
 
-Per ora l’app è in inglese e in arabo. Le immagini mostrano testi digitati inventati.
+Le immagini mostrano testi digitati inventati.
 
 ## 1. Fai un turno
 
-Scegli la tastiera e premi **Start** (inizia). Scrivi ciò che vedi o senti e premi Invio dopo ogni riga.
+Scegli la tastiera e premi **Inizia**. Scrivi ciò che vedi o senti e premi Invio dopo ogni riga.
 
 <p align="center"><img src="images/home.png" width="600" alt="Fai un turno"></p>
 
 ## 2. Guarda i tuoi errori
 
-Apri **My mistake map** (mappa degli errori). Più un tasto è rosso, più spesso lo sbagli. Dopo qualche turno **What I can fix now** (ciò che già corregge) comincia a riempirsi.
+Apri **La mia mappa degli errori**. Più un tasto è rosso, più spesso lo sbagli. Dopo qualche turno **Che cosa so già correggere** comincia a riempirsi.
 
 <p align="center"><img src="images/map.png" width="600" alt="Guarda i tuoi errori"></p>
 
 ## 3. Rendilo facile da leggere
 
-Scegli lingua e colori in alto. **High Contrast** (contrasto elevato) esiste chiaro e scuro.
+Scegli lingua e colori in alto. **Contrasto elevato** esiste chiaro e scuro.
 
 <p align="center"><img src="images/contrast.png" width="600" alt="Rendilo facile da leggere"></p>
 
 ## 4. Correggi negli altri programmi
 
-Questa parte è nuova ed è stata provata solo nei test. Esegui `drivers\windows\install.cmd`, poi premi Windows + Spazio e scegli LexiDrift. **Fix my typing in other programs** decide che cosa fa.
+Questa parte è nuova ed è stata provata solo nei test. Esegui `install.cmd on`, poi premi Windows + Spazio e scegli LexiDrift. **Correggi negli altri programmi** decide che cosa fa.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Correggi negli altri programmi"></p>
 

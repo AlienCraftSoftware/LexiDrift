@@ -167,7 +167,7 @@
 @id	keyboard.learning	تعلّم
 @id	keyboard.learning_about	لا تغيّر شيئًا. تتعلم من الكلمات التي ترجع إليها وتصححها.
 @id	keyboard.suggest	اقتراح
-@id	keyboard.suggest_about	تعرض التصحيح تحت الكلمة. اضغط Tab لقبوله.
+@id	keyboard.suggest_about	تعرض الإملاء الصحيح تحت الكلمة التي تبدو خاطئة. اضغط Tab لقبوله.
 @id	keyboard.assistive	مساعدة
 @id	keyboard.assistive_about	تصحح الكلمة عند ضغط المسافة. اضغط Backspace فورًا للتراجع.
 @id	keyboard.both	كلاهما
@@ -179,14 +179,10 @@
 @id	keyboard.privacy	ما الذي تحفظه
 @id	keyboard.privacy_typing	لا تُحفظ كتابتك ولا تُرسل أبدًا. ولا تتدخل في خانات كلمات المرور.
 @id	keyboard.privacy_words	في وضعي التعلم وكلاهما تُحفظ فقط أزواج الكلمات التي صححتها، مثل "teh" و"the"، على هذا الجهاز.
-@id	keyboard.spelling	الإملاء
-@id	keyboard.spelling_about	تقترح أيضًا إملاءً للكلمات الأخرى التي تبدو خاطئة. اضغط Tab لقبوله.
-@id	keyboard.spelling_on	اقترح الإملاء
-@id	keyboard.spelling_off	لا تقترح
 @id	keyboard.spelling_more	تستخدم قوائم كلمات اللغات التي أضفتها إلى Windows. وللغات الأخرى ضع ملفات Hunspell مثل fa.aff و fa.dic في مجلد "dictionaries" بجانب جولاتك.
 @id	howto.title	كيف تستخدم LexiDrift
 @id	howto.sample	الصور تعرض كتابة مصطنعة.
-@id	howto.app_languages	التطبيق نفسه متاح بالإنجليزية والعربية حاليًا.
+@id	howto.app_languages	التطبيق نفسه ليس بهذه اللغة بعد.
 @id	howto.round	ابدأ جولة
 @id	howto.round_text	اختر لوحة مفاتيحك واضغط **ابدأ**. اكتب ما تراه أو تسمعه، ثم اضغط Enter بعد كل سطر.
 @id	howto.mistakes	شاهد أخطاءك
@@ -194,6 +190,32 @@
 @id	howto.look	اجعله سهل القراءة
 @id	howto.look_text	اختر اللغة والألوان من الأعلى. **تباين عالٍ** متاح بالفاتح والداكن.
 @id	howto.keyboard	صحّح كتابتك في البرامج الأخرى
-@id	howto.keyboard_install	هذا الجزء جديد ولم يُجرَّب إلا في الاختبارات. شغّل `drivers\\windows\\install.cmd` ثم اضغط Windows + مسافة واختر LexiDrift. ومن **صحّح كتابتي في البرامج الأخرى** تحدد ما تفعله.
+@id	howto.keyboard_install	هذا الجزء جديد ولم يُجرَّب إلا في الاختبارات. شغّل `install.cmd on` ثم اضغط Windows + مسافة واختر LexiDrift. ومن **صحّح كتابتي في البرامج الأخرى** تحدد ما تفعله.
 @id	howto.keyboard_use	المسافة تصحح كلمة تخطئ فيها كثيرًا. وBackspace بعدها مباشرة يعيد كلمتك. وTab يقبل الاقتراح.
 @id	howto.private	كل شيء يبقى على جهازك. ولا تدخّل في خانات كلمات المرور.
+@id	home.automatic	تلقائي: {language}
+@id	options.title	الخيارات
+@id	options.tray	أيقونة بجانب الساعة
+@id	options.tray_about	بدّل الوضع من أي برنامج. وعند إغلاق النافذة يبقى LexiDrift يعمل هناك.
+@id	tray.open	افتح LexiDrift
+@id	tray.quit	إنهاء
+@id	notice.no_tray	تعذر إظهار الأيقونة بجانب الساعة. {details}
+@id	pad.title	جرّبه
+@id	pad.about	اكتب هنا لترى ما ستفعله لوحة المفاتيح. لا يُحفظ شيء هنا.
+@id	pad.hint	اكتب كلمة ثم مسافة
+@id	pad.offer	{word}: اضغط Tab لقبولها
+@id	pad.why	ما فعلته
+@id	pad.fixed	صُححت
+@id	pad.offered	اقتُرحت
+@id	pad.taken	قبلتها
+@id	pad.undone	تراجعت عنها
+@id	pad.left	تُركت كما هي
+@id	pad.noticed	كانت ستتعلمها
+@id	pad.own_mistake	من أخطائك المعتادة
+@id	pad.letter_habit	من عاداتك مع الحروف
+@id	pad.word_list	تخمين من قائمة الكلمات
+@id	pad.real_word	كلمة صحيحة
+@id	pad.nothing_fits	لا يوجد تصحيح
+@id	pad.no_list	لا توجد قائمة كلمات لهذه اللغة، لذلك لا يُصحح شيء.
+@id	pad.copy	نسخ
+@id	pad.clear	مسح

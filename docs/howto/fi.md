@@ -27,7 +27,7 @@
 
 # Näin käytät LexiDriftiä
 
-Itse sovellus on toistaiseksi englanniksi ja arabiaksi. Kuvissa on keksittyä kirjoitusta.
+Itse sovellus ei ole vielä tällä kielellä. Kuvissa on keksittyä kirjoitusta.
 
 ## 1. Tee kierros
 
@@ -49,7 +49,7 @@ Valitse kieli ja värit ylhäältä. **High Contrast** (suuri kontrasti) on vaal
 
 ## 4. Korjaa kirjoitustasi muissa ohjelmissa
 
-Tämä osa on uusi ja kokeiltu vain testeissä. Suorita `drivers\windows\install.cmd`, paina Windows + välilyönti ja valitse LexiDrift. **Fix my typing in other programs** määrää, mitä se tekee.
+Tämä osa on uusi ja kokeiltu vain testeissä. Suorita `install.cmd on`, paina Windows + välilyönti ja valitse LexiDrift. **Fix my typing in other programs** määrää, mitä se tekee.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Korjaa kirjoitustasi muissa ohjelmissa"></p>
 

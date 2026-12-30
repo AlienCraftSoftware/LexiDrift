@@ -3,9 +3,9 @@
 use crate::bubble::Bubble;
 use crate::files::{Files, standard_folder};
 use crate::text::TextBox;
-use lexidrift_core::correct::{Corrector, Dictionary};
+use lexidrift_core::correct::Dictionary;
 use lexidrift_core::keyboard::KeyboardMode;
-use lexidrift_core::live::{Change, Live};
+use lexidrift_core::live::{Act, Change, Live};
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::panic::{AssertUnwindSafe, catch_unwind};
@@ -78,21 +78,14 @@ impl Service {
         // Asking Windows about a word can let another key in. That one just types.
         let mut state = self.state.try_borrow_mut().ok()?;
         let State { live, files, lists, bubble } = &mut *state;
-        let spelling = files.settings().spelling;
+        let suggest = files.settings().suggest;
         let mode = files.settings().mode_in(&self.program);
         if mode == KeyboardMode::Off {
             return None;
         }
         match key {
             Key::Tab => bubble.is_shown().then(|| live.accept(&text.around()?.before)).flatten(),
-            Key::Backspace => {
-                let before = text.around()?.before;
-                let undo = live.backspace(&before);
-                if undo.is_none() && mode.learns() {
-                    live.erasing(&before);
-                }
-                undo
-            }
+            Key::Backspace => live.on_backspace(mode, &text.around()?.before),
             Key::Space => {
                 let around = text.around()?;
                 let tag = self.lang.clone().or_else(language)?;
@@ -101,25 +94,21 @@ impl Service {
                 let list = lists.entry(tag.clone()).or_insert_with(open).as_deref()?;
                 // What a person learned counts in every country that writes the language.
                 let lang = tag.split('-').next()?;
-                if mode.learns()
-                    && let Some((typed, word)) = live.noticed(list, &around.before)
-                {
+                let keyboard = files.keyboard(lang);
+                let done = live.on_space((mode, suggest), keyboard, list, &around.before, around.after);
+                if let Some((typed, word)) = done.noticed {
                     let _ = files.notice(lang, typed, word);
                 }
-                if mode == KeyboardMode::Learning {
-                    return None;
-                }
-                let own = files.keyboard(lang).and_then(|keyboard| {
-                    live.space(&Corrector::new(keyboard, list), &around.before, around.after)
-                });
-                if own.is_some() && mode.fixes() {
-                    return own;
-                }
-                let guess = || live.spelling(list, &around.before, around.after).filter(|_| spelling);
-                let change = own.or_else(guess)?;
-                // An offer that cannot be seen must not change what Tab does.
-                if bubble.show(&format!("{}  \u{21e5} Tab", change.insert.trim_end()), text.place()?) {
-                    live.offer(change);
+                match done.act {
+                    Act::Fix(change) => return Some(change),
+                    // An offer that cannot be seen must not change what Tab does.
+                    Act::Offer(change)
+                        if bubble
+                            .show(&format!("{}  \u{21e5} Tab", change.insert.trim_end()), text.place()?) =>
+                    {
+                        live.offer(change);
+                    }
+                    Act::Offer(_) | Act::Type => {}
                 }
                 None
             }

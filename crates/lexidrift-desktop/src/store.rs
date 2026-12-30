@@ -24,6 +24,8 @@ pub struct Settings {
     pub accent: Accent,
     /// A language code, or `auto` for the computer's language.
     pub language: String,
+    /// An icon by the clock. Closing the window then only hides it.
+    pub tray: bool,
     /// Language to the user's current book.
     pub books: BTreeMap<String, Book>,
 }
@@ -46,6 +48,7 @@ impl Default for Settings {
             mode: ModeChoice::default(),
             accent: Accent::default(),
             language: AUTO.to_owned(),
+            tray: false,
             books: BTreeMap::new(),
         }
     }

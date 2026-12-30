@@ -6,14 +6,216 @@
 @id	readme.full_guide	Le guide complet est en anglais
 @id	howto.title	Comment utiliser LexiDrift
 @id	howto.sample	Les images montrent une frappe inventée.
-@id	howto.app_languages	Pour l’instant, l’application est en anglais et en arabe.
+@id	howto.app_languages	L’application n’est pas encore dans cette langue.
 @id	howto.round	Faire une série
-@id	howto.round_text	Choisissez votre clavier et appuyez sur **Start** (commencer). Tapez ce que vous voyez ou entendez, puis Entrée après chaque ligne.
+@id	howto.round_text	Choisissez votre clavier et appuyez sur **Commencer**. Tapez ce que vous voyez ou entendez, puis Entrée après chaque ligne.
 @id	howto.mistakes	Voir vos erreurs
-@id	howto.mistakes_text	Ouvrez **My mistake map** (carte des erreurs). Plus une touche est rouge, plus vous la ratez. Après quelques séries, **What I can fix now** (ce qui est déjà corrigé) commence à se remplir.
+@id	howto.mistakes_text	Ouvrez **Ma carte des erreurs**. Plus une touche est rouge, plus vous la ratez. Après quelques séries, **Ce que je sais déjà corriger** commence à se remplir.
 @id	howto.look	Rendre la lecture facile
-@id	howto.look_text	Choisissez la langue et les couleurs en haut. **High Contrast** (contraste élevé) existe en clair et en sombre.
+@id	howto.look_text	Choisissez la langue et les couleurs en haut. **Contraste élevé** existe en clair et en sombre.
 @id	howto.keyboard	Corriger dans les autres programmes
-@id	howto.keyboard_install	Cette partie est nouvelle et n’a été essayée que dans des tests. Lancez `drivers\\windows\\install.cmd`, puis appuyez sur Windows + Espace et choisissez LexiDrift. **Fix my typing in other programs** règle ce qu’il fait.
+@id	howto.keyboard_install	Cette partie est nouvelle et n’a été essayée que dans des tests. Lancez `install.cmd on`, puis appuyez sur Windows + Espace et choisissez LexiDrift. **Corriger dans les autres programmes** règle ce qu’il fait.
 @id	howto.keyboard_use	Espace corrige un mot que vous ratez souvent. Retour arrière juste après rend votre mot. Tab accepte une suggestion.
 @id	howto.private	Tout reste sur votre ordinateur. Les champs de mot de passe ne sont pas touchés.
+@id	common.both	{first}, {second}
+@id	common.home	Accueil
+@id	common.map_button	Ma carte des erreurs (M)
+@id	common.correct_keys	Touches justes par seconde : {rate}
+@plural	{n} line|{n} lines	{n} ligne|{n} lignes
+@id	home.start	Commencer
+@id	home.or_enter	ou appuyez sur Entrée
+@id	home.saved_here	Enregistré uniquement sur cet ordinateur : {folder}
+@id	home.no_rounds	Pas encore de série avec ce clavier. Une série dure environ une minute.
+@id	home.counts	Séries : {rounds}   Lignes : {lines}
+@id	home.right	Juste du premier coup : médiane {median}, moyenne {average}, écart {spread}
+@id	home.gaps	Temps entre les touches : médiane {median} ms, moyenne {average} ms, écart {spread}
+@id	home.keyboard	Clavier
+@id	home.text	Texte
+@id	home.how	Comment
+@id	home.voice	Voix
+@id	home.letters	Lettres
+@id	home.theme	Thème
+@id	home.color	Couleur
+@id	home.language	Langue
+@id	home.paste	Coller mon texte
+@id	home.same_as_windows	Comme Windows
+@id	source.mix	Varié
+@id	source.paragraph	Paragraphe
+@id	source.words	Mots
+@id	source.letters	Lettres au hasard
+@id	source.book	Mon texte
+@id	cue.see	Voir
+@id	cue.hear	Entendre
+@id	cue.both	Les deux
+@id	speed.slow	Lente
+@id	speed.normal	Normale
+@id	speed.fast	Rapide
+@id	size.medium	Moyennes
+@id	size.large	Grandes
+@id	size.huge	Énormes
+@id	mode.light	Clair
+@id	mode.dark	Sombre
+@id	color.coral	Corail
+@id	color.contrast	Contraste élevé
+@id	color.cream	Crème
+@id	color.purple	Violet
+@id	color.red	Rouge
+@id	color.green	Vert
+@id	color.yellow	Jaune
+@id	color.blue	Bleu
+@id	color.gray	Gris
+@id	typing.line	Ligne {line} sur {lines}
+@id	typing.paused	En pause
+@id	typing.listen	Écoutez, puis tapez
+@id	typing.hint_paused	Entrée : recommencer cette ligne     Échap : arrêter
+@id	typing.hint_spoken	Entrée : ligne suivante     Tab : réécouter     Échap : arrêter
+@id	typing.hint_shown	Entrée : ligne suivante     Échap : arrêter
+@id	results.done	Série terminée !
+@id	results.total	C’est la série {round} au total.
+@id	results.right	{right} juste du premier coup
+@id	results.mistakes	Erreurs : {mistakes}   Corrigées par vous : {fixed}
+@id	results.speed	Vitesse : {speed} mots par minute
+@id	results.next	Série suivante
+@id	results.keys	Entrée ou Échap
+@id	results.no_mistakes	Aucune erreur.
+@id	results.fixed_it	{mistake} - vous l’avez corrigé
+@id	map.title	Ma carte des erreurs
+@id	map.all_time	Depuis le début
+@id	map.last_session	Dernière session
+@id	map.empty	Rien encore pour {keyboard}. Faites une série, puis revenez.
+@id	map.legend	Touche plus rouge : plus d’erreurs dessus. Ligne rouge : de la touche voulue au point sur la touche que vous pressez souvent.
+@id	map.not_medical	Ce sont des habitudes de frappe, pas un résultat médical.
+@id	map.counts	Lignes : {lines}   Sessions : {sessions}
+@id	map.right	Juste du premier coup, par session : médiane {median}, moyenne {average}, écart {spread}
+@id	map.words	Mots
+@id	map.letters	Lettres
+@id	map.depends	De quoi cela dépend
+@id	map.slow	Lettres qui vous ralentissent
+@id	map.sessions	Sessions
+@id	map.no_words	Pas encore de mots mal tapés.
+@id	map.no_letters	Pas encore d’erreurs de lettres.
+@id	map.no_slow	Aucune ne ressort pour l’instant.
+@id	map.keeps_happening	{count} sur {tries}, revient sans cesse
+@id	map.seen_so_far	{count} sur {tries}, vu jusqu’ici
+@id	map.with_clues	{times} ({clues})
+@id	map.same_place	Touche {pressed} au lieu de {right} sur plus d’un clavier : c’est sans doute l’endroit, pas la lettre.
+@id	map.slow_letter	Avant « {letter} » : {time} ms, {times} fois votre pause habituelle
+@id	map.session	{when} : {lines}, {right} juste du premier coup
+@id	map.session_gap	{when} : {lines}, {right} juste du premier coup, {time} ms entre les touches
+@id	mistake.space	une espace
+@id	mistake.swapped	Dans « {word} » : {typed} au lieu de {expected} (inversées)
+@id	mistake.wrong	Dans « {word} » : {typed} au lieu de {expected}
+@id	mistake.wrong_at	Dans « {word} » : {typed} au lieu de {expected} ({place})
+@id	mistake.capital	Dans « {word} » : {typed} au lieu de {expected} (majuscule)
+@id	mistake.missed	Dans « {word} » : il manque {expected}
+@id	mistake.extra	Dans « {word} » : {typed} en trop
+@id	mistake.doubled	Dans « {word} » : {typed} tapé deux fois
+@id	mistake.skipped_word	Mot sauté : {expected}
+@plural	{n} key|{n} keys	{n} touche|{n} touches
+@id	place.left	{keys} à gauche
+@id	place.right	{keys} à droite
+@id	place.up	{keys} plus haut
+@id	place.down	{keys} plus bas
+@id	place.same_key	même touche
+@id	pattern.typed	{typed} au lieu de {expected}
+@id	pattern.capital	Mauvaise majuscule sur {expected}
+@id	pattern.missed	Il manque {expected}
+@id	pattern.extra	{typed} en trop
+@id	pattern.doubled	{typed} tapé deux fois
+@id	pattern.skipped	{expected} sauté
+@id	clue.next_key	les touches sont côte à côte
+@id	clue.mirror_finger	même doigt, autre main
+@id	clue.looks_alike	les lettres se ressemblent
+@id	clue.sounds_alike	les lettres sonnent pareil
+@id	depends.not_enough	{about} : {first} ou {second} ? Pas encore assez de frappe.
+@id	depends.no_difference	{about} : pas de différence claire entre {first} et {second} ({first_rate} et {second_rate} erreurs pour 100 lettres).
+@id	depends.more	{about} : plus avec {first} qu’avec {second} ({first_rate} et {second_rate} erreurs pour 100 lettres).
+@id	depends.fewer	{about} : moins avec {first} qu’avec {second} ({first_rate} et {second_rate} erreurs pour 100 lettres).
+@id	about.all_mistakes	Toutes les erreurs
+@id	about.wrong_letters	Mauvaises lettres
+@id	about.missed_letters	Lettres manquantes
+@id	about.place_in_word	Place dans le mot
+@id	about.side	Côté du clavier
+@id	side.hearing	l’écoute
+@id	side.seeing	la lecture
+@id	side.random_letters	des lettres au hasard
+@id	side.real_words	de vrais mots
+@id	side.first_letter	la première lettre
+@id	side.middle_letters	les lettres du milieu
+@id	side.last_letter	la dernière lettre
+@id	side.left_hand	la main gauche
+@id	side.right_hand	la main droite
+@id	notice.cannot_save	Rien ne peut être enregistré. {details}
+@id	notice.settings_unread	Vos réglages sont illisibles, j’ai donc pris ceux d’origine. {details}
+@id	notice.session_unread	Une session est illisible. {details}
+@id	notice.no_voice	Il n’y a pas de voix, seules les séries à lire marcheront. {details}
+@id	notice.no_voice_for	Windows n’a pas de voix pour {keyboard}. Choisissez « Voir » pour l’instant.
+@id	notice.voice_failed	La voix a eu un problème. {details}
+@id	notice.settings_unsaved	Vos réglages n’ont pas été enregistrés. {details}
+@id	notice.map_unsaved	Le fichier de la carte n’a pas été enregistré. {details}
+@id	notice.line_unsaved	Cette ligne n’a pas été enregistrée. {details}
+@id	notice.no_folder	Le dossier de données est inutilisable.
+@id	notice.no_text	Je n’ai pas trouvé de texte pour {keyboard} à coller. Copiez d’abord du texte.
+@id	notice.text_ready	Votre texte est prêt : {lines}.
+@id	notice.text_unsaved	Votre texte n’a pas été enregistré. {details}
+@id	notice.text_unread	Votre texte est illisible. {details}
+@id	notice.copy_first	Copiez du texte, puis appuyez sur « Coller mon texte ».
+@id	notice.text_empty	Votre texte est vide.
+@id	fixes.title	Ce que je sais déjà corriger
+@id	fixes.word	{typed} devient {word}
+@id	fixes.letters	Dans tout mot : {mistake}, si un seul vrai mot convient
+@id	fixes.none	Rien encore. Une erreur doit revenir plusieurs fois, dans plus d’une série.
+@id	fixes.real_word	{typed} pour {word} : ce sont deux vrais mots, je n’y touche pas
+@id	fixes.no_list	Windows n’a pas de liste de mots pour cette langue, je ne change donc rien.
+@id	fixes.learning	Encore en apprentissage : {count}
+@id	fixes.test	Essai sur un texte jamais vu : {fixed} mots corrigés sur {mistakes} mal tapés
+@id	fixes.spoiled	Mots aggravés pendant l’essai : {count}
+@id	notice.profile_unsaved	Vos corrections n’ont pas été enregistrées. {details}
+@id	home.system_keyboard	Corriger dans les autres programmes
+@id	keyboard.title	Taper dans les autres programmes
+@id	keyboard.about	Ceci concerne le clavier LexiDrift. Une fois installé, appuyez sur Windows + Espace pour le choisir.
+@id	keyboard.mode	Ce qu’il fait
+@id	keyboard.off	Arrêté
+@id	keyboard.off_about	Tape seulement.
+@id	keyboard.learning	Apprendre
+@id	keyboard.learning_about	Ne change rien. Apprend des mots que vous corrigez vous-même.
+@id	keyboard.suggest	Suggérer
+@id	keyboard.suggest_about	Montre la bonne orthographe sous un mot qui semble faux. Appuyez sur Tab pour l’accepter.
+@id	keyboard.assistive	Aider
+@id	keyboard.assistive_about	Corrige un mot quand vous appuyez sur Espace. Retour arrière juste après l’annule.
+@id	keyboard.both	Les deux
+@id	keyboard.both_about	Aider et Apprendre ensemble.
+@id	keyboard.off_in	Toujours arrêté dans ces programmes
+@id	keyboard.program	Programme, comme code.exe
+@id	keyboard.add	Ajouter
+@id	keyboard.remove	Retirer
+@id	keyboard.privacy	Ce qu’il garde
+@id	keyboard.privacy_typing	Votre frappe n’est jamais enregistrée ni envoyée. Il ne touche pas aux champs de mot de passe.
+@id	keyboard.privacy_words	Apprendre et Les deux gardent seulement les paires de mots que vous avez corrigées, comme « teh » et « the », sur cet ordinateur.
+@id	keyboard.spelling_more	Utilise les listes de mots des langues ajoutées à Windows. Pour les autres, mettez des fichiers Hunspell comme fa.aff et fa.dic dans le dossier « dictionaries », à côté de vos séries.
+@id	home.automatic	Automatique : {language}
+@id	options.title	Options
+@id	options.tray	Icône près de l’horloge
+@id	options.tray_about	Changez de mode depuis tout programme. Si vous fermez la fenêtre, LexiDrift continue de tourner là.
+@id	tray.open	Ouvrir LexiDrift
+@id	tray.quit	Quitter
+@id	notice.no_tray	L’icône près de l’horloge n’a pas pu s’afficher. {details}
+@id	pad.title	Essayer
+@id	pad.about	Tapez ici pour voir ce que ferait le clavier. Rien n’est enregistré ici.
+@id	pad.hint	Tapez un mot, puis Espace
+@id	pad.offer	{word} : appuyez sur Tab pour l’accepter
+@id	pad.why	Ce qu’il a fait
+@id	pad.fixed	Corrigé
+@id	pad.offered	Suggéré
+@id	pad.taken	Accepté
+@id	pad.undone	Annulé
+@id	pad.left	Laissé tel quel
+@id	pad.noticed	L’apprendrait
+@id	pad.own_mistake	Une de vos erreurs
+@id	pad.letter_habit	Une de vos habitudes de lettres
+@id	pad.word_list	Déduit de la liste de mots
+@id	pad.real_word	Un vrai mot
+@id	pad.nothing_fits	Aucune correction trouvée
+@id	pad.no_list	Il n’y a pas de liste de mots pour cette langue, donc rien n’est corrigé.
+@id	pad.copy	Copier
+@id	pad.clear	Effacer

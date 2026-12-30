@@ -6,7 +6,7 @@
 @id	readme.full_guide	詳しいガイドは英語です
 @id	howto.title	LexiDrift の使い方
 @id	howto.sample	画像の入力内容は作りものです。
-@id	howto.app_languages	アプリ自体は今のところ英語とアラビア語です。
+@id	howto.app_languages	アプリ自体はまだこの言語に対応していません。
 @id	howto.round	練習する
 @id	howto.round_text	キーボードを選び、**Start**（開始）を押します。見たものや聞いたものを入力し、1 行ごとに Enter を押します。
 @id	howto.mistakes	ミスを見る
@@ -14,6 +14,6 @@
 @id	howto.look	読みやすくする
 @id	howto.look_text	上で言語と色を選びます。**High Contrast**（ハイコントラスト）には明るい色と暗い色があります。
 @id	howto.keyboard	ほかのプログラムでも直す
-@id	howto.keyboard_install	この部分は新しく、テストでしか試していません。`drivers\\windows\\install.cmd` を実行し、Windows + Space を押して LexiDrift を選びます。動作は **Fix my typing in other programs** で決めます。
+@id	howto.keyboard_install	この部分は新しく、テストでしか試していません。`install.cmd on` を実行し、Windows + Space を押して LexiDrift を選びます。動作は **Fix my typing in other programs** で決めます。
 @id	howto.keyboard_use	Space でよく間違える単語を直します。直後の Backspace で元の単語に戻ります。Tab で提案を受け入れます。
 @id	howto.private	すべて自分のコンピューターに残ります。パスワード欄には触れません。

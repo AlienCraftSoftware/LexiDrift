@@ -6,7 +6,7 @@
 @id	readme.full_guide	Повний посібник — англійською
 @id	howto.title	Як користуватися LexiDrift
 @id	howto.sample	На зображеннях показано вигаданий набір.
-@id	howto.app_languages	Сам застосунок поки що англійською та арабською.
+@id	howto.app_languages	Самого застосунку цією мовою поки немає.
 @id	howto.round	Пройдіть раунд
 @id	howto.round_text	Виберіть клавіатуру й натисніть **Start** (почати). Друкуйте те, що бачите або чуєте, і натискайте Enter після кожного рядка.
 @id	howto.mistakes	Подивіться на свої помилки
@@ -14,6 +14,6 @@
 @id	howto.look	Зробіть читання зручним
 @id	howto.look_text	Мову й кольори вибирають угорі. **High Contrast** (висока контрастність) буває світлою і темною.
 @id	howto.keyboard	Виправляйте набір в інших програмах
-@id	howto.keyboard_install	Ця частина нова і перевірена лише в тестах. Запустіть `drivers\\windows\\install.cmd`, потім натисніть Windows + пробіл і виберіть LexiDrift. У **Fix my typing in other programs** визначають, що вона робить.
+@id	howto.keyboard_install	Ця частина нова і перевірена лише в тестах. Запустіть `install.cmd on`, потім натисніть Windows + пробіл і виберіть LexiDrift. У **Fix my typing in other programs** визначають, що вона робить.
 @id	howto.keyboard_use	Пробіл виправляє слово, у якому ви часто помиляєтеся. Backspace одразу після нього повертає ваше слово. Tab приймає підказку.
 @id	howto.private	Усе залишається на вашому комп’ютері. Поля паролів не зачіпаються.

@@ -49,7 +49,7 @@ Choose the language and the colours at the top. **High Contrast** comes in light
 
 ## 4. Fix your typing in other programs
 
-This part is new and only tried in tests. Run `drivers\\windows\\install.cmd`, then press Windows + Space and choose LexiDrift. **Fix my typing in other programs** sets what it does.
+This part is new and only tried in tests. Run `install.cmd on`, then press Windows + Space and choose LexiDrift. **Fix my typing in other programs** sets what it does.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Fix your typing in other programs"></p>
 

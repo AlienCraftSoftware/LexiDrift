@@ -3,15 +3,15 @@
 Fixes your usual mistakes in other programs.
 
 > [!WARNING]
-> New. Tried in tests with real Windows text boxes, but not yet installed and used day to day.
+> New. Tried in tests with real Windows text boxes, and installed once, but not yet used day to day.
 
 ## Add it
 
-1. Run `install.cmd`. It builds the keyboard and asks for an administrator.
+1. In the main LexiDrift folder, run `.\install.cmd on`. It builds the keyboard and asks for an administrator.
 2. Start your programs again.
 3. Press **Windows + Space** and choose LexiDrift.
 
-To take it away, run `uninstall.cmd`.
+To take it away, run `.\install.cmd off`.
 
 ## Use it
 
@@ -21,23 +21,33 @@ To take it away, run `uninstall.cmd`.
 | Backspace, right after | Brings your word back, and it stays that way |
 | Tab, while a suggestion shows | Takes the suggestion |
 
-Choose what it does in the app, under "Fix my typing in other programs":
+Choose what it does in the app: press the gear at the top. It counts from the next key you press:
 
-| Choice | Fixes by itself | Suggests | Learns |
-|---|---|---|---|
-| Off | no | no | no |
-| Learning | no | no | yes |
-| Suggest | no | yes | no |
-| Assistive (at the start) | yes | spelling only | no |
-| Both | yes | spelling only | yes |
+| Mode | Fixes by itself | Learns |
+|---|---|---|
+| Off | no | no |
+| Learning | no | yes |
+| Assistive (at the start) | yes | no |
+| Both | yes | yes |
+
+**Suggest** is a switch of its own, on at the start. It shows the right spelling under any other word that looks
+wrong, in every mode but Off.
+
+**Try it** in the options is a test pad. It makes the same decisions as this keyboard, and says why for each word. Try
+changes to the correction there first: no reinstall needed. The box itself is ours, so test real programs too.
+
+**Icon by the clock:** turn it on in the options to change the mode or Suggest from any program. LexiDrift then keeps
+running when you close its window; Quit is in the icon's menu.
 
 You can also list programs where it is always off.
 
 ## Spelling
 
-Words that are not one of your usual mistakes are only ever suggested, never changed. The words come from Windows,
-for each language you added there. For another language, put its Hunspell files, such as `fa.aff` and `fa.dic`, in
-the `dictionaries` folder in your data folder.
+Words that are not one of your usual mistakes are only ever suggested, never changed. The words come from Windows.
+For a language Windows has no words for, put its Hunspell files, such as `fa.aff` and `fa.dic`, in the
+`dictionaries` folder in your data folder.
+
+The keyboard itself is offered in English and Arabic, because Windows lists every language it is registered for.
 
 ## Privacy
 
@@ -50,7 +60,7 @@ computer. Password, sign-in, address and email boxes are left alone.
 - 64-bit programs only.
 - Not tried yet: browsers, Word, terminals and Microsoft Store apps. In Store apps it may only type.
 - The suggestion always has light colours, and screen readers do not read it out.
-- No Chinese, Japanese or Korean, which need another kind of keyboard.
+- English and Arabic only. More languages: `LANGUAGES` in `src/setup.rs`.
 
 ## For developers
 

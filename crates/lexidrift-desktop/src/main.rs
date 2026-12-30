@@ -1,9 +1,11 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod app;
+mod outside;
 mod screens;
 mod speech;
 mod store;
+mod tray;
 mod ui;
 
 use app::App;
@@ -17,6 +19,9 @@ const USAGE: &str = "Usage: lexidrift [--data <folder>]";
 
 fn main() -> Result<(), String> {
     let dir = data_dir()?;
+    if !outside::is_first(&dir) {
+        return Ok(());
+    }
     iced::application(move || (App::new(dir.clone()), App::ask_system_mode()), App::update, screens::view)
         .title("LexiDrift")
         .subscription(App::subscription)
@@ -26,6 +31,7 @@ fn main() -> Result<(), String> {
             min_size: Some(iced::Size::new(720.0, 480.0)),
             decorations: false, // The header has the window's buttons.
             icon: window_icon(),
+            exit_on_close_request: false, // It may stay by the clock.
             ..window::Settings::default()
         })
         .run()

@@ -6,14 +6,216 @@
 @id	readme.full_guide	La guida completa è in inglese
 @id	howto.title	Come usare LexiDrift
 @id	howto.sample	Le immagini mostrano testi digitati inventati.
-@id	howto.app_languages	Per ora l’app è in inglese e in arabo.
+@id	howto.app_languages	L’app non è ancora in questa lingua.
 @id	howto.round	Fai un turno
-@id	howto.round_text	Scegli la tastiera e premi **Start** (inizia). Scrivi ciò che vedi o senti e premi Invio dopo ogni riga.
+@id	howto.round_text	Scegli la tastiera e premi **Inizia**. Scrivi ciò che vedi o senti e premi Invio dopo ogni riga.
 @id	howto.mistakes	Guarda i tuoi errori
-@id	howto.mistakes_text	Apri **My mistake map** (mappa degli errori). Più un tasto è rosso, più spesso lo sbagli. Dopo qualche turno **What I can fix now** (ciò che già corregge) comincia a riempirsi.
+@id	howto.mistakes_text	Apri **La mia mappa degli errori**. Più un tasto è rosso, più spesso lo sbagli. Dopo qualche turno **Che cosa so già correggere** comincia a riempirsi.
 @id	howto.look	Rendilo facile da leggere
-@id	howto.look_text	Scegli lingua e colori in alto. **High Contrast** (contrasto elevato) esiste chiaro e scuro.
+@id	howto.look_text	Scegli lingua e colori in alto. **Contrasto elevato** esiste chiaro e scuro.
 @id	howto.keyboard	Correggi negli altri programmi
-@id	howto.keyboard_install	Questa parte è nuova ed è stata provata solo nei test. Esegui `drivers\\windows\\install.cmd`, poi premi Windows + Spazio e scegli LexiDrift. **Fix my typing in other programs** decide che cosa fa.
+@id	howto.keyboard_install	Questa parte è nuova ed è stata provata solo nei test. Esegui `install.cmd on`, poi premi Windows + Spazio e scegli LexiDrift. **Correggi negli altri programmi** decide che cosa fa.
 @id	howto.keyboard_use	Spazio corregge una parola che sbagli spesso. Backspace subito dopo riporta la tua parola. Tab accetta un suggerimento.
 @id	howto.private	Tutto resta sul tuo computer. I campi delle password non vengono toccati.
+@id	common.both	{first}, {second}
+@id	common.home	Inizio
+@id	common.map_button	La mia mappa degli errori (M)
+@id	common.correct_keys	Tasti giusti al secondo: {rate}
+@plural	{n} line|{n} lines	{n} riga|{n} righe
+@id	home.start	Inizia
+@id	home.or_enter	o premi Invio
+@id	home.saved_here	Salvato solo su questo computer: {folder}
+@id	home.no_rounds	Ancora nessun turno con questa tastiera. Un turno dura circa un minuto.
+@id	home.counts	Turni: {rounds}   Righe: {lines}
+@id	home.right	Giusto al primo colpo: mediana {median}, media {average}, dispersione {spread}
+@id	home.gaps	Tempo tra i tasti: mediana {median} ms, media {average} ms, dispersione {spread}
+@id	home.keyboard	Tastiera
+@id	home.text	Testo
+@id	home.how	Come
+@id	home.voice	Voce
+@id	home.letters	Lettere
+@id	home.theme	Tema
+@id	home.color	Colore
+@id	home.language	Lingua
+@id	home.paste	Incolla il mio testo
+@id	home.same_as_windows	Come Windows
+@id	source.mix	Misto
+@id	source.paragraph	Paragrafo
+@id	source.words	Parole
+@id	source.letters	Lettere a caso
+@id	source.book	Il mio testo
+@id	cue.see	Vedere
+@id	cue.hear	Ascoltare
+@id	cue.both	Entrambi
+@id	speed.slow	Lenta
+@id	speed.normal	Normale
+@id	speed.fast	Veloce
+@id	size.medium	Medie
+@id	size.large	Grandi
+@id	size.huge	Enormi
+@id	mode.light	Chiaro
+@id	mode.dark	Scuro
+@id	color.coral	Corallo
+@id	color.contrast	Contrasto elevato
+@id	color.cream	Crema
+@id	color.purple	Viola
+@id	color.red	Rosso
+@id	color.green	Verde
+@id	color.yellow	Giallo
+@id	color.blue	Blu
+@id	color.gray	Grigio
+@id	typing.line	Riga {line} di {lines}
+@id	typing.paused	In pausa
+@id	typing.listen	Ascolta, poi scrivi
+@id	typing.hint_paused	Invio: ricomincia questa riga     Esc: ferma
+@id	typing.hint_spoken	Invio: riga successiva     Tab: riascolta     Esc: ferma
+@id	typing.hint_shown	Invio: riga successiva     Esc: ferma
+@id	results.done	Turno finito!
+@id	results.total	È il turno {round} in totale.
+@id	results.right	{right} giusto al primo colpo
+@id	results.mistakes	Errori: {mistakes}   Corretti da te: {fixed}
+@id	results.speed	Velocità: {speed} parole al minuto
+@id	results.next	Altro turno
+@id	results.keys	Invio o Esc
+@id	results.no_mistakes	Nessun errore.
+@id	results.fixed_it	{mistake} - l'hai corretto
+@id	map.title	La mia mappa degli errori
+@id	map.all_time	Sempre
+@id	map.last_session	Ultima sessione
+@id	map.empty	Ancora niente per {keyboard}. Fai un turno, poi torna qui.
+@id	map.legend	Tasto più rosso: più errori lì. Linea rossa: dal tasto che volevi al punto sul tasto che premi di solito.
+@id	map.not_medical	Sono abitudini di battitura, non un risultato medico.
+@id	map.counts	Righe: {lines}   Sessioni: {sessions}
+@id	map.right	Giusto al primo colpo, per sessione: mediana {median}, media {average}, dispersione {spread}
+@id	map.words	Parole
+@id	map.letters	Lettere
+@id	map.depends	Da che cosa dipende
+@id	map.slow	Lettere che ti rallentano
+@id	map.sessions	Sessioni
+@id	map.no_words	Ancora nessuna parola sbagliata.
+@id	map.no_letters	Ancora nessun errore di lettere.
+@id	map.no_slow	Per ora nessuna spicca.
+@id	map.keeps_happening	{count} su {tries}, continua a succedere
+@id	map.seen_so_far	{count} su {tries}, visto finora
+@id	map.with_clues	{times} ({clues})
+@id	map.same_place	Tasto {pressed} invece di {right} su più di una tastiera: sembra la posizione, non la lettera.
+@id	map.slow_letter	Prima di "{letter}": {time} ms, {times} volte la tua pausa abituale
+@id	map.session	{when}: {lines}, {right} giusto al primo colpo
+@id	map.session_gap	{when}: {lines}, {right} giusto al primo colpo, {time} ms tra i tasti
+@id	mistake.space	uno spazio
+@id	mistake.swapped	In "{word}": {typed} invece di {expected} (scambiate)
+@id	mistake.wrong	In "{word}": {typed} invece di {expected}
+@id	mistake.wrong_at	In "{word}": {typed} invece di {expected} ({place})
+@id	mistake.capital	In "{word}": {typed} invece di {expected} (maiuscola)
+@id	mistake.missed	In "{word}": manca {expected}
+@id	mistake.extra	In "{word}": {typed} di troppo
+@id	mistake.doubled	In "{word}": {typed} scritto due volte
+@id	mistake.skipped_word	Hai saltato la parola {expected}
+@plural	{n} key|{n} keys	{n} tasto|{n} tasti
+@id	place.left	{keys} a sinistra
+@id	place.right	{keys} a destra
+@id	place.up	{keys} più in alto
+@id	place.down	{keys} più in basso
+@id	place.same_key	stesso tasto
+@id	pattern.typed	{typed} invece di {expected}
+@id	pattern.capital	Maiuscola sbagliata su {expected}
+@id	pattern.missed	Manca {expected}
+@id	pattern.extra	{typed} di troppo
+@id	pattern.doubled	{typed} scritto due volte
+@id	pattern.skipped	Saltato {expected}
+@id	clue.next_key	i tasti sono vicini
+@id	clue.mirror_finger	stesso dito, altra mano
+@id	clue.looks_alike	le lettere si somigliano
+@id	clue.sounds_alike	le lettere hanno un suono simile
+@id	depends.not_enough	{about}: {first} o {second}? Non hai ancora scritto abbastanza.
+@id	depends.no_difference	{about}: nessuna differenza chiara tra {first} e {second} ({first_rate} e {second_rate} errori ogni 100 lettere).
+@id	depends.more	{about}: di più con {first} che con {second} ({first_rate} e {second_rate} errori ogni 100 lettere).
+@id	depends.fewer	{about}: di meno con {first} che con {second} ({first_rate} e {second_rate} errori ogni 100 lettere).
+@id	about.all_mistakes	Tutti gli errori
+@id	about.wrong_letters	Lettere sbagliate
+@id	about.missed_letters	Lettere mancanti
+@id	about.place_in_word	Posto nella parola
+@id	about.side	Lato della tastiera
+@id	side.hearing	ascolto
+@id	side.seeing	lettura
+@id	side.random_letters	lettere a caso
+@id	side.real_words	parole vere
+@id	side.first_letter	prima lettera
+@id	side.middle_letters	lettere centrali
+@id	side.last_letter	ultima lettera
+@id	side.left_hand	mano sinistra
+@id	side.right_hand	mano destra
+@id	notice.cannot_save	Non si può salvare nulla. {details}
+@id	notice.settings_unread	Non ho potuto leggere le tue impostazioni, quindi uso quelle normali. {details}
+@id	notice.session_unread	Non ho potuto leggere una sessione. {details}
+@id	notice.no_voice	Non c'è una voce, quindi funzionano solo i turni di lettura. {details}
+@id	notice.no_voice_for	Windows non ha una voce per {keyboard}. Per ora scegli "Vedere".
+@id	notice.voice_failed	La voce ha avuto un problema. {details}
+@id	notice.settings_unsaved	Le tue impostazioni non sono state salvate. {details}
+@id	notice.map_unsaved	Il file della mappa non è stato salvato. {details}
+@id	notice.line_unsaved	Questa riga non è stata salvata. {details}
+@id	notice.no_folder	La cartella dei dati non è utilizzabile.
+@id	notice.no_text	Non ho trovato testo per {keyboard} da incollare. Prima copia del testo.
+@id	notice.text_ready	Il tuo testo è pronto: {lines}.
+@id	notice.text_unsaved	Il tuo testo non è stato salvato. {details}
+@id	notice.text_unread	Non si può leggere il tuo testo. {details}
+@id	notice.copy_first	Copia del testo, poi premi "Incolla il mio testo".
+@id	notice.text_empty	Il tuo testo è vuoto.
+@id	fixes.title	Che cosa so già correggere
+@id	fixes.word	{typed} diventa {word}
+@id	fixes.letters	In ogni parola: {mistake}, se va bene una sola parola vera
+@id	fixes.none	Ancora niente. Un errore deve tornare qualche volta, in più di un turno.
+@id	fixes.real_word	{typed} per {word}: sono entrambe parole vere, quindi non la tocco
+@id	fixes.no_list	Windows non ha un elenco di parole per questa lingua, quindi non cambio nulla.
+@id	fixes.learning	Sto ancora imparando: {count}
+@id	fixes.test	Prova su testo mai visto: corrette {fixed} parole sbagliate su {mistakes}
+@id	fixes.spoiled	Parole peggiorate nella prova: {count}
+@id	notice.profile_unsaved	Le tue correzioni non sono state salvate. {details}
+@id	home.system_keyboard	Correggi negli altri programmi
+@id	keyboard.title	Scrivere negli altri programmi
+@id	keyboard.about	Riguarda la tastiera LexiDrift. Quando è installata, premi Windows + Spazio per sceglierla.
+@id	keyboard.mode	Che cosa fa
+@id	keyboard.off	Spenta
+@id	keyboard.off_about	Scrive e basta.
+@id	keyboard.learning	Impara
+@id	keyboard.learning_about	Non cambia nulla. Impara dalle parole che correggi tu.
+@id	keyboard.suggest	Suggerisci
+@id	keyboard.suggest_about	Mostra la grafia giusta sotto una parola che sembra sbagliata. Premi Tab per accettarla.
+@id	keyboard.assistive	Aiuta
+@id	keyboard.assistive_about	Corregge una parola quando premi Spazio. Premi subito Backspace per annullare.
+@id	keyboard.both	Entrambi
+@id	keyboard.both_about	Aiuta e Impara insieme.
+@id	keyboard.off_in	Sempre spenta in questi programmi
+@id	keyboard.program	Programma, come code.exe
+@id	keyboard.add	Aggiungi
+@id	keyboard.remove	Togli
+@id	keyboard.privacy	Che cosa conserva
+@id	keyboard.privacy_typing	Ciò che scrivi non viene mai salvato né inviato. I campi delle password non vengono toccati.
+@id	keyboard.privacy_words	Impara ed Entrambi salvano solo le coppie di parole che hai corretto, come "teh" e "the", su questo computer.
+@id	keyboard.spelling_more	Usa gli elenchi di parole delle lingue aggiunte a Windows. Per le altre, metti file Hunspell come fa.aff e fa.dic nella cartella "dictionaries", accanto ai tuoi turni.
+@id	home.automatic	Automatico: {language}
+@id	options.title	Opzioni
+@id	options.tray	Icona accanto all'orologio
+@id	options.tray_about	Cambia modalità da qualsiasi programma. Se chiudi la finestra, LexiDrift resta attivo lì.
+@id	tray.open	Apri LexiDrift
+@id	tray.quit	Esci
+@id	notice.no_tray	Non è stato possibile mostrare l'icona accanto all'orologio. {details}
+@id	pad.title	Prova
+@id	pad.about	Scrivi qui per vedere cosa farebbe la tastiera. Qui non si salva nulla.
+@id	pad.hint	Scrivi una parola, poi Spazio
+@id	pad.offer	{word}: premi Tab per accettarla
+@id	pad.why	Cosa ha fatto
+@id	pad.fixed	Corretta
+@id	pad.offered	Suggerita
+@id	pad.taken	Accettata
+@id	pad.undone	Annullata
+@id	pad.left	Lasciata così
+@id	pad.noticed	La imparerebbe
+@id	pad.own_mistake	Uno dei tuoi errori
+@id	pad.letter_habit	Una delle tue abitudini con le lettere
+@id	pad.word_list	Ipotesi dall'elenco di parole
+@id	pad.real_word	Una parola vera
+@id	pad.nothing_fits	Nessuna correzione trovata
+@id	pad.no_list	Non c'è un elenco di parole per questa lingua, quindi non si corregge nulla.
+@id	pad.copy	Copia
+@id	pad.clear	Cancella

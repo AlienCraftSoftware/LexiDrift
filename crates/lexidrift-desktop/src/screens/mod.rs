@@ -4,8 +4,11 @@ mod header;
 mod home;
 mod keyboard;
 mod map;
+mod pad;
 mod results;
 mod typing;
+
+pub use pad::report as pad_report;
 
 use crate::app::{App, Message, Period, Screen};
 use crate::ui::Ui;
@@ -23,6 +26,7 @@ pub fn view(app: &App) -> Element<'_, Message> {
         Screen::Results(lines) => results::view(app, lines),
         Screen::Map(screen) => map::view(app, screen),
         Screen::Keyboard(screen) => keyboard::view(app, screen),
+        Screen::Pad(screen) => pad::view(app, screen),
     };
     let notice = app.notice.as_ref().map(|n| ui.ink(n, ui.tokens.warn));
     let page = container(column![notice, screen].spacing(20).max_width(900)).center_x(Fill).padding(32);

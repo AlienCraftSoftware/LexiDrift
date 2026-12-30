@@ -3,17 +3,21 @@
 mod frame;
 mod keys;
 mod map;
+mod pad;
 mod profile;
 mod rounds;
 mod system_keyboard;
 
 pub use frame::{Frame, Menu};
 pub use map::MapScreen;
+pub use pad::{Did, PAD, PadChange, PadLine, PadScreen};
 pub use rounds::Round;
 pub use system_keyboard::{KeyboardChange, KeyboardScreen};
 
+use crate::outside;
 use crate::speech::Speech;
 use crate::store::{SessionFile, Settings, Store};
+use crate::tray::Tray;
 use crate::ui::{Ui, mode_of};
 use iced::{Event, Subscription, Task, theme, window};
 use lexidrift_core::analyze::{Analysis, analyze};
@@ -40,6 +44,10 @@ pub enum Message {
     Frame(Frame),
     OpenKeyboard,
     Keyboard(KeyboardChange),
+    OpenPad,
+    Pad(PadChange),
+    ShowWindow,
+    Quit,
     PasteBook,
     Pasted(Option<String>),
     /// The computer went light or dark.
@@ -62,6 +70,7 @@ pub enum Setting {
     Mode(ModeChoice),
     Accent(Accent),
     Language(String),
+    Tray(bool),
 }
 
 pub struct App {
@@ -79,6 +88,7 @@ pub struct App {
     /// What the corrector knows, for each keyboard used.
     pub keyboards: Vec<KeyboardProfile>,
     word_lists: profile::WordLists,
+    tray: Option<Tray>,
     session: Option<SessionFile>,
     /// When the app was started. Names this session until it is loaded again.
     session_id: u64,
@@ -94,6 +104,7 @@ pub enum Screen {
     Results(Vec<Done>),
     Map(Box<MapScreen>),
     Keyboard(KeyboardScreen),
+    Pad(Box<PadScreen>),
 }
 
 /// A finished line with its measurements.
@@ -150,6 +161,7 @@ impl App {
         let mut app = Self {
             word_lists: profile::word_lists(&layouts, &folder),
             keyboards: Vec::new(),
+            tray: None,
             store,
             settings,
             layouts,
@@ -167,6 +179,7 @@ impl App {
             system_mode: Mode::Light,
         };
         app.learn();
+        app.update_tray();
         app
     }
 
@@ -211,6 +224,7 @@ impl App {
         Subscription::batch([
             input,
             Self::frame_events(),
+            outside::messages(),
             iced::system::theme_changes().map(Message::SystemMode),
         ])
     }
@@ -229,6 +243,10 @@ impl App {
             Message::Map(period) => self.show_map(period),
             Message::OpenKeyboard => self.open_keyboard(),
             Message::Keyboard(change) => self.change_keyboard(change),
+            Message::OpenPad => return self.open_pad(),
+            Message::Pad(change) => return self.change_pad(change),
+            Message::ShowWindow => return Self::show_window(),
+            Message::Quit => return iced::exit(),
             Message::Menu(menu) => self.toggle_menu(menu),
             Message::Frame(frame) => return self.frame(frame),
             Message::Set(setting) => {
@@ -243,6 +261,11 @@ impl App {
                     Setting::Language(language) => {
                         self.settings.language = language;
                         self.menu = None;
+                        self.update_tray();
+                    }
+                    Setting::Tray(on) => {
+                        self.settings.tray = on;
+                        self.update_tray();
                     }
                 }
                 self.save_settings();

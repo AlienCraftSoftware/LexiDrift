@@ -2,10 +2,10 @@
 //!
 //! Laid out as in NoteCraft. Every part that is not a button moves the window.
 
-use crate::app::{App, Frame, Menu, Message, Setting};
+use crate::app::{App, Frame, Menu, Message, Screen, Setting};
 use crate::ui::{Caption, HEADER_HEIGHT};
 use iced::mouse::Interaction;
-use iced::widget::{column, container, image, mouse_area, opaque, row, space, stack};
+use iced::widget::{column, container, image, mouse_area, opaque, row, scrollable, space, stack};
 use iced::window::Direction;
 use iced::{Center, Element, Fill, Length};
 use lexidrift_core::theme::{Accent, ModeChoice, Theme};
@@ -45,8 +45,8 @@ fn header(app: &App) -> Element<'_, Message> {
     ui.header(
         row![
             handle,
-            ui.header_button(
-                ui.words.name(),
+            ui.language_button(
+                ui.words.code(),
                 app.menu == Some(Menu::Language),
                 Message::Menu(Menu::Language)
             ),
@@ -58,6 +58,8 @@ fn header(app: &App) -> Element<'_, Message> {
                 Message::Menu(Menu::Theme)
             )
             .padding([5, 12]),
+            space().width(6),
+            ui.gear_button(matches!(app.screen, Screen::Keyboard(_) | Screen::Pad(_)), Message::OpenKeyboard),
             space().width(10),
             caption(Caption::Minimize, Frame::Minimize),
             caption(size, Frame::Maximize),
@@ -71,12 +73,14 @@ fn header(app: &App) -> Element<'_, Message> {
 /// Each language is named in itself, so it can be found from any other.
 fn languages(app: &App) -> Element<'_, Message> {
     let (ui, chosen) = (app.ui(), &app.settings.language);
-    let automatic = (ui.words.text(id::HOME_SAME_AS_WINDOWS), AUTO);
-    let all = std::iter::once(automatic).chain(Translator::for_app().map(|t| (t.name(), t.code())));
-    let options = all.map(|(name, code)| {
-        ui.choice(name, chosen == code, Message::Set(Setting::Language(code.to_owned()))).width(Fill).into()
+    let set = |code: &str| Message::Set(Setting::Language(code.to_owned()));
+    let automatic = ui.words.fill(id::HOME_AUTOMATIC, &[("language", &Translator::new(AUTO).name())]);
+    let automatic = ui.choice(automatic, chosen == AUTO, set(AUTO)).padding([5, 10]).width(Fill);
+    let languages = Translator::for_app().map(|t| {
+        ui.language_choice(t.name(), t.code(), chosen == t.code(), set(t.code())).width(Fill).into()
     });
-    ui.section(ui.words.text(id::HOME_LANGUAGE), options.collect())
+    let list = column(std::iter::once(automatic.into()).chain(languages)).spacing(4);
+    ui.section(ui.words.text(id::HOME_LANGUAGE), vec![scrollable(list).spacing(8).into()])
 }
 
 fn themes(app: &App) -> Element<'_, Message> {

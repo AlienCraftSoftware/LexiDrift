@@ -8,7 +8,7 @@ cargo build --release -p lexidrift-desktop --manifest-path "%~dp0Cargo.toml"
 if errorlevel 1 (
     echo.
     echo LexiDrift did not start. The reason is above.
-    echo If it is open already, close it and try again. It also needs Rust: https://rustup.rs
+    echo If it is open already, close it and try again. With an icon by the clock, choose Quit there. It also needs Rust: https://rustup.rs
     pause
     exit /b 1
 )

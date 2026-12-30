@@ -111,11 +111,25 @@ fn settings_saved_before_themes_existed_still_load() {
 
 /// Presses the button with this name on the screen being shown, as a mouse would.
 fn click(app: &mut App, name: &str) {
+    click_beside(app, name, 0.0);
+}
+
+/// Presses what is before this text.
+fn click_left_of(app: &mut App, name: &str) {
+    click_beside(app, name, -40.0);
+}
+
+/// `across` is counted from the left end of the text; 0 is the middle of the text.
+fn click_beside(app: &mut App, name: &str, across: f32) {
     // Tall enough to show every setting without scrolling.
     let size = iced::Size::new(1000.0, 1400.0);
     let mut screen =
         iced_test::Simulator::with_size(iced::Settings::default(), size, crate::screens::view(app));
-    screen.click(name).unwrap_or_else(|e| panic!("no button \"{name}\": {e}"));
+    let found = screen.find(name).unwrap_or_else(|e| panic!("no button \"{name}\": {e}"));
+    let area = found.bounds();
+    let x = if across == 0.0 { area.center_x() } else { area.x + across };
+    screen.point_at(iced::Point::new(x, area.center_y()));
+    let _ = screen.simulate(iced_test::simulator::click());
     for message in screen.into_messages().collect::<Vec<_>>() {
         let _ = app.update(message);
     }
@@ -127,12 +141,23 @@ fn keyboard_settings_are_saved_and_noticed_words_are_learned() {
     let mut app = App::new(dir.clone());
     let _ = app.update(Message::Set(Setting::Language("en".to_owned())));
     click(&mut app, "Fix my typing in other programs");
-    for (name, mode) in [("Suggest", KeyboardMode::Suggest), ("Learning", KeyboardMode::Learning)] {
+    for (name, mode) in [("Off", KeyboardMode::Off), ("Learning", KeyboardMode::Learning)] {
         click(&mut app, name);
         assert_eq!(app.store.as_ref().unwrap().load_keyboard().mode, mode);
     }
-    click(&mut app, "Do not suggest");
-    assert!(!app.store.as_ref().unwrap().load_keyboard().spelling);
+    // As the icon by the clock does.
+    let _ = app.update(Message::Home);
+    let _ = app.update(Message::Keyboard(KeyboardChange::Mode(KeyboardMode::Both)));
+    let _ = app.update(Message::OpenKeyboard);
+    let Screen::Keyboard(screen) = &app.screen else { panic!("the options should be open") };
+    assert_eq!(screen.settings.mode, KeyboardMode::Both);
+    assert_eq!(app.store.as_ref().unwrap().load_keyboard().mode, KeyboardMode::Both);
+    let _ = app.update(Message::Keyboard(KeyboardChange::Mode(KeyboardMode::Assistive)));
+    for on in [false, true] {
+        let about = app.words().text(id::KEYBOARD_SUGGEST_ABOUT);
+        click_left_of(&mut app, about);
+        assert_eq!(app.store.as_ref().unwrap().load_keyboard().suggest, on);
+    }
     let _ = app.update(Message::Keyboard(KeyboardChange::Program("Code".to_owned())));
     send(&mut app, Instant::now(), Key::Character("m".into()), key::Code::KeyM, true);
     click(&mut app, "Add");
@@ -186,19 +211,145 @@ fn every_button_for_looks_and_moving_around_works() {
         click(&mut app, &name);
         assert_eq!(app.settings.accent, accent);
     }
-    click(&mut app, "English");
+    click(&mut app, "EN");
     click(&mut app, "العربية");
     assert_eq!((app.settings.language.as_str(), app.menu), ("ar", None));
     click(&mut app, "ابدأ");
     let _ = app.update(Message::Home);
-    click(&mut app, "العربية");
+    click(&mut app, "AR");
+    click(&mut app, "Português (Brasil)");
+    click(&mut app, "PT");
     click(&mut app, "English");
     click(&mut app, "My mistake map (M)");
     assert!(matches!(app.screen, Screen::Map(_)));
     click(&mut app, "Home");
     assert!(matches!(app.screen, Screen::Home));
+    for open in [Message::OpenKeyboard, Message::Map(Period::AllTime)] {
+        let _ = app.update(open);
+        let title = if matches!(app.screen, Screen::Map(_)) { "My mistake map" } else { "Options" };
+        click_left_of(&mut app, title);
+        assert!(matches!(app.screen, Screen::Home), "the arrow before {title}");
+    }
     click(&mut app, "Start");
     assert!(matches!(app.screen, Screen::Typing(_)) || app.notice.is_some());
+    drop(app);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+struct Few;
+
+impl lexidrift_core::correct::Dictionary for Few {
+    fn knows(&self, word: &str) -> bool {
+        ["the", "how", "hoe", "receive"].contains(&word)
+    }
+
+    fn suggest(&self, word: &str) -> Option<String> {
+        (word == "recieve").then(|| "receive".to_owned())
+    }
+}
+
+/// Types as a person does: `<` is Backspace and `>` is Tab.
+fn pad_types(app: &mut App, keys: &str) -> String {
+    use iced::widget::text_editor::{Action, Edit};
+    for c in keys.chars() {
+        let change = match c {
+            ' ' => PadChange::Space,
+            '<' => PadChange::Backspace,
+            '>' => PadChange::Tab,
+            c => PadChange::Edit(Action::Edit(Edit::Insert(c))),
+        };
+        let _ = app.update(Message::Pad(change));
+    }
+    let Screen::Pad(pad) = &app.screen else { panic!("the pad should be open") };
+    pad.text.text().trim_end_matches('\n').to_owned()
+}
+
+fn with_pad(dir: &std::path::Path) -> App {
+    let mut app = App::new(dir.to_owned());
+    let _ = app.update(Message::Set(Setting::Language("en".to_owned())));
+    app.word_lists.insert("en".to_owned(), Some(Box::new(Few)));
+    let teh = lexidrift_core::profile::WordFix {
+        typed: "teh".to_owned(),
+        word: "the".to_owned(),
+        count: 5,
+        confidence: 0.7,
+    };
+    app.keyboards = vec![KeyboardProfile {
+        layout: "en-us-qwerty".to_owned(),
+        lang: "en".to_owned(),
+        lines: 1,
+        words: vec![teh],
+        letters: vec![],
+        waiting: vec![],
+        test: None,
+    }];
+    let _ = app.update(Message::OpenKeyboard);
+    click(&mut app, "Try it");
+    app
+}
+
+#[test]
+fn the_pad_does_what_the_keyboard_does_and_says_why() {
+    use lexidrift_core::correct::Reason;
+    let dir = std::env::temp_dir().join(format!("lexidrift-pad-{}", std::process::id()));
+    let mut app = with_pad(&dir);
+    assert_eq!(pad_types(&mut app, "hoe Teh "), "hoe The ");
+    assert_eq!(pad_types(&mut app, "<"), "hoe Teh ", "Backspace brings it back");
+    assert_eq!(pad_types(&mut app, "recieve "), "hoe Teh recieve ");
+    assert_eq!(pad_types(&mut app, ">"), "hoe Teh receive ", "Tab takes it");
+    let Screen::Pad(pad) = &app.screen else { unreachable!() };
+    let log: Vec<_> = pad.log.iter().rev().map(|l| (l.typed.as_str(), l.did, l.reason)).collect();
+    let expected = [
+        ("hoe", Did::LeftAlone, Some(Reason::RealWord)),
+        ("Teh", Did::Fixed, Some(Reason::OwnMistake)),
+        ("The", Did::Undone, None),
+        ("recieve", Did::Offered, Some(Reason::WordList)),
+        ("recieve", Did::Taken, None),
+    ];
+    assert_eq!(log, expected);
+
+    click(&mut app, "Clear");
+    click(&mut app, "Learning");
+    click_left_of(&mut app, app_text(id::KEYBOARD_SUGGEST_ABOUT));
+    assert_eq!(pad_types(&mut app, "teh <<<<the "), "the ");
+    let Screen::Pad(pad) = &app.screen else { unreachable!() };
+    assert!(pad.log.iter().any(|l| l.did == Did::Noticed && l.typed == "teh"));
+    assert!(!dir.join("noticed.json").exists() && !dir.join("keyboard.json").exists(), "nothing is saved");
+
+    send(&mut app, Instant::now(), Key::Named(key::Named::Escape), key::Code::Escape, true);
+    assert!(matches!(app.screen, Screen::Keyboard(_)));
+    drop(app);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+fn app_text(text: Text) -> &'static str {
+    Translator::new("en").text(text)
+}
+
+#[test]
+fn the_pad_hears_the_keys_it_needs() {
+    let dir = std::env::temp_dir().join(format!("lexidrift-pad-keys-{}", std::process::id()));
+    let mut app = with_pad(&dir);
+    let messages: Vec<Message> = {
+        let mut screen = iced_test::simulator(crate::screens::view(&app));
+        screen.click(iced::widget::Id::new(PAD)).unwrap();
+        let _ = screen.typewrite("teh");
+        for key in [key::Named::Space, key::Named::Tab, key::Named::Backspace] {
+            let _ = screen.tap_key(key);
+        }
+        screen.into_messages().collect()
+    };
+    let heard = |wanted: fn(&PadChange) -> bool| {
+        messages.iter().filter(|m| matches!(m, Message::Pad(change) if wanted(change))).count()
+    };
+    assert_eq!(heard(|c| matches!(c, PadChange::Space)), 1);
+    assert_eq!(heard(|c| matches!(c, PadChange::Tab)), 1);
+    assert_eq!(heard(|c| matches!(c, PadChange::Backspace)), 1);
+    for message in messages {
+        let _ = app.update(message);
+    }
+    let Screen::Pad(pad) = &app.screen else { panic!("the pad should be open") };
+    assert!(pad.log.iter().any(|l| l.typed == "teh" && l.did == Did::Fixed));
     drop(app);
     std::fs::remove_dir_all(dir).unwrap();
 }

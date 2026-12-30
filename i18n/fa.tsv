@@ -6,7 +6,7 @@
 @id	readme.full_guide	راهنمای کامل به انگلیسی است
 @id	howto.title	راهنمای استفاده از LexiDrift
 @id	howto.sample	تصویرها تایپ ساختگی را نشان می‌دهند.
-@id	howto.app_languages	خود برنامه فعلاً به انگلیسی و عربی است.
+@id	howto.app_languages	خود برنامه هنوز به این زبان نیست.
 @id	howto.round	یک دور انجام دهید
 @id	howto.round_text	صفحه‌کلید خود را انتخاب کنید و **Start** (شروع) را بزنید. هرچه می‌بینید یا می‌شنوید تایپ کنید و پس از هر خط Enter بزنید.
 @id	howto.mistakes	خطاهایتان را ببینید
@@ -14,6 +14,6 @@
 @id	howto.look	خواندن را آسان کنید
 @id	howto.look_text	زبان و رنگ‌ها را از بالا انتخاب کنید. **High Contrast** (کنتراست بالا) روشن و تیره دارد.
 @id	howto.keyboard	تایپ خود را در برنامه‌های دیگر اصلاح کنید
-@id	howto.keyboard_install	این بخش تازه است و فقط در آزمایش‌ها امتحان شده است. `drivers\\windows\\install.cmd` را اجرا کنید، سپس Windows + Space را بزنید و LexiDrift را انتخاب کنید. **Fix my typing in other programs** تعیین می‌کند چه کند.
+@id	howto.keyboard_install	این بخش تازه است و فقط در آزمایش‌ها امتحان شده است. `install.cmd on` را اجرا کنید، سپس Windows + Space را بزنید و LexiDrift را انتخاب کنید. **Fix my typing in other programs** تعیین می‌کند چه کند.
 @id	howto.keyboard_use	Space کلمه‌ای را که اغلب اشتباه می‌نویسید اصلاح می‌کند. Backspace بلافاصله پس از آن کلمهٔ شما را برمی‌گرداند. Tab پیشنهاد را می‌پذیرد.
 @id	howto.private	همه چیز روی رایانهٔ شما می‌ماند. به کادرهای گذرواژه دست نمی‌زند.

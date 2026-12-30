@@ -14,7 +14,7 @@ if errorlevel 1 goto :failed
 echo.
 echo LexiDrift is added. Press Windows + Space and choose LexiDrift.
 echo Programs that are open now need to be started again first.
-echo To take it away: uninstall.cmd
+echo To take it away: install.cmd off
 pause
 exit /b 0
 

@@ -6,7 +6,9 @@
 
 use crate::align::{Op, align};
 use crate::correct::{Corrector, Dictionary, is_word, spelling};
+use crate::keyboard::KeyboardMode;
 use crate::map::plain_word;
+use crate::profile::KeyboardProfile;
 use std::collections::BTreeSet;
 
 /// How many characters before the cursor a driver has to supply. Longer words are left alone.
@@ -20,6 +22,24 @@ const SHORTEST: usize = 3;
 pub struct Change {
     pub remove: String,
     pub insert: String,
+}
+
+/// What a driver should do when Space is pressed.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Act {
+    /// Type it, as always.
+    Type,
+    /// Make this change instead, then call [`Live::fixed`].
+    Fix(Change),
+    /// Type it, and show this change. Once it can be seen, call [`Live::offer`].
+    Offer(Change),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Space {
+    pub act: Act,
+    /// A mistake and the word it became, to be learned.
+    pub noticed: Option<(String, String)>,
 }
 
 #[derive(Debug, Default)]
@@ -40,13 +60,50 @@ struct Erased {
 }
 
 /// The text before the last word, and that word.
-fn last_word(before: &str) -> (&str, &str) {
+pub fn last_word(before: &str) -> (&str, &str) {
     let start = before.rfind(char::is_whitespace);
     let start = start.map_or(0, |i| i + before[i..].chars().next().map_or(0, char::len_utf8));
     before.split_at(start)
 }
 
 impl Live {
+    /// Decides what Space does with the word before the cursor. The settings are the mode, and whether to
+    /// suggest.
+    pub fn on_space(
+        &mut self,
+        (mode, suggest): (KeyboardMode, bool),
+        keyboard: Option<&KeyboardProfile>,
+        dictionary: &dyn Dictionary,
+        before: &str,
+        after: Option<char>,
+    ) -> Space {
+        let noticed = if mode.learns() { self.noticed(dictionary, before) } else { None };
+        if mode == KeyboardMode::Off || !suggest && !mode.fixes() {
+            return Space { act: Act::Type, noticed };
+        }
+        let own = keyboard.and_then(|k| self.space(&Corrector::new(k, dictionary), before, after));
+        let act = match own {
+            Some(change) if mode.fixes() => Act::Fix(change),
+            own if suggest => {
+                own.or_else(|| self.spelling(dictionary, before, after)).map_or(Act::Type, Act::Offer)
+            }
+            _ => Act::Type,
+        };
+        Space { act, noticed }
+    }
+
+    /// What Backspace should do instead of erasing. Then call [`Self::undone`].
+    pub fn on_backspace(&mut self, mode: KeyboardMode, before: &str) -> Option<Change> {
+        if mode == KeyboardMode::Off {
+            return None;
+        }
+        let undo = self.backspace(before);
+        if undo.is_none() && mode.learns() {
+            self.erasing(before);
+        }
+        undo
+    }
+
     /// What Space should do instead of typing a space. `None`: just type it.
     ///
     /// `before` is the text before the cursor, and `after` the character behind it.

@@ -6,7 +6,7 @@
 @id	readme.full_guide	De volledige handleiding is in het Engels
 @id	howto.title	Zo gebruik je LexiDrift
 @id	howto.sample	De afbeeldingen tonen verzonnen typwerk.
-@id	howto.app_languages	De app zelf is voorlopig in het Engels en Arabisch.
+@id	howto.app_languages	De app zelf is er nog niet in deze taal.
 @id	howto.round	Doe een ronde
 @id	howto.round_text	Kies je toetsenbord en druk op **Start**. Typ wat je ziet of hoort en druk na elke regel op Enter.
 @id	howto.mistakes	Bekijk je fouten
@@ -14,6 +14,6 @@
 @id	howto.look	Maak het goed leesbaar
 @id	howto.look_text	Kies bovenaan de taal en de kleuren. **High Contrast** (hoog contrast) is er licht en donker.
 @id	howto.keyboard	Verbeter je typwerk in andere programma’s
-@id	howto.keyboard_install	Dit deel is nieuw en alleen in tests geprobeerd. Start `drivers\\windows\\install.cmd`, druk op Windows + spatie en kies LexiDrift. Met **Fix my typing in other programs** kies je wat het doet.
+@id	howto.keyboard_install	Dit deel is nieuw en alleen in tests geprobeerd. Start `install.cmd on`, druk op Windows + spatie en kies LexiDrift. Met **Fix my typing in other programs** kies je wat het doet.
 @id	howto.keyboard_use	De spatiebalk verbetert een woord dat je vaak fout typt. Backspace direct daarna haalt je eigen woord terug. Tab neemt een voorstel over.
 @id	howto.private	Alles blijft op je eigen computer. Wachtwoordvelden blijven ongemoeid.

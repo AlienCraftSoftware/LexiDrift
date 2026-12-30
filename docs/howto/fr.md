@@ -27,29 +27,29 @@
 
 # Comment utiliser LexiDrift
 
-Pour l’instant, l’application est en anglais et en arabe. Les images montrent une frappe inventée.
+Les images montrent une frappe inventée.
 
 ## 1. Faire une série
 
-Choisissez votre clavier et appuyez sur **Start** (commencer). Tapez ce que vous voyez ou entendez, puis Entrée après chaque ligne.
+Choisissez votre clavier et appuyez sur **Commencer**. Tapez ce que vous voyez ou entendez, puis Entrée après chaque ligne.
 
 <p align="center"><img src="images/home.png" width="600" alt="Faire une série"></p>
 
 ## 2. Voir vos erreurs
 
-Ouvrez **My mistake map** (carte des erreurs). Plus une touche est rouge, plus vous la ratez. Après quelques séries, **What I can fix now** (ce qui est déjà corrigé) commence à se remplir.
+Ouvrez **Ma carte des erreurs**. Plus une touche est rouge, plus vous la ratez. Après quelques séries, **Ce que je sais déjà corriger** commence à se remplir.
 
 <p align="center"><img src="images/map.png" width="600" alt="Voir vos erreurs"></p>
 
 ## 3. Rendre la lecture facile
 
-Choisissez la langue et les couleurs en haut. **High Contrast** (contraste élevé) existe en clair et en sombre.
+Choisissez la langue et les couleurs en haut. **Contraste élevé** existe en clair et en sombre.
 
 <p align="center"><img src="images/contrast.png" width="600" alt="Rendre la lecture facile"></p>
 
 ## 4. Corriger dans les autres programmes
 
-Cette partie est nouvelle et n’a été essayée que dans des tests. Lancez `drivers\windows\install.cmd`, puis appuyez sur Windows + Espace et choisissez LexiDrift. **Fix my typing in other programs** règle ce qu’il fait.
+Cette partie est nouvelle et n’a été essayée que dans des tests. Lancez `install.cmd on`, puis appuyez sur Windows + Espace et choisissez LexiDrift. **Corriger dans les autres programmes** règle ce qu’il fait.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Corriger dans les autres programmes"></p>
 

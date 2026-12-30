@@ -6,7 +6,7 @@
 @id	readme.full_guide	სრული სახელმძღვანელო ინგლისურად არის
 @id	howto.title	როგორ გამოვიყენოთ LexiDrift
 @id	howto.sample	სურათებზე გამოგონილი ნაბეჭდია.
-@id	howto.app_languages	თავად აპი ჯერჯერობით ინგლისურ და არაბულ ენებზეა.
+@id	howto.app_languages	თავად აპი ჯერ არ არის ამ ენაზე.
 @id	howto.round	გაიარეთ რაუნდი
 @id	howto.round_text	აირჩიეთ კლავიატურა და დააჭირეთ **Start** (დაწყება). აკრიფეთ, რასაც ხედავთ ან გესმით, და ყოველი სტრიქონის შემდეგ დააჭირეთ Enter-ს.
 @id	howto.mistakes	ნახეთ თქვენი შეცდომები
@@ -14,6 +14,6 @@
 @id	howto.look	გახადეთ ადვილად წასაკითხი
 @id	howto.look_text	ენა და ფერები ზემოთ აირჩიეთ. **High Contrast** (მაღალი კონტრასტი) ღიაც არის და მუქიც.
 @id	howto.keyboard	გაასწორეთ ნაბეჭდი სხვა პროგრამებში
-@id	howto.keyboard_install	ეს ნაწილი ახალია და მხოლოდ ტესტებშია გამოცდილი. გაუშვით `drivers\\windows\\install.cmd`, შემდეგ დააჭირეთ Windows + Space და აირჩიეთ LexiDrift. რას გააკეთებს, განსაზღვრავს **Fix my typing in other programs**.
+@id	howto.keyboard_install	ეს ნაწილი ახალია და მხოლოდ ტესტებშია გამოცდილი. გაუშვით `install.cmd on`, შემდეგ დააჭირეთ Windows + Space და აირჩიეთ LexiDrift. რას გააკეთებს, განსაზღვრავს **Fix my typing in other programs**.
 @id	howto.keyboard_use	Space ასწორებს სიტყვას, რომელშიც ხშირად ცდებით. მაშინვე დაჭერილი Backspace თქვენს სიტყვას აბრუნებს. Tab იღებს შემოთავაზებას.
 @id	howto.private	ყველაფერი თქვენს კომპიუტერში რჩება. პაროლის ველებს არ ეხება.

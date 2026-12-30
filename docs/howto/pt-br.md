@@ -27,29 +27,29 @@
 
 # Como usar o LexiDrift
 
-Por enquanto, o aplicativo está em inglês e árabe. As imagens mostram digitação inventada.
+As imagens mostram digitação inventada.
 
 ## 1. Faça uma rodada
 
-Escolha seu teclado e aperte **Start** (começar). Digite o que você vê ou ouve e aperte Enter depois de cada linha.
+Escolha seu teclado e aperte **Começar**. Digite o que você vê ou ouve e aperte Enter depois de cada linha.
 
 <p align="center"><img src="images/home.png" width="600" alt="Faça uma rodada"></p>
 
 ## 2. Veja seus erros
 
-Abra **My mistake map** (mapa de erros). Quanto mais vermelha a tecla, mais você erra nela. Depois de algumas rodadas, **What I can fix now** (o que já corrige) começa a encher.
+Abra **Meu mapa de erros**. Quanto mais vermelha a tecla, mais você erra nela. Depois de algumas rodadas, **O que já consigo corrigir** começa a encher.
 
 <p align="center"><img src="images/map.png" width="600" alt="Veja seus erros"></p>
 
 ## 3. Deixe fácil de ler
 
-Escolha o idioma e as cores no alto. **High Contrast** (alto contraste) existe em claro e escuro.
+Escolha o idioma e as cores no alto. **Alto contraste** existe em claro e escuro.
 
 <p align="center"><img src="images/contrast.png" width="600" alt="Deixe fácil de ler"></p>
 
 ## 4. Corrija em outros programas
 
-Esta parte é nova e só foi experimentada em testes. Execute `drivers\windows\install.cmd`, aperte Windows + Espaço e escolha LexiDrift. **Fix my typing in other programs** define o que ele faz.
+Esta parte é nova e só foi experimentada em testes. Execute `install.cmd on`, aperte Windows + Espaço e escolha LexiDrift. **Corrigir em outros programas** define o que ele faz.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Corrija em outros programas"></p>
 

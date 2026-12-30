@@ -27,7 +27,7 @@
 
 # 如何使用 LexiDrift
 
-应用本身目前只有英语和阿拉伯语。 图片中的输入内容都是虚构的。
+应用本身还没有这种语言。 图片中的输入内容都是虚构的。
 
 ## 1. 做一轮练习
 
@@ -49,7 +49,7 @@
 
 ## 4. 在其他程序中更正输入
 
-这部分是新的，只在测试中试过。运行 `drivers\windows\install.cmd`，然后按 Windows + 空格，选择 LexiDrift。在 **Fix my typing in other programs** 中设置它做什么。
+这部分是新的，只在测试中试过。运行 `install.cmd on`，然后按 Windows + 空格，选择 LexiDrift。在 **Fix my typing in other programs** 中设置它做什么。
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="在其他程序中更正输入"></p>
 

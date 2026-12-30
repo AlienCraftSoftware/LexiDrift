@@ -59,6 +59,11 @@ impl<'a> Corrector<'a> {
 
     /// The corrected word with its capitals and punctuation, or `None` to leave it alone.
     pub fn word(&self, typed: &str) -> Option<String> {
+        self.fix(typed).map(|(word, _)| word)
+    }
+
+    /// The same, with where the fix comes from.
+    fn fix(&self, typed: &str) -> Option<(String, Reason)> {
         let core = typed.trim_matches(is_punctuation);
         // Leaves addresses, file names and codes alone.
         if core.is_empty() || !core.chars().all(|c| c.is_alphabetic() || c == '\'') {
@@ -69,14 +74,14 @@ impl<'a> Corrector<'a> {
         if is_word(self.dictionary, core) || is_word(self.dictionary, &plain) {
             return None;
         }
-        let word = match self.words.get(plain.as_str()) {
-            Some(word) => (*word).to_owned(),
+        let (word, reason) = match self.words.get(plain.as_str()) {
+            Some(word) => ((*word).to_owned(), Reason::OwnMistake),
             // An unknown word with a capital is most likely a name.
-            None if core == plain => self.only_word_that_fits(&plain)?,
+            None if core == plain => (self.only_word_that_fits(&plain)?, Reason::LetterHabit),
             None => return None,
         };
         let start = typed.find(core)?;
-        Some(format!("{}{}{}", &typed[..start], like(core, &word), &typed[start + core.len()..]))
+        Some((format!("{}{}{}", &typed[..start], like(core, &word), &typed[start + core.len()..]), reason))
     }
 
     /// Undoes one letter habit in one place. Two possible words mean a guess, so then nothing.
@@ -104,6 +109,40 @@ pub fn spelling(dictionary: &dyn Dictionary, typed: &str) -> Option<String> {
     let word = dictionary.suggest(core).filter(|word| word != core)?;
     let start = typed.find(core)?;
     Some(format!("{}{word}{}", &typed[..start], &typed[start + core.len()..]))
+}
+
+/// Why a word is fixed, or not.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Reason {
+    /// The person makes this very mistake.
+    OwnMistake,
+    /// A letter habit explains it.
+    LetterHabit,
+    /// Only a guess from the word list.
+    WordList,
+    /// It is a word, so it stays.
+    RealWord,
+    /// It is no word, and nothing fits.
+    NothingFits,
+}
+
+/// The word that could be meant and why, whatever the settings say. For showing, not for typing: it asks
+/// the word list more than a driver needs.
+pub fn reason(
+    keyboard: Option<&KeyboardProfile>,
+    dictionary: &dyn Dictionary,
+    typed: &str,
+) -> (Option<String>, Reason) {
+    if let Some((word, reason)) = keyboard.and_then(|k| Corrector::new(k, dictionary).fix(typed)) {
+        return (Some(word), reason);
+    }
+    let core = typed.trim_matches(is_punctuation);
+    if is_word(dictionary, core) || is_word(dictionary, &core.to_lowercase()) {
+        return (None, Reason::RealWord);
+    }
+    let word = spelling(dictionary, typed);
+    let reason = if word.is_some() { Reason::WordList } else { Reason::NothingFits };
+    (word, reason)
 }
 
 /// Every text that this habit could have turned into `typed`.

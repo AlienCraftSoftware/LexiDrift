@@ -74,9 +74,21 @@ fn no_row_is_left_out() {
 #[test]
 fn the_app_offers_only_finished_languages_by_their_own_names() {
     let names: Vec<_> = Translator::for_app().map(|t| (t.code(), t.name())).collect();
-    assert_eq!(names, [("en", "English"), ("ar", "العربية")]);
+    assert_eq!(
+        names,
+        [
+            ("en", "English"),
+            ("ar", "العربية"),
+            ("de", "Deutsch"),
+            ("es", "Español"),
+            ("fr", "Français"),
+            ("it", "Italiano"),
+            ("pt-br", "Português (Brasil)"),
+            ("tr", "Türkçe"),
+        ]
+    );
     assert_eq!(Translator::for_documents().count(), catalogs().len());
-    assert_eq!(Translator::new("de").code(), Translator::new(AUTO).code(), "German is not finished");
+    assert_eq!(Translator::new("fi").code(), Translator::new(AUTO).code(), "Finnish is not finished");
     assert_eq!(Translator::new("ar").text(id::HOME_START), "ابدأ");
     assert!(Translator::new("ar").rtl());
 }

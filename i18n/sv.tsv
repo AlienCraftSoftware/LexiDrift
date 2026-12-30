@@ -6,7 +6,7 @@
 @id	readme.full_guide	Den fullständiga guiden är på engelska
 @id	howto.title	Så använder du LexiDrift
 @id	howto.sample	Bilderna visar påhittad skrift.
-@id	howto.app_languages	Själva appen finns än så länge på engelska och arabiska.
+@id	howto.app_languages	Själva appen finns ännu inte på det här språket.
 @id	howto.round	Gör en omgång
 @id	howto.round_text	Välj ditt tangentbord och tryck på **Start**. Skriv det du ser eller hör och tryck på Enter efter varje rad.
 @id	howto.mistakes	Se dina fel
@@ -14,6 +14,6 @@
 @id	howto.look	Gör det lätt att läsa
 @id	howto.look_text	Välj språk och färger högst upp. **High Contrast** (hög kontrast) finns i ljust och mörkt.
 @id	howto.keyboard	Rätta skrivandet i andra program
-@id	howto.keyboard_install	Den här delen är ny och bara prövad i tester. Kör `drivers\\windows\\install.cmd`, tryck på Windows + blanksteg och välj LexiDrift. I **Fix my typing in other programs** väljer du vad det gör.
+@id	howto.keyboard_install	Den här delen är ny och bara prövad i tester. Kör `install.cmd on`, tryck på Windows + blanksteg och välj LexiDrift. I **Fix my typing in other programs** väljer du vad det gör.
 @id	howto.keyboard_use	Blanksteg rättar ett ord du ofta skriver fel. Backsteg direkt efter tar tillbaka ditt ord. Tabb godtar ett förslag.
 @id	howto.private	Allt stannar på din dator. Lösenordsfält lämnas i fred.

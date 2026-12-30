@@ -27,29 +27,29 @@
 
 # So benutzt du LexiDrift
 
-Die App selbst gibt es vorerst auf Englisch und Arabisch. Die Bilder zeigen erfundene Eingaben.
+Die Bilder zeigen erfundene Eingaben.
 
 ## 1. Eine Runde machen
 
-Wähle deine Tastatur und drücke **Start**. Tippe, was du siehst oder hörst, und drücke nach jeder Zeile Enter.
+Wähle deine Tastatur und drücke **Los**. Tippe, was du siehst oder hörst, und drücke nach jeder Zeile Enter.
 
 <p align="center"><img src="images/home.png" width="600" alt="Eine Runde machen"></p>
 
 ## 2. Deine Fehler sehen
 
-Öffne **My mistake map** (Fehlerkarte). Je röter eine Taste, desto öfter triffst du sie falsch. Nach einigen Runden füllt sich **What I can fix now** (was schon korrigiert wird).
+Öffne **Meine Fehlerkarte**. Je röter eine Taste, desto öfter triffst du sie falsch. Nach einigen Runden füllt sich **Was ich schon korrigieren kann**.
 
 <p align="center"><img src="images/map.png" width="600" alt="Deine Fehler sehen"></p>
 
 ## 3. Gut lesbar machen
 
-Sprache und Farben wählst du ganz oben. **High Contrast** (hoher Kontrast) gibt es hell und dunkel.
+Sprache und Farben wählst du ganz oben. **Hoher Kontrast** gibt es hell und dunkel.
 
 <p align="center"><img src="images/contrast.png" width="600" alt="Gut lesbar machen"></p>
 
 ## 4. In anderen Programmen korrigieren
 
-Dieser Teil ist neu und nur in Tests erprobt. Starte `drivers\windows\install.cmd`, drücke dann Windows + Leertaste und wähle LexiDrift. **Fix my typing in other programs** legt fest, was sie tut.
+Dieser Teil ist neu und nur in Tests erprobt. Starte `install.cmd on`, drücke dann Windows + Leertaste und wähle LexiDrift. **In anderen Programmen korrigieren** legt fest, was sie tut.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="In anderen Programmen korrigieren"></p>
 

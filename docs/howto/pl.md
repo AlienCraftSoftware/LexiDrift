@@ -27,7 +27,7 @@
 
 # Jak używać LexiDrift
 
-Sama aplikacja jest na razie po angielsku i arabsku. Obrazki pokazują zmyślone pisanie.
+Samej aplikacji nie ma jeszcze w tym języku. Obrazki pokazują zmyślone pisanie.
 
 ## 1. Zrób rundę
 
@@ -49,7 +49,7 @@ Język i kolory wybierzesz u góry. **High Contrast** (wysoki kontrast) jest w w
 
 ## 4. Poprawiaj pisanie w innych programach
 
-Ta część jest nowa i sprawdzona tylko w testach. Uruchom `drivers\windows\install.cmd`, potem naciśnij Windows + spacja i wybierz LexiDrift. W **Fix my typing in other programs** ustawisz, co ma robić.
+Ta część jest nowa i sprawdzona tylko w testach. Uruchom `install.cmd on`, potem naciśnij Windows + spacja i wybierz LexiDrift. W **Fix my typing in other programs** ustawisz, co ma robić.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Poprawiaj pisanie w innych programach"></p>
 

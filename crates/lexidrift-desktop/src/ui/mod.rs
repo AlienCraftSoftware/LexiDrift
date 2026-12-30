@@ -2,7 +2,12 @@
 
 mod buttons;
 mod caption;
+mod gear;
+mod language;
+mod pad;
+mod switch;
 mod theme;
+mod title;
 
 pub use caption::{Caption, HEADER_HEIGHT};
 pub use theme::{colour, mode_of};

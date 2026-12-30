@@ -6,7 +6,7 @@
 @id	readme.full_guide	Täysi ohje on englanniksi
 @id	howto.title	Näin käytät LexiDriftiä
 @id	howto.sample	Kuvissa on keksittyä kirjoitusta.
-@id	howto.app_languages	Itse sovellus on toistaiseksi englanniksi ja arabiaksi.
+@id	howto.app_languages	Itse sovellus ei ole vielä tällä kielellä.
 @id	howto.round	Tee kierros
 @id	howto.round_text	Valitse näppäimistösi ja paina **Start** (aloita). Kirjoita, mitä näet tai kuulet, ja paina Enter jokaisen rivin jälkeen.
 @id	howto.mistakes	Katso virheesi
@@ -14,6 +14,6 @@
 @id	howto.look	Tee lukemisesta helppoa
 @id	howto.look_text	Valitse kieli ja värit ylhäältä. **High Contrast** (suuri kontrasti) on vaaleana ja tummana.
 @id	howto.keyboard	Korjaa kirjoitustasi muissa ohjelmissa
-@id	howto.keyboard_install	Tämä osa on uusi ja kokeiltu vain testeissä. Suorita `drivers\\windows\\install.cmd`, paina Windows + välilyönti ja valitse LexiDrift. **Fix my typing in other programs** määrää, mitä se tekee.
+@id	howto.keyboard_install	Tämä osa on uusi ja kokeiltu vain testeissä. Suorita `install.cmd on`, paina Windows + välilyönti ja valitse LexiDrift. **Fix my typing in other programs** määrää, mitä se tekee.
 @id	howto.keyboard_use	Välilyönti korjaa sanan, jonka kirjoitat usein väärin. Askelpalautin heti sen jälkeen palauttaa sanasi. Tab hyväksyy ehdotuksen.
 @id	howto.private	Kaikki pysyy omalla tietokoneellasi. Salasanakenttiin ei kosketa.

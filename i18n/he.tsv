@@ -6,7 +6,7 @@
 @id	readme.full_guide	המדריך המלא באנגלית
 @id	howto.title	איך משתמשים ב-LexiDrift
 @id	howto.sample	בתמונות מופיעה הקלדה מומצאת.
-@id	howto.app_languages	האפליקציה עצמה זמינה כרגע באנגלית ובערבית.
+@id	howto.app_languages	האפליקציה עצמה עדיין לא זמינה בשפה הזאת.
 @id	howto.round	סבב תרגול
 @id	howto.round_text	בוחרים מקלדת ולוחצים על **Start** (התחלה). מקלידים את מה שרואים או שומעים, ולוחצים Enter אחרי כל שורה.
 @id	howto.mistakes	לראות את השגיאות
@@ -14,6 +14,6 @@
 @id	howto.look	קריאה נוחה
 @id	howto.look_text	בוחרים שפה וצבעים למעלה. **High Contrast** (ניגודיות גבוהה) קיים בבהיר ובכהה.
 @id	howto.keyboard	תיקון הקלדה בתוכנות אחרות
-@id	howto.keyboard_install	החלק הזה חדש ונוסה רק בבדיקות. מריצים את `drivers\\windows\\install.cmd`, לוחצים Windows + רווח ובוחרים LexiDrift. ב-**Fix my typing in other programs** קובעים מה היא עושה.
+@id	howto.keyboard_install	החלק הזה חדש ונוסה רק בבדיקות. מריצים את `install.cmd on`, לוחצים Windows + רווח ובוחרים LexiDrift. ב-**Fix my typing in other programs** קובעים מה היא עושה.
 @id	howto.keyboard_use	רווח מתקן מילה שטועים בה הרבה. Backspace מיד אחריו מחזיר את המילה המקורית. Tab מקבל הצעה.
 @id	howto.private	הכול נשאר במחשב שלך. בשדות סיסמה לא נוגעים.

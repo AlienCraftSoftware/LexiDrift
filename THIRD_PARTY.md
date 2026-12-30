@@ -5,6 +5,10 @@
 <https://github.com/helix-editor/spellbook>, under MPL-2.0. Used unchanged as a library, to read Hunspell word lists.
 No word lists come with LexiDrift.
 
+## tray-icon
+
+<https://github.com/tauri-apps/tray-icon>, under MIT or Apache-2.0. Used unchanged for the icon by the clock.
+
 ## NoteCraft
 
 `crates/lexidrift-core/src/theme/` is adapted from `crates/ui-egui/src/theme.rs` in

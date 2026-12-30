@@ -6,7 +6,7 @@
 @id	readme.full_guide	Pełny przewodnik jest po angielsku
 @id	howto.title	Jak używać LexiDrift
 @id	howto.sample	Obrazki pokazują zmyślone pisanie.
-@id	howto.app_languages	Sama aplikacja jest na razie po angielsku i arabsku.
+@id	howto.app_languages	Samej aplikacji nie ma jeszcze w tym języku.
 @id	howto.round	Zrób rundę
 @id	howto.round_text	Wybierz klawiaturę i naciśnij **Start**. Pisz to, co widzisz lub słyszysz, a po każdym wierszu naciśnij Enter.
 @id	howto.mistakes	Zobacz swoje błędy
@@ -14,6 +14,6 @@
 @id	howto.look	Ułatw sobie czytanie
 @id	howto.look_text	Język i kolory wybierzesz u góry. **High Contrast** (wysoki kontrast) jest w wersji jasnej i ciemnej.
 @id	howto.keyboard	Poprawiaj pisanie w innych programach
-@id	howto.keyboard_install	Ta część jest nowa i sprawdzona tylko w testach. Uruchom `drivers\\windows\\install.cmd`, potem naciśnij Windows + spacja i wybierz LexiDrift. W **Fix my typing in other programs** ustawisz, co ma robić.
+@id	howto.keyboard_install	Ta część jest nowa i sprawdzona tylko w testach. Uruchom `install.cmd on`, potem naciśnij Windows + spacja i wybierz LexiDrift. W **Fix my typing in other programs** ustawisz, co ma robić.
 @id	howto.keyboard_use	Spacja poprawia słowo, w którym często się mylisz. Backspace zaraz po niej przywraca twoje słowo. Tab przyjmuje podpowiedź.
 @id	howto.private	Wszystko zostaje na twoim komputerze. Pola haseł są pomijane.

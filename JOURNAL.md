@@ -2,6 +2,54 @@
 
 Newest entry first.
 
+## 2026-12-29 - Try it: a test pad
+
+Asked by the owner, to tune faster. What Space and Backspace do moved from the Windows driver to the core
+(`Live::on_space`, `Live::on_backspace`), so the pad and the keyboard cannot drift apart. `correct::reason` says why.
+The pad saves nothing and has its own mode and Suggest.
+One difference: the pad opens the list of the language, the keyboard that of its country too, such as en-GB.
+
+**Tests crashed now and then** (heap corruption) once more of them ran together. The cause is somewhere in drawing on the
+graphics card from several test threads at once: that crashed in 5 of 10 full runs, drawing in software in 0 of 10, and
+one test at a time in 0 of 5. The app draws from one thread, and closed cleanly 6 of 6 times. `.cargo/config.toml` now
+makes tests draw in software. A first guess, the Windows voices, was wrong: it came from too few runs.
+
+## 2026-12-29 - Options page, icon by the clock, Suggest as a switch
+
+Asked by the owner. A gear in the header opens the options. **Suggest is no mode any more** but a switch beside them
+(`KeyboardSettings::suggest`), because it goes with both learning and fixing; off is off for everything. An old file
+that says `suggest` counts as off.
+The icon by the clock (`tray.rs`, library `tray-icon`) is off at the start, because closing the window then only hides
+it. Starting LexiDrift again with the same data folder shows the window that is running (`outside.rs`).
+
+Tried in the real window: close hides, a second start shows it again, every menu line, and Quit.
+Not tried: a real mouse on the icon.
+
+## 2026-12-29 - Back arrow, six more app languages, language menu
+
+Asked by the owner. The map and keyboard screens have an arrow before the title (`ui/title.rs`); Home stays.
+The app is now also in German, Spanish, French, Italian, Portuguese (Brazil) and Turkish, translated by machine and
+not checked by fluent readers. The language menu follows NoteCraft: a globe and code in the header, a code before each
+name, and "Automatic" with the language it means. The codes were the same already. 15 languages still have only the
+README and the how-to. The how-to pictures were taken again.
+
+## 2026-12-29 - docs/science
+
+The owner asked for it. Titles, years and authors were checked with OpenAlex and Crossref, and the abstracts were
+read; no full texts. Letter spacing has the best support of what is not built yet.
+
+## 2026-12-29 - First install: only English and Arabic
+
+The owner installed the keyboard and Windows listed it in all 21 languages, not only the two they had added. It was
+wrong to assume Windows would hide the rest. Now it registers English and Arabic, and installing first removes every
+earlier entry. The owner's own Windows language list was not changed. Removing the old entries needs an administrator,
+so it is not tested until the owner installs again.
+
+## 2026-12-29 - One install.cmd, on or off
+
+The owner asked for one command in the main folder. `install.cmd on` and `install.cmd off` call the scripts in
+`drivers/windows`, which still do the work. The guides name the new command.
+
 ## 2026-12-29 - Step 4: Windows keyboard, spelling, High Contrast and the how-to
 
 Built, **not installed**: adding it to Windows needs the owner and an administrator. Decisions:

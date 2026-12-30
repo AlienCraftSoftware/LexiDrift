@@ -6,14 +6,216 @@
 @id	readme.full_guide	Kılavuzun tamamı İngilizcedir
 @id	howto.title	LexiDrift nasıl kullanılır
 @id	howto.sample	Resimlerde uydurma yazılar görünür.
-@id	howto.app_languages	Uygulamanın kendisi şimdilik İngilizce ve Arapça.
+@id	howto.app_languages	Uygulamanın kendisi henüz bu dilde değil.
 @id	howto.round	Bir tur yapın
-@id	howto.round_text	Klavyenizi seçin ve **Start** (başla) düğmesine basın. Gördüğünüzü veya duyduğunuzu yazın, her satırdan sonra Enter’a basın.
+@id	howto.round_text	Klavyenizi seçin ve **Başla** düğmesine basın. Gördüğünüzü veya duyduğunuzu yazın, her satırdan sonra Enter’a basın.
 @id	howto.mistakes	Hatalarınızı görün
-@id	howto.mistakes_text	**My mistake map** (hata haritası) ekranını açın. Bir tuş ne kadar kırmızıysa onda o kadar sık hata yapıyorsunuz. Birkaç turdan sonra **What I can fix now** (şimdi düzeltebildikleri) dolmaya başlar.
+@id	howto.mistakes_text	**Hata haritam** ekranını açın. Bir tuş ne kadar kırmızıysa onda o kadar sık hata yapıyorsunuz. Birkaç turdan sonra **Şimdi düzeltebildiklerim** dolmaya başlar.
 @id	howto.look	Okumayı kolaylaştırın
-@id	howto.look_text	Dili ve renkleri üstten seçin. **High Contrast** (yüksek karşıtlık) açık ve koyu olarak var.
+@id	howto.look_text	Dili ve renkleri üstten seçin. **Yüksek karşıtlık** açık ve koyu olarak var.
 @id	howto.keyboard	Diğer programlarda yazınızı düzeltin
-@id	howto.keyboard_install	Bu bölüm yeni ve yalnızca testlerde denendi. `drivers\\windows\\install.cmd` dosyasını çalıştırın, sonra Windows + Boşluk’a basıp LexiDrift’i seçin. Ne yapacağını **Fix my typing in other programs** belirler.
+@id	howto.keyboard_install	Bu bölüm yeni ve yalnızca testlerde denendi. `install.cmd on` dosyasını çalıştırın, sonra Windows + Boşluk’a basıp LexiDrift’i seçin. Ne yapacağını **Diğer programlarda yazımı düzelt** belirler.
 @id	howto.keyboard_use	Boşluk, sık yanlış yazdığınız sözcüğü düzeltir. Hemen ardından Backspace sizin sözcüğünüzü geri getirir. Tab öneriyi kabul eder.
 @id	howto.private	Her şey bilgisayarınızda kalır. Parola kutularına dokunulmaz.
+@id	common.both	{first}, {second}
+@id	common.home	Ana sayfa
+@id	common.map_button	Hata haritam (M)
+@id	common.correct_keys	Saniyede doğru tuş: {rate}
+@plural	{n} line|{n} lines	{n} satır|{n} satır
+@id	home.start	Başla
+@id	home.or_enter	veya Enter'a basın
+@id	home.saved_here	Yalnızca bu bilgisayarda kayıtlı: {folder}
+@id	home.no_rounds	Bu klavyede henüz tur yok. Bir tur yaklaşık bir dakika sürer.
+@id	home.counts	Turlar: {rounds}   Satırlar: {lines}
+@id	home.right	İlk seferde doğru: ortanca {median}, ortalama {average}, yayılma {spread}
+@id	home.gaps	Tuşlar arası süre: ortanca {median} ms, ortalama {average} ms, yayılma {spread}
+@id	home.keyboard	Klavye
+@id	home.text	Metin
+@id	home.how	Nasıl
+@id	home.voice	Ses
+@id	home.letters	Harfler
+@id	home.theme	Tema
+@id	home.color	Renk
+@id	home.language	Dil
+@id	home.paste	Metnimi yapıştır
+@id	home.same_as_windows	Windows ile aynı
+@id	source.mix	Karışık
+@id	source.paragraph	Paragraf
+@id	source.words	Sözcükler
+@id	source.letters	Rastgele harfler
+@id	source.book	Metnim
+@id	cue.see	Gör
+@id	cue.hear	Duy
+@id	cue.both	İkisi de
+@id	speed.slow	Yavaş
+@id	speed.normal	Normal
+@id	speed.fast	Hızlı
+@id	size.medium	Orta
+@id	size.large	Büyük
+@id	size.huge	Çok büyük
+@id	mode.light	Açık
+@id	mode.dark	Koyu
+@id	color.coral	Mercan
+@id	color.contrast	Yüksek karşıtlık
+@id	color.cream	Krem
+@id	color.purple	Mor
+@id	color.red	Kırmızı
+@id	color.green	Yeşil
+@id	color.yellow	Sarı
+@id	color.blue	Mavi
+@id	color.gray	Gri
+@id	typing.line	Satır {line} / {lines}
+@id	typing.paused	Duraklatıldı
+@id	typing.listen	Dinleyin, sonra yazın
+@id	typing.hint_paused	Enter: bu satıra yeniden başla     Esc: dur
+@id	typing.hint_spoken	Enter: sonraki satır     Tab: yeniden dinle     Esc: dur
+@id	typing.hint_shown	Enter: sonraki satır     Esc: dur
+@id	results.done	Tur bitti!
+@id	results.total	Toplamda {round}. tur.
+@id	results.right	{right} ilk seferde doğru
+@id	results.mistakes	Hatalar: {mistakes}   Sizin düzelttikleriniz: {fixed}
+@id	results.speed	Hız: dakikada {speed} sözcük
+@id	results.next	Sonraki tur
+@id	results.keys	Enter veya Esc
+@id	results.no_mistakes	Hiç hata yok.
+@id	results.fixed_it	{mistake} - siz düzelttiniz
+@id	map.title	Hata haritam
+@id	map.all_time	Tüm zamanlar
+@id	map.last_session	Son oturum
+@id	map.empty	{keyboard} için henüz bir şey yok. Bir tur yapıp geri gelin.
+@id	map.legend	Daha kırmızı tuş: o tuşta daha çok hata. Kırmızı çizgi: istediğiniz tuştan, sürekli bastığınız tuştaki noktaya.
+@id	map.not_medical	Bunlar yazma alışkanlıklarıdır, tıbbi bir sonuç değildir.
+@id	map.counts	Satırlar: {lines}   Oturumlar: {sessions}
+@id	map.right	Oturuma göre ilk seferde doğru: ortanca {median}, ortalama {average}, yayılma {spread}
+@id	map.words	Sözcükler
+@id	map.letters	Harfler
+@id	map.depends	Neye bağlı
+@id	map.slow	Sizi yavaşlatan harfler
+@id	map.sessions	Oturumlar
+@id	map.no_words	Henüz yanlış yazılan sözcük yok.
+@id	map.no_letters	Henüz harf hatası yok.
+@id	map.no_slow	Henüz öne çıkan yok.
+@id	map.keeps_happening	{count} / {tries}, tekrar tekrar oluyor
+@id	map.seen_so_far	{count} / {tries}, şimdiye kadar
+@id	map.with_clues	{times} ({clues})
+@id	map.same_place	Birden fazla klavyede {right} yerine {pressed} tuşu: harften değil, yerinden kaynaklanıyor gibi.
+@id	map.slow_letter	"{letter}" öncesi: {time} ms, her zamanki aranızın {times} katı
+@id	map.session	{when}: {lines}, {right} ilk seferde doğru
+@id	map.session_gap	{when}: {lines}, {right} ilk seferde doğru, tuşlar arası {time} ms
+@id	mistake.space	bir boşluk
+@id	mistake.swapped	"{word}" içinde: {expected} yerine {typed} (yer değiştirmiş)
+@id	mistake.wrong	"{word}" içinde: {expected} yerine {typed}
+@id	mistake.wrong_at	"{word}" içinde: {expected} yerine {typed} ({place})
+@id	mistake.capital	"{word}" içinde: {expected} yerine {typed} (büyük harf)
+@id	mistake.missed	"{word}" içinde: {expected} eksik
+@id	mistake.extra	"{word}" içinde: {typed} fazla
+@id	mistake.doubled	"{word}" içinde: {typed} iki kez yazılmış
+@id	mistake.skipped_word	Atlanan sözcük: {expected}
+@plural	{n} key|{n} keys	{n} tuş|{n} tuş
+@id	place.left	{keys} solda
+@id	place.right	{keys} sağda
+@id	place.up	{keys} yukarıda
+@id	place.down	{keys} aşağıda
+@id	place.same_key	aynı tuş
+@id	pattern.typed	{expected} yerine {typed}
+@id	pattern.capital	Büyük harf yanlış: {expected}
+@id	pattern.missed	Eksik: {expected}
+@id	pattern.extra	Fazla: {typed}
+@id	pattern.doubled	İki kez yazılmış: {typed}
+@id	pattern.skipped	Atlanmış: {expected}
+@id	clue.next_key	tuşlar yan yana
+@id	clue.mirror_finger	aynı parmak, öteki el
+@id	clue.looks_alike	harfler birbirine benziyor
+@id	clue.sounds_alike	harflerin sesi benziyor
+@id	depends.not_enough	{about}: {first} mi, {second} mi? Henüz yeterince yazılmadı.
+@id	depends.no_difference	{about}: {first} ile {second} arasında belirgin fark yok (100 harfte {first_rate} ve {second_rate} hata).
+@id	depends.more	{about}: {first} tarafında {second} tarafından daha çok (100 harfte {first_rate} ve {second_rate} hata).
+@id	depends.fewer	{about}: {first} tarafında {second} tarafından daha az (100 harfte {first_rate} ve {second_rate} hata).
+@id	about.all_mistakes	Tüm hatalar
+@id	about.wrong_letters	Yanlış harfler
+@id	about.missed_letters	Eksik harfler
+@id	about.place_in_word	Sözcükteki yer
+@id	about.side	Klavyenin yanı
+@id	side.hearing	duyma
+@id	side.seeing	görme
+@id	side.random_letters	rastgele harfler
+@id	side.real_words	gerçek sözcükler
+@id	side.first_letter	ilk harf
+@id	side.middle_letters	ortadaki harfler
+@id	side.last_letter	son harf
+@id	side.left_hand	sol el
+@id	side.right_hand	sağ el
+@id	notice.cannot_save	Hiçbir şey kaydedilemiyor. {details}
+@id	notice.settings_unread	Ayarlarınız okunamadı, bu yüzden standart ayarları kullandım. {details}
+@id	notice.session_unread	Bir oturum okunamadı. {details}
+@id	notice.no_voice	Ses yok, bu yüzden yalnızca okuma turları çalışır. {details}
+@id	notice.no_voice_for	Windows'ta {keyboard} için ses yok. Şimdilik "Gör" seçin.
+@id	notice.voice_failed	Seste bir sorun oldu. {details}
+@id	notice.settings_unsaved	Ayarlarınız kaydedilmedi. {details}
+@id	notice.map_unsaved	Harita dosyası kaydedilmedi. {details}
+@id	notice.line_unsaved	Bu satır kaydedilmedi. {details}
+@id	notice.no_folder	Veri klasörü kullanılamıyor.
+@id	notice.no_text	Yapıştırılacak {keyboard} metni bulamadım. Önce bir metin kopyalayın.
+@id	notice.text_ready	Metniniz hazır: {lines}.
+@id	notice.text_unsaved	Metniniz kaydedilmedi. {details}
+@id	notice.text_unread	Metniniz okunamıyor. {details}
+@id	notice.copy_first	Bir metin kopyalayın, sonra "Metnimi yapıştır" düğmesine basın.
+@id	notice.text_empty	Metniniz boş.
+@id	fixes.title	Şimdi düzeltebildiklerim
+@id	fixes.word	{typed} şuna dönüşür: {word}
+@id	fixes.letters	Her sözcükte: {mistake}, yalnızca bir gerçek sözcük uyuyorsa
+@id	fixes.none	Henüz yok. Bir hatanın birden fazla turda birkaç kez yinelenmesi gerekir.
+@id	fixes.real_word	{word} yerine {typed}: ikisi de gerçek sözcük, bu yüzden dokunmuyorum
+@id	fixes.no_list	Windows'ta bu dil için sözcük listesi yok, bu yüzden hiçbir şeyi değiştirmiyorum.
+@id	fixes.learning	Hâlâ öğreniyorum: {count}
+@id	fixes.test	Görmediğim yazıyla deneme: {mistakes} yanlış sözcükten {fixed} tanesi düzeldi
+@id	fixes.spoiled	Denemede kötüleşen sözcükler: {count}
+@id	notice.profile_unsaved	Düzeltmeleriniz kaydedilmedi. {details}
+@id	home.system_keyboard	Diğer programlarda yazımı düzelt
+@id	keyboard.title	Diğer programlarda yazma
+@id	keyboard.about	Bu, LexiDrift klavyesi içindir. Kurulduktan sonra seçmek için Windows + Boşluk'a basın.
+@id	keyboard.mode	Ne yapar
+@id	keyboard.off	Kapalı
+@id	keyboard.off_about	Yalnızca yazar.
+@id	keyboard.learning	Öğrenme
+@id	keyboard.learning_about	Hiçbir şeyi değiştirmez. Dönüp düzelttiğiniz sözcüklerden öğrenir.
+@id	keyboard.suggest	Öneri
+@id	keyboard.suggest_about	Yanlış görünen sözcüğün altında doğru yazımı gösterir. Almak için Tab'a basın.
+@id	keyboard.assistive	Yardım
+@id	keyboard.assistive_about	Boşluk'a bastığınızda sözcüğü düzeltir. Geri almak için hemen Backspace'e basın.
+@id	keyboard.both	İkisi de
+@id	keyboard.both_about	Yardım ve Öğrenme birlikte.
+@id	keyboard.off_in	Bu programlarda hep kapalı
+@id	keyboard.program	Program, örneğin code.exe
+@id	keyboard.add	Ekle
+@id	keyboard.remove	Kaldır
+@id	keyboard.privacy	Ne saklar
+@id	keyboard.privacy_typing	Yazdıklarınız asla kaydedilmez veya gönderilmez. Parola kutularına dokunulmaz.
+@id	keyboard.privacy_words	Öğrenme ve İkisi de, yalnızca düzelttiğiniz sözcük çiftlerini ("teh" ve "the" gibi) bu bilgisayara kaydeder.
+@id	keyboard.spelling_more	Windows'a eklediğiniz dillerin sözcük listelerini kullanır. Diğerleri için fa.aff ve fa.dic gibi Hunspell dosyalarını turlarınızın yanındaki "dictionaries" klasörüne koyun.
+@id	home.automatic	Otomatik: {language}
+@id	options.title	Seçenekler
+@id	options.tray	Saatin yanındaki simge
+@id	options.tray_about	Her programdan mod değiştirin. Pencereyi kapattığınızda LexiDrift orada çalışmayı sürdürür.
+@id	tray.open	LexiDrift'i aç
+@id	tray.quit	Çık
+@id	notice.no_tray	Saatin yanındaki simge gösterilemedi. {details}
+@id	pad.title	Dene
+@id	pad.about	Klavyenin ne yapacağını görmek için buraya yazın. Burada hiçbir şey kaydedilmez.
+@id	pad.hint	Bir sözcük yazıp Boşluk'a basın
+@id	pad.offer	{word}: almak için Tab'a basın
+@id	pad.why	Ne yaptı
+@id	pad.fixed	Düzeltildi
+@id	pad.offered	Önerildi
+@id	pad.taken	Aldınız
+@id	pad.undone	Geri aldınız
+@id	pad.left	Dokunulmadı
+@id	pad.noticed	Bunu öğrenirdi
+@id	pad.own_mistake	Sizin hatalarınızdan biri
+@id	pad.letter_habit	Harf alışkanlıklarınızdan biri
+@id	pad.word_list	Sözcük listesinden tahmin
+@id	pad.real_word	Gerçek bir sözcük
+@id	pad.nothing_fits	Düzeltme bulunamadı
+@id	pad.no_list	Bu dil için sözcük listesi yok, bu yüzden hiçbir şey düzeltilmez.
+@id	pad.copy	Kopyala
+@id	pad.clear	Temizle

@@ -6,12 +6,11 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum KeyboardMode {
-    /// Only types.
+    /// Only types. Suggesting was a mode once; those files count as off, so nothing starts by itself.
+    #[serde(alias = "suggest")]
     Off,
     /// Notices words the person goes back to and fixes. Changes nothing.
     Learning,
-    /// Shows a fix, and makes it only when asked.
-    Suggest,
     /// Fixes words.
     #[default]
     Assistive,
@@ -20,7 +19,7 @@ pub enum KeyboardMode {
 }
 
 impl KeyboardMode {
-    pub const ALL: [Self; 5] = [Self::Off, Self::Learning, Self::Suggest, Self::Assistive, Self::Both];
+    pub const ALL: [Self; 4] = [Self::Off, Self::Learning, Self::Assistive, Self::Both];
 
     pub fn learns(self) -> bool {
         matches!(self, Self::Learning | Self::Both)
@@ -36,15 +35,16 @@ impl KeyboardMode {
 #[serde(default)]
 pub struct KeyboardSettings {
     pub mode: KeyboardMode,
-    /// Also offers a spelling for other misspelled words. It never changes them by itself.
-    pub spelling: bool,
+    /// Offers a fix for any other word that looks wrong, and makes it only when asked. Works beside every
+    /// mode but Off.
+    pub suggest: bool,
     /// Programs where the keyboard is always off, by file name: `code.exe`.
     pub off_in: Vec<String>,
 }
 
 impl Default for KeyboardSettings {
     fn default() -> Self {
-        Self { mode: KeyboardMode::default(), spelling: true, off_in: Vec::new() }
+        Self { mode: KeyboardMode::default(), suggest: true, off_in: Vec::new() }
     }
 }
 

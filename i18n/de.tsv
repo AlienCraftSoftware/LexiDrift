@@ -6,14 +6,216 @@
 @id	readme.full_guide	Die vollständige Anleitung gibt es auf Englisch
 @id	howto.title	So benutzt du LexiDrift
 @id	howto.sample	Die Bilder zeigen erfundene Eingaben.
-@id	howto.app_languages	Die App selbst gibt es vorerst auf Englisch und Arabisch.
+@id	howto.app_languages	Die App selbst gibt es noch nicht in dieser Sprache.
 @id	howto.round	Eine Runde machen
-@id	howto.round_text	Wähle deine Tastatur und drücke **Start**. Tippe, was du siehst oder hörst, und drücke nach jeder Zeile Enter.
+@id	howto.round_text	Wähle deine Tastatur und drücke **Los**. Tippe, was du siehst oder hörst, und drücke nach jeder Zeile Enter.
 @id	howto.mistakes	Deine Fehler sehen
-@id	howto.mistakes_text	Öffne **My mistake map** (Fehlerkarte). Je röter eine Taste, desto öfter triffst du sie falsch. Nach einigen Runden füllt sich **What I can fix now** (was schon korrigiert wird).
+@id	howto.mistakes_text	Öffne **Meine Fehlerkarte**. Je röter eine Taste, desto öfter triffst du sie falsch. Nach einigen Runden füllt sich **Was ich schon korrigieren kann**.
 @id	howto.look	Gut lesbar machen
-@id	howto.look_text	Sprache und Farben wählst du ganz oben. **High Contrast** (hoher Kontrast) gibt es hell und dunkel.
+@id	howto.look_text	Sprache und Farben wählst du ganz oben. **Hoher Kontrast** gibt es hell und dunkel.
 @id	howto.keyboard	In anderen Programmen korrigieren
-@id	howto.keyboard_install	Dieser Teil ist neu und nur in Tests erprobt. Starte `drivers\\windows\\install.cmd`, drücke dann Windows + Leertaste und wähle LexiDrift. **Fix my typing in other programs** legt fest, was sie tut.
+@id	howto.keyboard_install	Dieser Teil ist neu und nur in Tests erprobt. Starte `install.cmd on`, drücke dann Windows + Leertaste und wähle LexiDrift. **In anderen Programmen korrigieren** legt fest, was sie tut.
 @id	howto.keyboard_use	Die Leertaste korrigiert ein Wort, das du oft falsch schreibst. Die Rücktaste direkt danach holt dein Wort zurück. Tab übernimmt einen Vorschlag.
 @id	howto.private	Alles bleibt auf deinem Computer. Passwortfelder werden nicht angerührt.
+@id	common.both	{first}, {second}
+@id	common.home	Startseite
+@id	common.map_button	Meine Fehlerkarte (M)
+@id	common.correct_keys	Richtige Tasten pro Sekunde: {rate}
+@plural	{n} line|{n} lines	{n} Zeile|{n} Zeilen
+@id	home.start	Los
+@id	home.or_enter	oder Enter drücken
+@id	home.saved_here	Nur auf diesem Computer gespeichert: {folder}
+@id	home.no_rounds	Noch keine Runden mit dieser Tastatur. Eine Runde dauert etwa eine Minute.
+@id	home.counts	Runden: {rounds}   Zeilen: {lines}
+@id	home.right	Auf Anhieb richtig: Median {median}, Durchschnitt {average}, Streuung {spread}
+@id	home.gaps	Zeit zwischen Tasten: Median {median} ms, Durchschnitt {average} ms, Streuung {spread}
+@id	home.keyboard	Tastatur
+@id	home.text	Text
+@id	home.how	Wie
+@id	home.voice	Stimme
+@id	home.letters	Schrift
+@id	home.theme	Design
+@id	home.color	Farbe
+@id	home.language	Sprache
+@id	home.paste	Meinen Text einfügen
+@id	home.same_as_windows	Wie Windows
+@id	source.mix	Gemischt
+@id	source.paragraph	Absatz
+@id	source.words	Wörter
+@id	source.letters	Zufällige Buchstaben
+@id	source.book	Mein Text
+@id	cue.see	Sehen
+@id	cue.hear	Hören
+@id	cue.both	Beides
+@id	speed.slow	Langsam
+@id	speed.normal	Normal
+@id	speed.fast	Schnell
+@id	size.medium	Mittel
+@id	size.large	Groß
+@id	size.huge	Riesig
+@id	mode.light	Hell
+@id	mode.dark	Dunkel
+@id	color.coral	Koralle
+@id	color.contrast	Hoher Kontrast
+@id	color.cream	Creme
+@id	color.purple	Lila
+@id	color.red	Rot
+@id	color.green	Grün
+@id	color.yellow	Gelb
+@id	color.blue	Blau
+@id	color.gray	Grau
+@id	typing.line	Zeile {line} von {lines}
+@id	typing.paused	Pause
+@id	typing.listen	Hör zu, dann tippe
+@id	typing.hint_paused	Enter: diese Zeile neu beginnen     Esc: beenden
+@id	typing.hint_spoken	Enter: nächste Zeile     Tab: noch einmal hören     Esc: beenden
+@id	typing.hint_shown	Enter: nächste Zeile     Esc: beenden
+@id	results.done	Runde geschafft!
+@id	results.total	Das ist insgesamt Runde {round}.
+@id	results.right	{right} auf Anhieb richtig
+@id	results.mistakes	Fehler: {mistakes}   Von dir korrigiert: {fixed}
+@id	results.speed	Tempo: {speed} Wörter pro Minute
+@id	results.next	Nächste Runde
+@id	results.keys	Enter oder Esc
+@id	results.no_mistakes	Gar keine Fehler.
+@id	results.fixed_it	{mistake} - du hast es korrigiert
+@id	map.title	Meine Fehlerkarte
+@id	map.all_time	Gesamte Zeit
+@id	map.last_session	Letzte Sitzung
+@id	map.empty	Hier ist noch nichts für {keyboard}. Mach eine Runde und komm dann wieder.
+@id	map.legend	Rötere Taste: mehr Fehler darauf. Rote Linie: von der gemeinten Taste zum Punkt auf der Taste, die du immer wieder drückst.
+@id	map.not_medical	Das sind Tippmuster, kein medizinisches Ergebnis.
+@id	map.counts	Zeilen: {lines}   Sitzungen: {sessions}
+@id	map.right	Auf Anhieb richtig, nach Sitzung: Median {median}, Durchschnitt {average}, Streuung {spread}
+@id	map.words	Wörter
+@id	map.letters	Buchstaben
+@id	map.depends	Wovon es abhängt
+@id	map.slow	Buchstaben, die dich bremsen
+@id	map.sessions	Sitzungen
+@id	map.no_words	Noch keine vertippten Wörter.
+@id	map.no_letters	Noch keine Buchstabenfehler.
+@id	map.no_slow	Noch fällt keiner auf.
+@id	map.keeps_happening	{count} von {tries}, passiert immer wieder
+@id	map.seen_so_far	{count} von {tries}, bisher gesehen
+@id	map.with_clues	{times} ({clues})
+@id	map.same_place	Taste {pressed} statt {right} auf mehr als einer Tastatur: Das liegt wohl an der Stelle, nicht am Buchstaben.
+@id	map.slow_letter	Vor "{letter}": {time} ms, {times}-mal so lang wie sonst
+@id	map.session	{when}: {lines}, {right} auf Anhieb richtig
+@id	map.session_gap	{when}: {lines}, {right} auf Anhieb richtig, {time} ms zwischen Tasten
+@id	mistake.space	ein Leerzeichen
+@id	mistake.swapped	In "{word}": {typed} statt {expected} getippt (vertauscht)
+@id	mistake.wrong	In "{word}": {typed} statt {expected} getippt
+@id	mistake.wrong_at	In "{word}": {typed} statt {expected} getippt ({place})
+@id	mistake.capital	In "{word}": {typed} statt {expected} getippt (Groß/Klein)
+@id	mistake.missed	In "{word}": {expected} fehlt
+@id	mistake.extra	In "{word}": {typed} zu viel
+@id	mistake.doubled	In "{word}": {typed} doppelt getippt
+@id	mistake.skipped_word	Das Wort {expected} ausgelassen
+@plural	{n} key|{n} keys	{n} Taste|{n} Tasten
+@id	place.left	{keys} links
+@id	place.right	{keys} rechts
+@id	place.up	{keys} höher
+@id	place.down	{keys} tiefer
+@id	place.same_key	gleiche Taste
+@id	pattern.typed	{typed} statt {expected} getippt
+@id	pattern.capital	Groß/Klein falsch bei {expected}
+@id	pattern.missed	{expected} fehlt
+@id	pattern.extra	{typed} zu viel
+@id	pattern.doubled	{typed} doppelt getippt
+@id	pattern.skipped	{expected} ausgelassen
+@id	clue.next_key	Tasten liegen nebeneinander
+@id	clue.mirror_finger	gleicher Finger, andere Hand
+@id	clue.looks_alike	Buchstaben sehen ähnlich aus
+@id	clue.sounds_alike	Buchstaben klingen ähnlich
+@id	depends.not_enough	{about}: {first} oder {second}? Noch zu wenig getippt.
+@id	depends.no_difference	{about}: kein klarer Unterschied zwischen {first} und {second} ({first_rate} und {second_rate} Fehler auf 100 Buchstaben).
+@id	depends.more	{about}: mehr bei {first} als bei {second} ({first_rate} und {second_rate} Fehler auf 100 Buchstaben).
+@id	depends.fewer	{about}: weniger bei {first} als bei {second} ({first_rate} und {second_rate} Fehler auf 100 Buchstaben).
+@id	about.all_mistakes	Alle Fehler
+@id	about.wrong_letters	Falsche Buchstaben
+@id	about.missed_letters	Fehlende Buchstaben
+@id	about.place_in_word	Stelle im Wort
+@id	about.side	Seite der Tastatur
+@id	side.hearing	Hören
+@id	side.seeing	Sehen
+@id	side.random_letters	Zufallsbuchstaben
+@id	side.real_words	echten Wörtern
+@id	side.first_letter	erster Buchstabe
+@id	side.middle_letters	mittlere Buchstaben
+@id	side.last_letter	letzter Buchstabe
+@id	side.left_hand	linke Hand
+@id	side.right_hand	rechte Hand
+@id	notice.cannot_save	Es kann nichts gespeichert werden. {details}
+@id	notice.settings_unread	Deine Einstellungen waren nicht lesbar, daher gelten die üblichen. {details}
+@id	notice.session_unread	Eine Sitzung war nicht lesbar. {details}
+@id	notice.no_voice	Es gibt keine Stimme, daher gehen nur Runden zum Lesen. {details}
+@id	notice.no_voice_for	Windows hat keine Stimme für {keyboard}. Wähle vorerst "Sehen".
+@id	notice.voice_failed	Mit der Stimme gab es ein Problem. {details}
+@id	notice.settings_unsaved	Deine Einstellungen wurden nicht gespeichert. {details}
+@id	notice.map_unsaved	Die Kartendatei wurde nicht gespeichert. {details}
+@id	notice.line_unsaved	Diese Zeile wurde nicht gespeichert. {details}
+@id	notice.no_folder	Der Datenordner lässt sich nicht verwenden.
+@id	notice.no_text	Ich habe keinen Text für {keyboard} zum Einfügen gefunden. Kopiere zuerst einen Text.
+@id	notice.text_ready	Dein Text ist bereit: {lines}.
+@id	notice.text_unsaved	Dein Text wurde nicht gespeichert. {details}
+@id	notice.text_unread	Dein Text ist nicht lesbar. {details}
+@id	notice.copy_first	Kopiere einen Text und drücke dann "Meinen Text einfügen".
+@id	notice.text_empty	Dein Text ist leer.
+@id	fixes.title	Was ich schon korrigieren kann
+@id	fixes.word	{typed} wird zu {word}
+@id	fixes.letters	In jedem Wort: {mistake}, wenn nur ein echtes Wort passt
+@id	fixes.none	Noch nichts. Ein Fehler muss ein paar Mal wiederkommen, in mehr als einer Runde.
+@id	fixes.real_word	{typed} für {word}: Beides sind echte Wörter, daher lasse ich es so
+@id	fixes.no_list	Windows hat keine Wortliste für diese Sprache, daher ändere ich nichts.
+@id	fixes.learning	Lerne noch: {count}
+@id	fixes.test	Test mit Text, den ich nicht kannte: {fixed} von {mistakes} vertippten Wörtern korrigiert
+@id	fixes.spoiled	Im Test verschlechterte Wörter: {count}
+@id	notice.profile_unsaved	Deine Korrekturen wurden nicht gespeichert. {details}
+@id	home.system_keyboard	In anderen Programmen korrigieren
+@id	keyboard.title	Tippen in anderen Programmen
+@id	keyboard.about	Das gilt für die LexiDrift-Tastatur. Wenn sie installiert ist, wähle sie mit Windows + Leertaste.
+@id	keyboard.mode	Was sie tut
+@id	keyboard.off	Aus
+@id	keyboard.off_about	Tippt nur.
+@id	keyboard.learning	Lernen
+@id	keyboard.learning_about	Ändert nichts. Lernt aus Wörtern, die du selbst korrigierst.
+@id	keyboard.suggest	Vorschlagen
+@id	keyboard.suggest_about	Zeigt unter einem Wort, das falsch aussieht, die richtige Schreibweise. Tab übernimmt sie.
+@id	keyboard.assistive	Helfen
+@id	keyboard.assistive_about	Korrigiert ein Wort, wenn du die Leertaste drückst. Die Rücktaste direkt danach macht es rückgängig.
+@id	keyboard.both	Beides
+@id	keyboard.both_about	Helfen und Lernen zusammen.
+@id	keyboard.off_in	In diesen Programmen immer aus
+@id	keyboard.program	Programm, etwa code.exe
+@id	keyboard.add	Hinzufügen
+@id	keyboard.remove	Entfernen
+@id	keyboard.privacy	Was sie behält
+@id	keyboard.privacy_typing	Was du tippst, wird nie gespeichert oder gesendet. Passwortfelder bleiben unberührt.
+@id	keyboard.privacy_words	Lernen und Beides speichern nur die Wortpaare, die du korrigiert hast, etwa "teh" und "the", auf diesem Computer.
+@id	keyboard.spelling_more	Nutzt die Wortlisten der Sprachen, die du in Windows hinzugefügt hast. Für andere lege Hunspell-Dateien wie fa.aff und fa.dic in den Ordner "dictionaries" neben deinen Runden.
+@id	home.automatic	Automatisch: {language}
+@id	options.title	Optionen
+@id	options.tray	Symbol neben der Uhr
+@id	options.tray_about	Wechsle den Modus aus jedem Programm. Wenn du das Fenster schließt, läuft LexiDrift dort weiter.
+@id	tray.open	LexiDrift öffnen
+@id	tray.quit	Beenden
+@id	notice.no_tray	Das Symbol neben der Uhr ließ sich nicht zeigen. {details}
+@id	pad.title	Ausprobieren
+@id	pad.about	Tippe hier und sieh, was die Tastatur tun würde. Hier wird nichts gespeichert.
+@id	pad.hint	Ein Wort tippen, dann Leertaste
+@id	pad.offer	{word}: Tab übernimmt es
+@id	pad.why	Was sie getan hat
+@id	pad.fixed	Korrigiert
+@id	pad.offered	Vorgeschlagen
+@id	pad.taken	Übernommen
+@id	pad.undone	Rückgängig
+@id	pad.left	Unverändert
+@id	pad.noticed	Würde es lernen
+@id	pad.own_mistake	Einer deiner Fehler
+@id	pad.letter_habit	Eine deiner Buchstaben-Gewohnheiten
+@id	pad.word_list	Aus der Wortliste geraten
+@id	pad.real_word	Ein echtes Wort
+@id	pad.nothing_fits	Keine Korrektur gefunden
+@id	pad.no_list	Für diese Sprache gibt es keine Wortliste, darum wird nichts korrigiert.
+@id	pad.copy	Kopieren
+@id	pad.clear	Leeren

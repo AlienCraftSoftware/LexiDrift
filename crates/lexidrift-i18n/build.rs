@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use std::{env, fs};
 
 /// Texts for documents. A language does not need them for the app, and may have only them.
-const DOCUMENT_TEXTS: [&str; 3] = ["language.", "product.", "readme."];
+const DOCUMENT_TEXTS: [&str; 4] = ["language.", "product.", "readme.", "howto."];
 
 fn main() {
     let folder = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").unwrap()).join("../../i18n");

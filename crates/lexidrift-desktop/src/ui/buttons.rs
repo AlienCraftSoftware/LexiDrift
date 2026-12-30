@@ -1,22 +1,23 @@
 //! Buttons: one main button, quiet ones, and choices of which one is picked.
 
 use super::{BODY, Ui, colour, filled};
+use iced::widget::text::IntoFragment;
 use iced::widget::{Button, button, container, row, space};
 use iced::{Center, Element, border};
 use lexidrift_core::theme::{Rgb, Theme};
 
 /// The colours of a button, resting and under the mouse.
 #[derive(Clone, Copy)]
-struct Look {
-    fill: Rgb,
-    hover: Rgb,
-    ink: Rgb,
-    edge: Rgb,
-    line: f32,
+pub(super) struct Look {
+    pub fill: Rgb,
+    pub hover: Rgb,
+    pub ink: Rgb,
+    pub edge: Rgb,
+    pub line: f32,
 }
 
 impl Look {
-    fn style(self, status: button::Status) -> button::Style {
+    pub fn style(self, status: button::Status) -> button::Style {
         let active = matches!(status, button::Status::Hovered | button::Status::Pressed);
         button::Style {
             background: Some(colour(if active { self.hover } else { self.fill }).into()),
@@ -40,7 +41,7 @@ impl Ui {
     }
 
     /// Softer than the main button, so that one stays the obvious next step.
-    fn chosen_look(self) -> Look {
+    pub(super) fn chosen_look(self) -> Look {
         let t = self.tokens;
         Look {
             fill: t.accent_soft,
@@ -51,7 +52,7 @@ impl Ui {
         }
     }
 
-    fn quiet_look(self) -> Look {
+    pub(super) fn quiet_look(self) -> Look {
         let t = self.tokens;
         Look { fill: t.button, hover: t.button_hover, ink: t.text, edge: t.border, line: f32::from(t.edge) }
     }
@@ -69,13 +70,13 @@ impl Ui {
         self.choice(name, false, message)
     }
 
-    /// A quieter, lower button that fits in the header.
-    pub fn header_button<'a, M: Clone + 'a>(self, name: &'a str, open: bool, message: M) -> Button<'a, M> {
-        self.choice(name, open, message).padding([5, 12])
-    }
-
     /// One of several options. The chosen one is tinted, with a thick edge.
-    pub fn choice<'a, M: Clone + 'a>(self, name: &'a str, chosen: bool, message: M) -> Button<'a, M> {
+    pub fn choice<'a, M: Clone + 'a>(
+        self,
+        name: impl IntoFragment<'a>,
+        chosen: bool,
+        message: M,
+    ) -> Button<'a, M> {
         self.option(name, chosen, message, None)
     }
 
@@ -96,9 +97,9 @@ impl Ui {
         self.option(name, chosen, message, Some(patch.into()))
     }
 
-    fn option<'a, M: Clone + 'a>(
+    pub(super) fn option<'a, M: Clone + 'a>(
         self,
-        name: &'a str,
+        name: impl IntoFragment<'a>,
         chosen: bool,
         message: M,
         picture: Option<Element<'a, M>>,

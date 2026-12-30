@@ -97,8 +97,14 @@ typing is corrected with only what was learned before it.
 
 ## In other programs
 
-A Windows keyboard uses the same profile while you type anywhere. It is new and only tried in tests. How to add it,
-what it does and its limits: [drivers/windows](drivers/windows/README.md).
+A Windows keyboard uses the same profile while you type anywhere. It is new and only tried in tests.
+
+    .\install.cmd on
+    .\install.cmd off
+
+What it does and its limits: [drivers/windows](drivers/windows/README.md).
+
+Press the gear at the top for the options, and **Try it** there to see what it does with a word, and why.
 
 It also suggests spelling in the languages you added to Windows, or from Hunspell files you add yourself.
 
@@ -107,9 +113,13 @@ It also suggests spelling in the languages you added to Windows, or from Hunspel
 There is a High Contrast theme, light and dark, and three letter sizes. Still missing: screen readers cannot read the
 app, Tab does not reach its buttons, and the Arabic layout is not mirrored.
 
+## The science
+
+The research behind it, and what is not known yet: [docs/science](docs/science/README.md).
+
 ## Languages
 
-The app is in English and Arabic; it follows Windows until you pick one. The words are in `i18n/`, one file for
+The app is in English, Arabic, German, Spanish, French, Italian, Portuguese (Brazil) and Turkish; it follows Windows until you pick one. The words are in `i18n/`, one file for
 each language. A language shows up in the app when its file has every text. Machine-written translations, not yet
 checked by fluent readers: corrections are welcome.
 

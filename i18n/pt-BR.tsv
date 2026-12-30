@@ -6,14 +6,216 @@
 @id	readme.full_guide	O guia completo está em inglês
 @id	howto.title	Como usar o LexiDrift
 @id	howto.sample	As imagens mostram digitação inventada.
-@id	howto.app_languages	Por enquanto, o aplicativo está em inglês e árabe.
+@id	howto.app_languages	O aplicativo ainda não está neste idioma.
 @id	howto.round	Faça uma rodada
-@id	howto.round_text	Escolha seu teclado e aperte **Start** (começar). Digite o que você vê ou ouve e aperte Enter depois de cada linha.
+@id	howto.round_text	Escolha seu teclado e aperte **Começar**. Digite o que você vê ou ouve e aperte Enter depois de cada linha.
 @id	howto.mistakes	Veja seus erros
-@id	howto.mistakes_text	Abra **My mistake map** (mapa de erros). Quanto mais vermelha a tecla, mais você erra nela. Depois de algumas rodadas, **What I can fix now** (o que já corrige) começa a encher.
+@id	howto.mistakes_text	Abra **Meu mapa de erros**. Quanto mais vermelha a tecla, mais você erra nela. Depois de algumas rodadas, **O que já consigo corrigir** começa a encher.
 @id	howto.look	Deixe fácil de ler
-@id	howto.look_text	Escolha o idioma e as cores no alto. **High Contrast** (alto contraste) existe em claro e escuro.
+@id	howto.look_text	Escolha o idioma e as cores no alto. **Alto contraste** existe em claro e escuro.
 @id	howto.keyboard	Corrija em outros programas
-@id	howto.keyboard_install	Esta parte é nova e só foi experimentada em testes. Execute `drivers\\windows\\install.cmd`, aperte Windows + Espaço e escolha LexiDrift. **Fix my typing in other programs** define o que ele faz.
+@id	howto.keyboard_install	Esta parte é nova e só foi experimentada em testes. Execute `install.cmd on`, aperte Windows + Espaço e escolha LexiDrift. **Corrigir em outros programas** define o que ele faz.
 @id	howto.keyboard_use	Espaço corrige uma palavra que você erra muito. Backspace logo depois traz sua palavra de volta. Tab aceita uma sugestão.
 @id	howto.private	Tudo fica no seu computador. Os campos de senha não são tocados.
+@id	common.both	{first}, {second}
+@id	common.home	Início
+@id	common.map_button	Meu mapa de erros (M)
+@id	common.correct_keys	Teclas certas por segundo: {rate}
+@plural	{n} line|{n} lines	{n} linha|{n} linhas
+@id	home.start	Começar
+@id	home.or_enter	ou aperte Enter
+@id	home.saved_here	Salvo só neste computador: {folder}
+@id	home.no_rounds	Ainda não há rodadas com este teclado. Uma rodada leva cerca de um minuto.
+@id	home.counts	Rodadas: {rounds}   Linhas: {lines}
+@id	home.right	Certo de primeira: mediana {median}, média {average}, variação {spread}
+@id	home.gaps	Tempo entre teclas: mediana {median} ms, média {average} ms, variação {spread}
+@id	home.keyboard	Teclado
+@id	home.text	Texto
+@id	home.how	Como
+@id	home.voice	Voz
+@id	home.letters	Letras
+@id	home.theme	Tema
+@id	home.color	Cor
+@id	home.language	Idioma
+@id	home.paste	Colar meu texto
+@id	home.same_as_windows	Igual ao Windows
+@id	source.mix	Variado
+@id	source.paragraph	Parágrafo
+@id	source.words	Palavras
+@id	source.letters	Letras aleatórias
+@id	source.book	Meu texto
+@id	cue.see	Ver
+@id	cue.hear	Ouvir
+@id	cue.both	Ambos
+@id	speed.slow	Lenta
+@id	speed.normal	Normal
+@id	speed.fast	Rápida
+@id	size.medium	Médias
+@id	size.large	Grandes
+@id	size.huge	Enormes
+@id	mode.light	Claro
+@id	mode.dark	Escuro
+@id	color.coral	Coral
+@id	color.contrast	Alto contraste
+@id	color.cream	Creme
+@id	color.purple	Roxo
+@id	color.red	Vermelho
+@id	color.green	Verde
+@id	color.yellow	Amarelo
+@id	color.blue	Azul
+@id	color.gray	Cinza
+@id	typing.line	Linha {line} de {lines}
+@id	typing.paused	Em pausa
+@id	typing.listen	Ouça e depois digite
+@id	typing.hint_paused	Enter: recomeçar esta linha     Esc: parar
+@id	typing.hint_spoken	Enter: próxima linha     Tab: ouvir de novo     Esc: parar
+@id	typing.hint_shown	Enter: próxima linha     Esc: parar
+@id	results.done	Rodada concluída!
+@id	results.total	É a rodada {round} no total.
+@id	results.right	{right} certo de primeira
+@id	results.mistakes	Erros: {mistakes}   Corrigidos por você: {fixed}
+@id	results.speed	Velocidade: {speed} palavras por minuto
+@id	results.next	Próxima rodada
+@id	results.keys	Enter ou Esc
+@id	results.no_mistakes	Nenhum erro.
+@id	results.fixed_it	{mistake} - você corrigiu
+@id	map.title	Meu mapa de erros
+@id	map.all_time	Todo o tempo
+@id	map.last_session	Última sessão
+@id	map.empty	Ainda não há nada para {keyboard}. Faça uma rodada e volte.
+@id	map.legend	Tecla mais vermelha: mais erros nela. Linha vermelha: da tecla que você queria até o ponto na tecla que você costuma apertar.
+@id	map.not_medical	São padrões de digitação, não um resultado médico.
+@id	map.counts	Linhas: {lines}   Sessões: {sessions}
+@id	map.right	Certo de primeira, por sessão: mediana {median}, média {average}, variação {spread}
+@id	map.words	Palavras
+@id	map.letters	Letras
+@id	map.depends	Do que depende
+@id	map.slow	Letras que deixam você mais lento
+@id	map.sessions	Sessões
+@id	map.no_words	Ainda não há palavras digitadas errado.
+@id	map.no_letters	Ainda não há erros de letras.
+@id	map.no_slow	Nenhuma se destaca ainda.
+@id	map.keeps_happening	{count} de {tries}, continua acontecendo
+@id	map.seen_so_far	{count} de {tries}, visto até agora
+@id	map.with_clues	{times} ({clues})
+@id	map.same_place	Tecla {pressed} em vez de {right} em mais de um teclado: parece ser o lugar, não a letra.
+@id	map.slow_letter	Antes de "{letter}": {time} ms, {times} vezes sua pausa normal
+@id	map.session	{when}: {lines}, {right} certo de primeira
+@id	map.session_gap	{when}: {lines}, {right} certo de primeira, {time} ms entre teclas
+@id	mistake.space	um espaço
+@id	mistake.swapped	Em "{word}": {typed} em vez de {expected} (trocadas)
+@id	mistake.wrong	Em "{word}": {typed} em vez de {expected}
+@id	mistake.wrong_at	Em "{word}": {typed} em vez de {expected} ({place})
+@id	mistake.capital	Em "{word}": {typed} em vez de {expected} (maiúscula)
+@id	mistake.missed	Em "{word}": faltou {expected}
+@id	mistake.extra	Em "{word}": sobrou {typed}
+@id	mistake.doubled	Em "{word}": {typed} digitado duas vezes
+@id	mistake.skipped_word	Pulou a palavra {expected}
+@plural	{n} key|{n} keys	{n} tecla|{n} teclas
+@id	place.left	{keys} à esquerda
+@id	place.right	{keys} à direita
+@id	place.up	{keys} acima
+@id	place.down	{keys} abaixo
+@id	place.same_key	mesma tecla
+@id	pattern.typed	{typed} em vez de {expected}
+@id	pattern.capital	Maiúscula errada em {expected}
+@id	pattern.missed	Faltou {expected}
+@id	pattern.extra	Sobrou {typed}
+@id	pattern.doubled	{typed} digitado duas vezes
+@id	pattern.skipped	Pulou {expected}
+@id	clue.next_key	as teclas ficam lado a lado
+@id	clue.mirror_finger	mesmo dedo, outra mão
+@id	clue.looks_alike	as letras são parecidas
+@id	clue.sounds_alike	as letras têm som parecido
+@id	depends.not_enough	{about}: {first} ou {second}? Ainda falta digitar mais.
+@id	depends.no_difference	{about}: sem diferença clara entre {first} e {second} ({first_rate} e {second_rate} erros a cada 100 letras).
+@id	depends.more	{about}: mais com {first} do que com {second} ({first_rate} e {second_rate} erros a cada 100 letras).
+@id	depends.fewer	{about}: menos com {first} do que com {second} ({first_rate} e {second_rate} erros a cada 100 letras).
+@id	about.all_mistakes	Todos os erros
+@id	about.wrong_letters	Letras erradas
+@id	about.missed_letters	Letras que faltaram
+@id	about.place_in_word	Lugar na palavra
+@id	about.side	Lado do teclado
+@id	side.hearing	ouvir
+@id	side.seeing	ver
+@id	side.random_letters	letras aleatórias
+@id	side.real_words	palavras reais
+@id	side.first_letter	primeira letra
+@id	side.middle_letters	letras do meio
+@id	side.last_letter	última letra
+@id	side.left_hand	mão esquerda
+@id	side.right_hand	mão direita
+@id	notice.cannot_save	Não é possível salvar nada. {details}
+@id	notice.settings_unread	Não consegui ler suas configurações, então usei as normais. {details}
+@id	notice.session_unread	Não consegui ler uma sessão. {details}
+@id	notice.no_voice	Não há voz, então só as rodadas de leitura vão funcionar. {details}
+@id	notice.no_voice_for	O Windows não tem voz para {keyboard}. Escolha "Ver" por enquanto.
+@id	notice.voice_failed	A voz teve um problema. {details}
+@id	notice.settings_unsaved	Suas configurações não foram salvas. {details}
+@id	notice.map_unsaved	O arquivo do mapa não foi salvo. {details}
+@id	notice.line_unsaved	Esta linha não foi salva. {details}
+@id	notice.no_folder	A pasta de dados não pode ser usada.
+@id	notice.no_text	Não achei texto de {keyboard} para colar. Copie algum texto primeiro.
+@id	notice.text_ready	Seu texto está pronto: {lines}.
+@id	notice.text_unsaved	Seu texto não foi salvo. {details}
+@id	notice.text_unread	Não é possível ler seu texto. {details}
+@id	notice.copy_first	Copie um texto e aperte "Colar meu texto".
+@id	notice.text_empty	Seu texto está vazio.
+@id	fixes.title	O que já consigo corrigir
+@id	fixes.word	{typed} vira {word}
+@id	fixes.letters	Em qualquer palavra: {mistake}, quando só uma palavra real serve
+@id	fixes.none	Nada ainda. Um erro precisa voltar algumas vezes, em mais de uma rodada.
+@id	fixes.real_word	{typed} por {word}: as duas são palavras reais, então não mexo
+@id	fixes.no_list	O Windows não tem lista de palavras para este idioma, então não mudo nada.
+@id	fixes.learning	Ainda aprendendo: {count}
+@id	fixes.test	Teste com texto que eu não tinha visto: {fixed} de {mistakes} palavras erradas corrigidas
+@id	fixes.spoiled	Palavras que pioraram no teste: {count}
+@id	notice.profile_unsaved	Suas correções não foram salvas. {details}
+@id	home.system_keyboard	Corrigir em outros programas
+@id	keyboard.title	Digitar em outros programas
+@id	keyboard.about	Isto é para o teclado LexiDrift. Depois de instalado, aperte Windows + Espaço para escolhê-lo.
+@id	keyboard.mode	O que ele faz
+@id	keyboard.off	Desligado
+@id	keyboard.off_about	Só digita.
+@id	keyboard.learning	Aprender
+@id	keyboard.learning_about	Não muda nada. Aprende com as palavras que você corrige.
+@id	keyboard.suggest	Sugerir
+@id	keyboard.suggest_about	Mostra a grafia certa embaixo de uma palavra que parece errada. Aperte Tab para aceitar.
+@id	keyboard.assistive	Ajudar
+@id	keyboard.assistive_about	Corrige uma palavra quando você aperta Espaço. Aperte Backspace logo depois para desfazer.
+@id	keyboard.both	Ambos
+@id	keyboard.both_about	Ajudar e Aprender juntos.
+@id	keyboard.off_in	Sempre desligado nestes programas
+@id	keyboard.program	Programa, como code.exe
+@id	keyboard.add	Adicionar
+@id	keyboard.remove	Remover
+@id	keyboard.privacy	O que ele guarda
+@id	keyboard.privacy_typing	O que você digita nunca é salvo nem enviado. Os campos de senha não são tocados.
+@id	keyboard.privacy_words	Aprender e Ambos salvam só os pares de palavras que você corrigiu, como "teh" e "the", neste computador.
+@id	keyboard.spelling_more	Usa as listas de palavras dos idiomas que você adicionou ao Windows. Para outros, coloque arquivos Hunspell como fa.aff e fa.dic na pasta "dictionaries", ao lado das suas rodadas.
+@id	home.automatic	Automático: {language}
+@id	options.title	Opções
+@id	options.tray	Ícone perto do relógio
+@id	options.tray_about	Troque de modo em qualquer programa. Ao fechar a janela, o LexiDrift continua rodando ali.
+@id	tray.open	Abrir o LexiDrift
+@id	tray.quit	Sair
+@id	notice.no_tray	Não foi possível mostrar o ícone perto do relógio. {details}
+@id	pad.title	Testar
+@id	pad.about	Digite aqui para ver o que o teclado faria. Nada aqui é salvo.
+@id	pad.hint	Digite uma palavra e aperte Espaço
+@id	pad.offer	{word}: aperte Tab para aceitar
+@id	pad.why	O que ele fez
+@id	pad.fixed	Corrigida
+@id	pad.offered	Sugerida
+@id	pad.taken	Você aceitou
+@id	pad.undone	Você desfez
+@id	pad.left	Sem mudança
+@id	pad.noticed	Aprenderia isto
+@id	pad.own_mistake	Um dos seus erros
+@id	pad.letter_habit	Um dos seus hábitos com letras
+@id	pad.word_list	Palpite da lista de palavras
+@id	pad.real_word	Uma palavra real
+@id	pad.nothing_fits	Nenhuma correção encontrada
+@id	pad.no_list	Não há lista de palavras para este idioma, então nada é corrigido.
+@id	pad.copy	Copiar
+@id	pad.clear	Limpar

@@ -45,7 +45,7 @@ fn folder(name: &str, mode: KeyboardMode) -> PathBuf {
     };
     let profile = serde_json::to_string(&Profile::new(vec![keyboard])).unwrap();
     std::fs::write(dir.join("profile.json"), profile).unwrap();
-    choose(&dir, &KeyboardSettings { mode, spelling: false, off_in: vec![] });
+    choose(&dir, &KeyboardSettings { mode, suggest: false, off_in: vec![] });
     dir
 }
 
@@ -217,18 +217,21 @@ fn both_fixes_and_notices() {
 
 #[test]
 fn suggest_waits_for_tab() {
-    each_box("suggest", KeyboardMode::Suggest, |typist| {
+    for (i, (class, style)) in BOXES.into_iter().enumerate() {
+        let dir = folder(&format!("suggest{i}"), KeyboardMode::Learning);
+        choose(&dir, &KeyboardSettings { mode: KeyboardMode::Learning, ..KeyboardSettings::default() });
+        let typist = Typist::new(class, style, dir);
         assert_eq!(typist.types("teh "), "teh ");
         assert_eq!(typist.types(">"), "the ");
         assert_eq!(typist.types("<"), "teh ", "Backspace brings it back here too");
         assert_eq!(typist.types("becuse a>"), "teh becuse a", "typing on is a no");
-    });
+    }
 }
 
 /// `recieve` is not in the profile, so it is only offered, also in the mode that fixes.
 #[test]
 fn spelling_waits_for_tab_in_every_mode() {
-    for (i, mode) in [KeyboardMode::Suggest, KeyboardMode::Assistive].into_iter().enumerate() {
+    for (i, mode) in [KeyboardMode::Learning, KeyboardMode::Assistive].into_iter().enumerate() {
         let dir = folder(&format!("spelling{i}"), mode);
         choose(&dir, &KeyboardSettings { mode, ..KeyboardSettings::default() });
         let typist = Typist::new("RICHEDIT50W", ES_MULTILINE, dir);
@@ -244,11 +247,11 @@ fn off_and_skipped_programs_only_type() {
     let typist = Typist::new("Edit", 0, dir.clone());
     assert_eq!(typist.types("teh "), "teh ");
     let this = std::env::current_exe().unwrap().file_name().unwrap().to_string_lossy().to_lowercase();
-    choose(&dir, &KeyboardSettings { mode: KeyboardMode::Both, spelling: true, off_in: vec![this] });
+    choose(&dir, &KeyboardSettings { mode: KeyboardMode::Both, suggest: true, off_in: vec![this] });
     assert_eq!(typist.types("teh cta <<<at "), "teh teh cat ");
     assert_eq!(typist.noticed(), []);
     // A change in the app counts at once.
-    choose(&dir, &KeyboardSettings { mode: KeyboardMode::Assistive, spelling: true, off_in: vec![] });
+    choose(&dir, &KeyboardSettings { mode: KeyboardMode::Assistive, suggest: true, off_in: vec![] });
     assert_eq!(typist.types("teh "), "teh teh cat the ");
 }
 

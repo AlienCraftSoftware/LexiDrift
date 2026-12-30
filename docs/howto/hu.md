@@ -27,7 +27,7 @@
 
 # A LexiDrift használata
 
-Maga az alkalmazás egyelőre angolul és arabul érhető el. A képeken kitalált gépelés látható.
+Maga az alkalmazás még nem érhető el ezen a nyelven. A képeken kitalált gépelés látható.
 
 ## 1. Csinálj egy kört
 
@@ -49,7 +49,7 @@ A nyelvet és a színeket felül választhatod ki. A **High Contrast** (nagy kon
 
 ## 4. Javítás más programokban
 
-Ez a rész új, és csak tesztekben próbáltuk ki. Futtasd: `drivers\windows\install.cmd`, majd nyomd meg a Windows + szóköz billentyűket, és válaszd a LexiDriftet. A **Fix my typing in other programs** alatt állítod be, mit tegyen.
+Ez a rész új, és csak tesztekben próbáltuk ki. Futtasd: `install.cmd on`, majd nyomd meg a Windows + szóköz billentyűket, és válaszd a LexiDriftet. A **Fix my typing in other programs** alatt állítod be, mit tegyen.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Javítás más programokban"></p>
 

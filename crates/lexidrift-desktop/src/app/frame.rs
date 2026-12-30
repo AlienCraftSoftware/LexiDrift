@@ -45,9 +45,26 @@ impl App {
             Frame::Resize(side) => window.and_then(move |id| window::drag_resize(id, side)),
             Frame::Minimize => window.and_then(|id| window::minimize(id, true)),
             Frame::Maximize => window.and_then(window::toggle_maximize),
+            Frame::Close if self.tray.is_some() => {
+                if matches!(self.screen, Screen::Typing(_)) {
+                    self.finish_round();
+                }
+                window.and_then(|id| window::set_mode(id, window::Mode::Hidden))
+            }
             Frame::Close => window.and_then(window::close),
             Frame::Resized | Frame::Filled(_) => Task::none(),
         }
+    }
+
+    /// Brings the window back, also when it was hidden or minimized.
+    pub(super) fn show_window() -> Task<Message> {
+        window::latest().and_then(|id| {
+            Task::batch([
+                window::set_mode(id, window::Mode::Windowed),
+                window::minimize(id, false),
+                window::gain_focus(id),
+            ])
+        })
     }
 
     /// Opens a menu, or closes it when it is open already.
@@ -61,6 +78,9 @@ impl App {
     }
 
     pub(super) fn frame_events() -> Subscription<Message> {
-        window::resize_events().map(|_| Message::Frame(Frame::Resized))
+        Subscription::batch([
+            window::resize_events().map(|_| Message::Frame(Frame::Resized)),
+            window::close_requests().map(|_| Message::Frame(Frame::Close)),
+        ])
     }
 }
