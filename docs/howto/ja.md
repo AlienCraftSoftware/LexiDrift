@@ -35,6 +35,14 @@
 
 <p align="center"><img src="images/home.png" width="600" alt="練習する"></p>
 
+1 回終わると、3 つのメーターが結果を示します。比べるのは自分の以前の回だけです。**See the report** は間違いをすべて示し、**All reports** は前の回を開きます。
+
+<p align="center"><img src="images/gauges.png" width="600" alt="練習する"></p>
+
+<p align="center"><img src="images/report.png" width="600" alt="Report"></p>
+
+**Save as PDF** は、保存や印刷ができるレポートを作ります。グラフと数字の説明が付きます。入力した言葉が載るので、見せる相手を選んでください。
+
 ## 2. ミスを見る
 
 **My mistake map**（ミスの地図）を開きます。赤いキーほどミスが多いキーです。何回か練習すると、**What I can fix now**（今直せるもの）が増えていきます。
@@ -47,11 +55,17 @@
 
 <p align="center"><img src="images/contrast.png" width="600" alt="読みやすくする"></p>
 
+ウィンドウを閉じても、LexiDrift は時計の横で動き続けます。終了するには、そのアイコンを右クリックして **Quit LexiDrift** を選びます。
+
 ## 4. ほかのプログラムでも直す
 
-この部分は新しく、テストでしか試していません。`install.cmd on` を実行し、Windows + Space を押して LexiDrift を選びます。動作は **Fix my typing in other programs** で決めます。
+この部分は新しく、テストでしか試していません。`install.cmd on` を実行し、Windows + Space を押して LexiDrift を選びます。上の歯車でオプションが開きます。
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="ほかのプログラムでも直す"></p>
+
+オプションの **Try it** を押して単語を入力すると、何をするか、なぜそうするかが見えます。
+
+<p align="center"><img src="images/pad.png" width="600" alt="Try it"></p>
 
 Space でよく間違える単語を直します。直後の Backspace で元の単語に戻ります。Tab で提案を受け入れます。
 

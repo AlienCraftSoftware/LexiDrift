@@ -28,3 +28,4 @@ windows = { version = "0.62", features = [
 
 [dev-dependencies]
 iced_test = "0.14"
+png = "0.18"

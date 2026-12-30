@@ -35,6 +35,14 @@ Kies je toetsenbord en druk op **Start**. Typ wat je ziet of hoort en druk na el
 
 <p align="center"><img src="images/home.png" width="600" alt="Doe een ronde"></p>
 
+Na een ronde tonen drie meters hoe het ging, alleen vergeleken met je eigen eerdere rondes. **See the report** toont elke fout. **All reports** opent oudere rondes.
+
+<p align="center"><img src="images/gauges.png" width="600" alt="Doe een ronde"></p>
+
+<p align="center"><img src="images/report.png" width="600" alt="Report"></p>
+
+**Save as PDF** maakt een rapport om te bewaren of af te drukken, met grafieken en uitleg bij de getallen. Er staan woorden in die je hebt getypt, dus kies wie het ziet.
+
 ## 2. Bekijk je fouten
 
 Open **My mistake map** (foutenkaart). Hoe roder een toets, hoe vaker je die mist. Na een paar rondes begint **What I can fix now** (wat al verbeterd wordt) zich te vullen.
@@ -47,11 +55,17 @@ Kies bovenaan de taal en de kleuren. **High Contrast** (hoog contrast) is er lic
 
 <p align="center"><img src="images/contrast.png" width="600" alt="Maak het goed leesbaar"></p>
 
+Als je het venster sluit, blijft LexiDrift bij de klok draaien. Klik daar met rechts op het pictogram en kies **Quit LexiDrift** om het te stoppen.
+
 ## 4. Verbeter je typwerk in andere programma’s
 
-Dit deel is nieuw en alleen in tests geprobeerd. Start `install.cmd on`, druk op Windows + spatie en kies LexiDrift. Met **Fix my typing in other programs** kies je wat het doet.
+Dit deel is nieuw en alleen in tests geprobeerd. Start `install.cmd on`, druk op Windows + spatie en kies LexiDrift. Het tandwiel bovenaan opent de opties.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Verbeter je typwerk in andere programma’s"></p>
+
+Druk in de opties op **Try it**, typ een woord en zie wat het doet, en waarom.
+
+<p align="center"><img src="images/pad.png" width="600" alt="Try it"></p>
 
 De spatiebalk verbetert een woord dat je vaak fout typt. Backspace direct daarna haalt je eigen woord terug. Tab neemt een voorstel over.
 

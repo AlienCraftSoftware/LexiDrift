@@ -35,6 +35,14 @@ Klavyenizi seçin ve **Başla** düğmesine basın. Gördüğünüzü veya duydu
 
 <p align="center"><img src="images/home.png" width="600" alt="Bir tur yapın"></p>
 
+Bir turdan sonra üç gösterge, yalnızca kendi önceki turlarınıza göre nasıl gittiğini gösterir. **Raporu gör** her hatayı listeler. **Tüm raporlar** eski turları açar.
+
+<p align="center"><img src="images/gauges.png" width="600" alt="Bir tur yapın"></p>
+
+<p align="center"><img src="images/report.png" width="600" alt="Rapor"></p>
+
+**PDF olarak kaydet**, saklamak ya da yazdırmak için grafikli ve sayıları açıklayan bir rapor hazırlar. Yazdığınız sözcükleri gösterir, bu yüzden kimin göreceğini siz seçin.
+
 ## 2. Hatalarınızı görün
 
 **Hata haritam** ekranını açın. Bir tuş ne kadar kırmızıysa onda o kadar sık hata yapıyorsunuz. Birkaç turdan sonra **Şimdi düzeltebildiklerim** dolmaya başlar.
@@ -47,11 +55,17 @@ Dili ve renkleri üstten seçin. **Yüksek karşıtlık** açık ve koyu olarak 
 
 <p align="center"><img src="images/contrast.png" width="600" alt="Okumayı kolaylaştırın"></p>
 
+Pencereyi kapattığınızda LexiDrift saatin yanında çalışmayı sürdürür. Kapatmak için oradaki simgesine sağ tıklayıp **LexiDrift'ten çık** seçin.
+
 ## 4. Diğer programlarda yazınızı düzeltin
 
-Bu bölüm yeni ve yalnızca testlerde denendi. `install.cmd on` dosyasını çalıştırın, sonra Windows + Boşluk’a basıp LexiDrift’i seçin. Ne yapacağını **Diğer programlarda yazımı düzelt** belirler.
+Bu bölüm yeni ve yalnızca testlerde denendi. `install.cmd on` dosyasını çalıştırın, sonra Windows + Boşluk’a basıp LexiDrift’i seçin. Üstteki dişli seçenekleri açar.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Diğer programlarda yazınızı düzeltin"></p>
+
+Seçeneklerde **Dene**’ye basın, bir sözcük yazın, ne yaptığını ve nedenini görün.
+
+<p align="center"><img src="images/pad.png" width="600" alt="Dene"></p>
 
 Boşluk, sık yanlış yazdığınız sözcüğü düzeltir. Hemen ardından Backspace sizin sözcüğünüzü geri getirir. Tab öneriyi kabul eder.
 

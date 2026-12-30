@@ -37,6 +37,14 @@
 
 <p align="center"><img src="images/home.png" width="600" alt="סבב תרגול"></p>
 
+אחרי סבב, שלושה מדים מראים איך הלך, בהשוואה רק לסבבים הקודמים שלך. **See the report** מציג כל טעות. **All reports** פותח סבבים ישנים יותר.
+
+<p align="center"><img src="images/gauges.png" width="600" alt="סבב תרגול"></p>
+
+<p align="center"><img src="images/report.png" width="600" alt="Report"></p>
+
+**Save as PDF** יוצר דוח לשמירה או להדפסה, עם תרשימים והסבר על המספרים. הוא מציג מילים שהקלדת, אז כדאי לבחור מי יראה אותו.
+
 ## 2. לראות את השגיאות
 
 פותחים את **My mistake map** (מפת השגיאות). ככל שמקש אדום יותר, כך טועים בו יותר. אחרי כמה סבבים **What I can fix now** (מה שכבר מתוקן) מתחיל להתמלא.
@@ -49,11 +57,17 @@
 
 <p align="center"><img src="images/contrast.png" width="600" alt="קריאה נוחה"></p>
 
+כשסוגרים את החלון, LexiDrift ממשיכה לפעול ליד השעון. כדי לסיים, לוחצים שם על הסמל בלחצן הימני ובוחרים **Quit LexiDrift**.
+
 ## 4. תיקון הקלדה בתוכנות אחרות
 
-החלק הזה חדש ונוסה רק בבדיקות. מריצים את `install.cmd on`, לוחצים Windows + רווח ובוחרים LexiDrift. ב-**Fix my typing in other programs** קובעים מה היא עושה.
+החלק הזה חדש ונוסה רק בבדיקות. מריצים את `install.cmd on`, לוחצים Windows + רווח ובוחרים LexiDrift. גלגל השיניים למעלה פותח את האפשרויות.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="תיקון הקלדה בתוכנות אחרות"></p>
+
+באפשרויות לוחצים על **Try it**, מקלידים מילה ורואים מה היא עושה, ולמה.
+
+<p align="center"><img src="images/pad.png" width="600" alt="Try it"></p>
 
 רווח מתקן מילה שטועים בה הרבה. Backspace מיד אחריו מחזיר את המילה המקורית. Tab מקבל הצעה.
 

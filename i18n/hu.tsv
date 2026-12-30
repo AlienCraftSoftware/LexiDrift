@@ -9,11 +9,15 @@
 @id	howto.app_languages	Maga az alkalmazás még nem érhető el ezen a nyelven.
 @id	howto.round	Csinálj egy kört
 @id	howto.round_text	Válaszd ki a billentyűzetedet, és nyomd meg a **Start** (indítás) gombot. Gépeld be, amit látsz vagy hallasz, és minden sor után nyomj Entert.
+@id	howto.report	Egy kör után három mutató jelzi, hogyan sikerült, csak a saját korábbi köreidhez képest. A **See the report** minden hibát felsorol. Az **All reports** a régebbi köröket nyitja meg.
+@id	howto.pdf	A **Save as PDF** megőrizhető vagy kinyomtatható jelentést készít, diagramokkal és a számok magyarázatával. Az általad gépelt szavak is látszanak benne, ezért döntsd el, ki láthatja.
 @id	howto.mistakes	Nézd meg a hibáidat
 @id	howto.mistakes_text	Nyisd meg a **My mistake map** (hibatérkép) képernyőt. Minél pirosabb egy billentyű, annál többször hibázol rajta. Néhány kör után a **What I can fix now** (amit már javít) rész kezd megtelni.
 @id	howto.look	Legyen könnyen olvasható
 @id	howto.look_text	A nyelvet és a színeket felül választhatod ki. A **High Contrast** (nagy kontraszt) világos és sötét változatban is van.
+@id	howto.close	Ha bezárod az ablakot, a LexiDrift tovább fut az óra mellett. A leállításához kattints ott az ikonjára jobb gombbal, és válaszd ezt: **Quit LexiDrift**.
 @id	howto.keyboard	Javítás más programokban
-@id	howto.keyboard_install	Ez a rész új, és csak tesztekben próbáltuk ki. Futtasd: `install.cmd on`, majd nyomd meg a Windows + szóköz billentyűket, és válaszd a LexiDriftet. A **Fix my typing in other programs** alatt állítod be, mit tegyen.
+@id	howto.keyboard_install	Ez a rész új, és csak tesztekben próbáltuk ki. Futtasd: `install.cmd on`, majd nyomd meg a Windows + szóköz billentyűket, és válaszd a LexiDriftet. A felső fogaskerék nyitja meg a beállításokat.
+@id	howto.try	A beállításokban nyomd meg a **Try it** gombot, írj be egy szót, és nézd meg, mit tesz és miért.
 @id	howto.keyboard_use	A szóköz kijavítja a szót, amelyet gyakran elrontasz. Az azonnal utána nyomott Backspace visszahozza a szavadat. A Tab elfogadja a javaslatot.
 @id	howto.private	Minden a saját gépeden marad. A jelszómezőkhöz nem nyúl.

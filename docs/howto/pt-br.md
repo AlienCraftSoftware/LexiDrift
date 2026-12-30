@@ -35,6 +35,14 @@ Escolha seu teclado e aperte **Começar**. Digite o que você vê ou ouve e aper
 
 <p align="center"><img src="images/home.png" width="600" alt="Faça uma rodada"></p>
 
+Depois de uma rodada, três medidores mostram como foi, comparada só com as suas rodadas anteriores. **Ver o relatório** lista cada erro. **Todos os relatórios** abre rodadas antigas.
+
+<p align="center"><img src="images/gauges.png" width="600" alt="Faça uma rodada"></p>
+
+<p align="center"><img src="images/report.png" width="600" alt="Relatório"></p>
+
+**Salvar como PDF** cria um relatório para guardar ou imprimir, com gráficos e uma explicação dos números. Ele mostra palavras que você digitou, então escolha quem vai ver.
+
 ## 2. Veja seus erros
 
 Abra **Meu mapa de erros**. Quanto mais vermelha a tecla, mais você erra nela. Depois de algumas rodadas, **O que já consigo corrigir** começa a encher.
@@ -47,11 +55,17 @@ Escolha o idioma e as cores no alto. **Alto contraste** existe em claro e escuro
 
 <p align="center"><img src="images/contrast.png" width="600" alt="Deixe fácil de ler"></p>
 
+Ao fechar a janela, o LexiDrift continua rodando perto do relógio. Para encerrar, clique com o botão direito no ícone e escolha **Sair do LexiDrift**.
+
 ## 4. Corrija em outros programas
 
-Esta parte é nova e só foi experimentada em testes. Execute `install.cmd on`, aperte Windows + Espaço e escolha LexiDrift. **Corrigir em outros programas** define o que ele faz.
+Esta parte é nova e só foi experimentada em testes. Execute `install.cmd on`, aperte Windows + Espaço e escolha LexiDrift. A engrenagem no topo abre as opções.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Corrija em outros programas"></p>
+
+Aperte **Testar** nas opções para digitar uma palavra e ver o que ele faz, e por quê.
+
+<p align="center"><img src="images/pad.png" width="600" alt="Testar"></p>
 
 Espaço corrige uma palavra que você erra muito. Backspace logo depois traz sua palavra de volta. Tab aceita uma sugestão.
 

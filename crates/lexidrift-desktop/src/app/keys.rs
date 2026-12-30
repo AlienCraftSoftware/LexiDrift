@@ -26,8 +26,11 @@ impl App {
         let Screen::Typing(round) = &mut self.screen else {
             // These screens have a box to type in, so there only Escape means something.
             let has_box = matches!(self.screen, Screen::Keyboard(_) | Screen::Pad(_));
+            let back = if let Screen::Report(report) = &self.screen { Some(report.back()) } else { None };
             if escape && matches!(self.screen, Screen::Pad(_)) {
                 self.open_keyboard();
+            } else if let Some(back) = back.filter(|_| escape) {
+                self.show(back);
             } else if escape {
                 self.screen = Screen::Home;
             } else if has_box {

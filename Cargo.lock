@@ -2194,6 +2194,7 @@ dependencies = [
  "lexidrift-core",
  "lexidrift-i18n",
  "lexidrift-words",
+ "png",
  "serde",
  "serde_json",
  "tray-icon",

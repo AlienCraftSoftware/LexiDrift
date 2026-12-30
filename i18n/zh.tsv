@@ -9,11 +9,15 @@
 @id	howto.app_languages	应用本身还没有这种语言。
 @id	howto.round	做一轮练习
 @id	howto.round_text	选择你的键盘，按 **Start**（开始）。输入你看到或听到的内容，每行结束后按 Enter。
+@id	howto.report	一轮结束后，三个仪表显示结果，只与你自己以前的轮次比较。**See the report** 列出每个错误，**All reports** 打开以前的轮次。
+@id	howto.pdf	**Save as PDF** 会生成可保存或打印的报告，带有图表和数字说明。报告里有你输入过的词，请自己决定给谁看。
 @id	howto.mistakes	查看你的错误
 @id	howto.mistakes_text	打开 **My mistake map**（错误地图）。键越红，说明你越常按错。练几轮之后，**What I can fix now**（现在能更正的）会逐渐变多。
 @id	howto.look	让阅读更轻松
 @id	howto.look_text	在顶部选择语言和颜色。**High Contrast**（高对比度）有浅色和深色两种。
+@id	howto.close	关闭窗口后，LexiDrift 会继续在时钟旁运行。要彻底退出，请右键点击那里的图标，选择 **Quit LexiDrift**。
 @id	howto.keyboard	在其他程序中更正输入
-@id	howto.keyboard_install	这部分是新的，只在测试中试过。运行 `install.cmd on`，然后按 Windows + 空格，选择 LexiDrift。在 **Fix my typing in other programs** 中设置它做什么。
+@id	howto.keyboard_install	这部分是新的，只在测试中试过。运行 `install.cmd on`，然后按 Windows + 空格，选择 LexiDrift。顶部的齿轮打开选项。
+@id	howto.try	在选项中按 **Try it**，输入一个词，看看它做什么，以及为什么。
 @id	howto.keyboard_use	空格会更正你常打错的词。紧接着按 Backspace 可以恢复你原来的词。Tab 接受建议。
 @id	howto.private	一切都留在你的电脑上。不会碰密码框。

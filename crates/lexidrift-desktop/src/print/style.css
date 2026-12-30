@@ -1,0 +1,41 @@
+@page { size: A4; margin: 16mm 15mm 18mm; @bottom-center { content: counter(page) " / " counter(pages); font: 9pt Verdana } }
+* { box-sizing: border-box; print-color-adjust: exact }
+body { margin: 0 auto; max-width: 180mm; background: #fff; color: var(--ink); font: 11pt/1.55 Verdana, "Segoe UI", sans-serif }
+h1 { font-size: 20pt; line-height: 1.25; margin: 0 0 4pt }
+h2 { font-size: 15pt; margin: 20pt 0 6pt }
+h3 { font-size: 12pt; margin: 14pt 0 4pt }
+h4 { font-size: 10.5pt; margin: 8pt 0 2pt }
+h1, h2, h3, h4 { break-after: avoid }
+p { margin: 0 0 5pt; white-space: pre-wrap; orphans: 3; widows: 3 }
+header { display: flex; gap: 14pt; align-items: center; margin-bottom: 14pt }
+header img { width: 48pt; height: 48pt }
+header p { margin: 0 }
+svg { display: block; direction: ltr; font-family: Verdana, "Segoe UI", sans-serif }
+svg text { unicode-bidi: plaintext }
+svg.star { display: inline; width: 11pt; height: 11pt; vertical-align: -1.5pt }
+figure { margin: 0 }
+figcaption { font-size: 10pt }
+.gauges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10pt; margin-bottom: 10pt }
+.card { background: var(--card); border: 1pt solid var(--line); border-radius: 8pt; padding: 10pt 8pt; text-align: center; break-inside: avoid }
+.card > svg { width: 100% }
+.card strong { font-weight: normal }
+.note { font-size: 9.5pt; margin: 2pt 0 }
+.legend { break-after: avoid }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt }
+.two h3 { margin-top: 2pt; font-size: 10.5pt; font-weight: normal }
+.two svg, .keyboard { width: 100% }
+.keyboard { margin: 8pt 0; break-inside: avoid }
+.kind, .bar, .two figure, tr { break-inside: avoid }
+.bar { font-size: 9.5pt; line-height: 1.35; margin-bottom: 6pt }
+.bar div { height: 7pt; background: var(--accent); border-start-end-radius: 3pt; border-end-end-radius: 3pt; margin: 2pt 0 }
+ul { margin: 0 0 8pt; padding-inline-start: 16pt }
+li { break-inside: avoid; margin-bottom: 2pt }
+.good::marker { content: "✓ "; color: var(--good) }
+.bad::marker { content: "✗ "; color: var(--bad) }
+table { width: 100%; border-collapse: collapse; font-size: 9.5pt }
+th, td { text-align: start; padding: 4pt 6pt; border-bottom: .75pt solid var(--line); vertical-align: top }
+td:first-child { white-space: nowrap }
+.appendix { font-size: 10pt; line-height: 1.5 }
+.appendix p { margin-bottom: 4pt }
+.papers { break-inside: avoid }
+.appendix a { color: var(--ink) }

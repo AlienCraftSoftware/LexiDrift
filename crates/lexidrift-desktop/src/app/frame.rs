@@ -51,7 +51,7 @@ impl App {
                 }
                 window.and_then(|id| window::set_mode(id, window::Mode::Hidden))
             }
-            Frame::Close => window.and_then(window::close),
+            Frame::Close => self.quit(),
             Frame::Resized | Frame::Filled(_) => Task::none(),
         }
     }

@@ -9,11 +9,15 @@
 @id	howto.app_languages	Itse sovellus ei ole vielä tällä kielellä.
 @id	howto.round	Tee kierros
 @id	howto.round_text	Valitse näppäimistösi ja paina **Start** (aloita). Kirjoita, mitä näet tai kuulet, ja paina Enter jokaisen rivin jälkeen.
+@id	howto.report	Kierroksen jälkeen kolme mittaria näyttää, miten se sujui, verrattuna vain omiin aiempiin kierroksiisi. **See the report** luettelee jokaisen virheen. **All reports** avaa vanhemmat kierrokset.
+@id	howto.pdf	**Save as PDF** tekee raportin talteen tai tulostettavaksi, kaavioineen ja lukujen selityksineen. Siinä näkyy kirjoittamiasi sanoja, joten valitse, kuka sen näkee.
 @id	howto.mistakes	Katso virheesi
 @id	howto.mistakes_text	Avaa **My mistake map** (virhekartta). Mitä punaisempi näppäin, sitä useammin se menee väärin. Muutaman kierroksen jälkeen **What I can fix now** (mitä jo korjataan) alkaa täyttyä.
 @id	howto.look	Tee lukemisesta helppoa
 @id	howto.look_text	Valitse kieli ja värit ylhäältä. **High Contrast** (suuri kontrasti) on vaaleana ja tummana.
+@id	howto.close	Kun suljet ikkunan, LexiDrift jää käyntiin kellon viereen. Lopeta se napsauttamalla sen kuvaketta hiiren oikealla ja valitsemalla **Quit LexiDrift**.
 @id	howto.keyboard	Korjaa kirjoitustasi muissa ohjelmissa
-@id	howto.keyboard_install	Tämä osa on uusi ja kokeiltu vain testeissä. Suorita `install.cmd on`, paina Windows + välilyönti ja valitse LexiDrift. **Fix my typing in other programs** määrää, mitä se tekee.
+@id	howto.keyboard_install	Tämä osa on uusi ja kokeiltu vain testeissä. Suorita `install.cmd on`, paina Windows + välilyönti ja valitse LexiDrift. Yläreunan ratas avaa asetukset.
+@id	howto.try	Paina asetuksissa **Try it**, kirjoita sana ja katso, mitä se tekee ja miksi.
 @id	howto.keyboard_use	Välilyönti korjaa sanan, jonka kirjoitat usein väärin. Askelpalautin heti sen jälkeen palauttaa sanasi. Tab hyväksyy ehdotuksen.
 @id	howto.private	Kaikki pysyy omalla tietokoneellasi. Salasanakenttiin ei kosketa.

@@ -35,6 +35,14 @@ Choisissez votre clavier et appuyez sur **Commencer**. Tapez ce que vous voyez o
 
 <p align="center"><img src="images/home.png" width="600" alt="Faire une série"></p>
 
+Après une série, trois jauges montrent le résultat, comparé seulement à vos propres séries passées. **Voir le rapport** liste chaque erreur. **Tous les rapports** ouvre les séries plus anciennes.
+
+<p align="center"><img src="images/gauges.png" width="600" alt="Faire une série"></p>
+
+<p align="center"><img src="images/report.png" width="600" alt="Rapport"></p>
+
+**Enregistrer en PDF** crée un rapport à garder ou à imprimer, avec des graphiques et une explication des chiffres. Il montre des mots que vous avez tapés : choisissez qui le voit.
+
 ## 2. Voir vos erreurs
 
 Ouvrez **Ma carte des erreurs**. Plus une touche est rouge, plus vous la ratez. Après quelques séries, **Ce que je sais déjà corriger** commence à se remplir.
@@ -47,11 +55,17 @@ Choisissez la langue et les couleurs en haut. **Contraste élevé** existe en cl
 
 <p align="center"><img src="images/contrast.png" width="600" alt="Rendre la lecture facile"></p>
 
+Si vous fermez la fenêtre, LexiDrift continue près de l’horloge. Pour l’arrêter, faites un clic droit sur son icône et choisissez **Quitter LexiDrift**.
+
 ## 4. Corriger dans les autres programmes
 
-Cette partie est nouvelle et n’a été essayée que dans des tests. Lancez `install.cmd on`, puis appuyez sur Windows + Espace et choisissez LexiDrift. **Corriger dans les autres programmes** règle ce qu’il fait.
+Cette partie est nouvelle et n’a été essayée que dans des tests. Lancez `install.cmd on`, puis appuyez sur Windows + Espace et choisissez LexiDrift. La roue dentée en haut ouvre les options.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Corriger dans les autres programmes"></p>
+
+Dans les options, appuyez sur **Essayer** pour taper un mot et voir ce qu’il fait, et pourquoi.
+
+<p align="center"><img src="images/pad.png" width="600" alt="Essayer"></p>
 
 Espace corrige un mot que vous ratez souvent. Retour arrière juste après rend votre mot. Tab accepte une suggestion.
 

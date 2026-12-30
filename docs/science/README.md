@@ -6,7 +6,26 @@ What research says, what LexiDrift does with it, and what nobody knows yet. How 
 > [!IMPORTANT]
 > LexiDrift shows typing patterns. It does not test for or diagnose dyslexia or ADHD.
 
-We read the **abstracts** (short summaries) of these papers, not the full texts. Checked 2026-12-29.
+The numbers, such as [1], are papers. Each has a short summary and a link in [references](references/README.md). We read
+their **abstracts** (short summaries) only, not the full texts. Checked 2026-12-29.
+
+## The two fields it stands on
+
+**Applied psycholinguistics**: how people read, spell and write language. LexiDrift looks at:
+
+- swapped, wrong, missing and extra letters
+- spelling habits, such as `teh` for `the`
+- the same person typing in two scripts, English and Arabic
+- seeing a line compared with hearing it
+
+**Computational HCI** (human-computer interaction): measuring what people do at a computer, and making the computer
+adapt to them. LexiDrift measures:
+
+- the time between keys
+- drift to a nearby key. It knows which key was pressed, not where on the key the finger landed
+- how sure it can be that a slip is a habit
+
+It then adapts: it fixes or suggests a word, and one key takes that back or accepts it.
 
 ## Research LexiDrift builds on
 
@@ -16,6 +35,16 @@ We read the **abstracts** (short summaries) of these papers, not the full texts.
 | Many typing mistakes are one wrong, missing or extra letter, or two swapped. A 1964 method built on this found the right word for over 95% of such mistakes in its test. [2] | Sorts mistakes into these same kinds |
 | Typists differ a lot. A study of 168,000 people found eight groups that differ in speed, accuracy and use of the fingers. [3] | Learns from one person only, not from an average |
 | A tool that corrected Arabic text by people with dyslexia used the words around each mistake. When it made a change, 89% were right, and it found 43% of the mistakes. [4] | Treats Arabic as a full language. Does not look at the sentence yet |
+
+## Does correction help?
+
+| What was found | What LexiDrift does |
+|---|---|
+| With spellcheck on, students with dyslexia left almost no misspelled words. The texts were not better in other ways. [19] | Fixes spelling. Does not promise better writing |
+| Students with dyslexia understood a dictated text better with autocorrect on. [20] | Can fix words while you type |
+| Spelling tools can take attention and break the flow. [21] | **Suggest** is a switch you can turn off |
+| Nearly 20% of the mistakes people with dyslexia make are real words, such as `form` for `from`. [13] | **Not built.** It leaves real words alone |
+| A corrector that knew key positions and mistake patterns made typing more accurate, but slower. [24] | Its effect on speed is **not tested** |
 
 ## Easy to read
 
@@ -32,30 +61,10 @@ We read the **abstracts** (short summaries) of these papers, not the full texts.
 - The corrector was tested on made-up typing only. It fixed 53 of 156 mistyped words, changed 2 into another wrong
   word, and spoiled none of 1302 right words. Real typing may differ.
 - Study [1] compared groups of students. It cannot say what is true for one person.
-- We found no study here on typing mistakes with ADHD, so LexiDrift claims nothing about them.
+- We found no study of **typing** mistakes with ADHD. In dictation, children with ADHD symptoms made more spelling mistakes
+  than others [17], but that says nothing about their typing.
+- Do people with dyslexia learn to type more slowly? Two studies disagree. [11] [12]
 
-## Sources
+## Adding a paper
 
-1. Abecassis, Magen and Weintraub (2025). *Does the typing task matter?* Reading and Writing.
-   [doi](https://doi.org/10.1007/s11145-025-10697-x)
-2. Damerau (1964). *A technique for computer detection and correction of spelling errors.* Communications of the ACM.
-   [doi](https://doi.org/10.1145/363958.363994)
-3. Dhakal, Feit, Kristensson and others (2018). *Observations on Typing from 136 Million Keystrokes.* CHI.
-   [doi](https://doi.org/10.1145/3173574.3174220)
-4. Alamri and Teahan (2019). *Automatic Correction of Arabic Dyslexic Text.* Computers.
-   [doi](https://doi.org/10.3390/computers8010019)
-5. Rello and Baeza-Yates (2016). *The Effect of Font Type on Screen Readability by People with Dyslexia.* ACM
-   Transactions on Accessible Computing. [doi](https://doi.org/10.1145/2897736)
-6. Wery and Diliberto (2016). *The effect of a specialized dyslexia font, OpenDyslexic, on reading rate and
-   accuracy.* Annals of Dyslexia. [doi](https://doi.org/10.1007/s11881-016-0127-1)
-7. Zorzi and others (2012). *Extra-large letter spacing improves reading in dyslexia.* PNAS.
-   [doi](https://doi.org/10.1073/pnas.1205566109)
-8. Sjoblom, Eaton and Stagg (2016). *The effects of letter spacing and coloured overlays on reading speed and accuracy
-   in adult dyslexia.* British Journal of Educational Psychology. [doi](https://doi.org/10.1111/bjep.12127)
-9. Wood, Moxley, Tighe and others (2017). *Does Use of Text-to-Speech and Related Read-Aloud Tools Improve Reading
-   Comprehension for Students With Reading Disabilities?* Journal of Learning Disabilities.
-   [doi](https://doi.org/10.1177/0022219416688170)
-
-## Adding a source
-
-Open it first, say how much of it you read, and add its doi. Keep findings that speak against LexiDrift too.
+The papers and the rules for adding one are in [references](references/README.md#adding-a-paper).

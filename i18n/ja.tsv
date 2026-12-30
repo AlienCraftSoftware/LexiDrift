@@ -9,11 +9,15 @@
 @id	howto.app_languages	アプリ自体はまだこの言語に対応していません。
 @id	howto.round	練習する
 @id	howto.round_text	キーボードを選び、**Start**（開始）を押します。見たものや聞いたものを入力し、1 行ごとに Enter を押します。
+@id	howto.report	1 回終わると、3 つのメーターが結果を示します。比べるのは自分の以前の回だけです。**See the report** は間違いをすべて示し、**All reports** は前の回を開きます。
+@id	howto.pdf	**Save as PDF** は、保存や印刷ができるレポートを作ります。グラフと数字の説明が付きます。入力した言葉が載るので、見せる相手を選んでください。
 @id	howto.mistakes	ミスを見る
 @id	howto.mistakes_text	**My mistake map**（ミスの地図）を開きます。赤いキーほどミスが多いキーです。何回か練習すると、**What I can fix now**（今直せるもの）が増えていきます。
 @id	howto.look	読みやすくする
 @id	howto.look_text	上で言語と色を選びます。**High Contrast**（ハイコントラスト）には明るい色と暗い色があります。
+@id	howto.close	ウィンドウを閉じても、LexiDrift は時計の横で動き続けます。終了するには、そのアイコンを右クリックして **Quit LexiDrift** を選びます。
 @id	howto.keyboard	ほかのプログラムでも直す
-@id	howto.keyboard_install	この部分は新しく、テストでしか試していません。`install.cmd on` を実行し、Windows + Space を押して LexiDrift を選びます。動作は **Fix my typing in other programs** で決めます。
+@id	howto.keyboard_install	この部分は新しく、テストでしか試していません。`install.cmd on` を実行し、Windows + Space を押して LexiDrift を選びます。上の歯車でオプションが開きます。
+@id	howto.try	オプションの **Try it** を押して単語を入力すると、何をするか、なぜそうするかが見えます。
 @id	howto.keyboard_use	Space でよく間違える単語を直します。直後の Backspace で元の単語に戻ります。Tab で提案を受け入れます。
 @id	howto.private	すべて自分のコンピューターに残ります。パスワード欄には触れません。

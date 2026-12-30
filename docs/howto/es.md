@@ -35,6 +35,14 @@ Elige tu teclado y pulsa **Empezar**. Escribe lo que ves u oyes y pulsa Intro de
 
 <p align="center"><img src="images/home.png" width="600" alt="Haz una ronda"></p>
 
+Tras una ronda, tres indicadores muestran cómo fue, comparada solo con tus rondas anteriores. **Ver el informe** muestra cada error. **Todos los informes** abre rondas anteriores.
+
+<p align="center"><img src="images/gauges.png" width="600" alt="Haz una ronda"></p>
+
+<p align="center"><img src="images/report.png" width="600" alt="Informe"></p>
+
+**Guardar como PDF** crea un informe para guardar o imprimir, con gráficos y una explicación de los números. Muestra palabras que escribiste, así que elige quién lo ve.
+
 ## 2. Mira tus errores
 
 Abre **Mi mapa de errores**. Cuanto más roja es una tecla, más fallas en ella. Tras unas rondas, **Lo que ya puedo corregir** empieza a llenarse.
@@ -47,11 +55,17 @@ Elige el idioma y los colores arriba. **Alto contraste** existe en claro y oscur
 
 <p align="center"><img src="images/contrast.png" width="600" alt="Haz que sea fácil de leer"></p>
 
+Al cerrar la ventana, LexiDrift sigue funcionando junto al reloj. Para terminarlo, haz clic derecho en su icono y elige **Salir de LexiDrift**.
+
 ## 4. Corrige en otros programas
 
-Esta parte es nueva y solo se ha probado en pruebas. Ejecuta `install.cmd on`, pulsa Windows + Espacio y elige LexiDrift. **Corregir en otros programas** decide lo que hace.
+Esta parte es nueva y solo se ha probado en pruebas. Ejecuta `install.cmd on`, pulsa Windows + Espacio y elige LexiDrift. El engranaje de arriba abre las opciones.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Corrige en otros programas"></p>
+
+Pulsa **Probar** en las opciones para escribir una palabra y ver qué hace, y por qué.
+
+<p align="center"><img src="images/pad.png" width="600" alt="Probar"></p>
 
 Espacio corrige una palabra que sueles escribir mal. Retroceso justo después devuelve tu palabra. Tab acepta una sugerencia.
 

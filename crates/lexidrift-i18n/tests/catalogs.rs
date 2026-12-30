@@ -100,8 +100,10 @@ fn app_code() -> Vec<(PathBuf, String)> {
     while let Some(folder) = folders.pop() {
         for path in fs::read_dir(folder).unwrap().map(|f| f.unwrap().path()) {
             if path.is_dir() {
-                folders.push(path);
-            } else if path.file_name().unwrap() != "tests.rs" {
+                if !path.ends_with("tests") {
+                    folders.push(path);
+                }
+            } else if !path.ends_with("tests.rs") {
                 let text = fs::read_to_string(&path).unwrap();
                 code.push((path, text.split("#[cfg(test)]").next().unwrap().to_owned()));
             }

@@ -24,8 +24,8 @@ pub struct Settings {
     pub accent: Accent,
     /// A language code, or `auto` for the computer's language.
     pub language: String,
-    /// An icon by the clock. Closing the window then only hides it.
-    pub tray: bool,
+    /// Closing the window only hides it, and an icon by the clock brings it back.
+    pub close_to_tray: bool,
     /// Language to the user's current book.
     pub books: BTreeMap<String, Book>,
 }
@@ -48,19 +48,20 @@ impl Default for Settings {
             mode: ModeChoice::default(),
             accent: Accent::default(),
             language: AUTO.to_owned(),
-            tray: false,
+            close_to_tray: true,
             books: BTreeMap::new(),
         }
     }
 }
 
+#[derive(Clone)]
 pub struct Store {
     dir: PathBuf,
 }
 
 impl Store {
     pub fn open(dir: PathBuf) -> Result<Self, String> {
-        for sub in ["sessions", "books"] {
+        for sub in ["sessions", "books", "reports"] {
             let path = dir.join(sub);
             fs::create_dir_all(&path).map_err(|e| describe(&path, &e))?;
         }
@@ -153,6 +154,13 @@ impl Store {
         let (path, mut file) = self.create_new("books", now, "txt")?;
         file.write_all((lines.join("\n") + "\n").as_bytes()).map_err(|e| describe(&path, &e))?;
         Ok(path.file_name().unwrap_or_default().to_string_lossy().into_owned())
+    }
+
+    /// Saves a report to read or print, and returns its path.
+    pub fn save_report(&self, report: &[u8], ext: &str, now: &jiff::Zoned) -> Result<PathBuf, String> {
+        let (path, mut file) = self.create_new("reports", now, ext)?;
+        file.write_all(report).map_err(|e| describe(&path, &e))?;
+        Ok(path)
     }
 
     pub fn load_book(&self, book: &Book) -> Result<Vec<String>, String> {

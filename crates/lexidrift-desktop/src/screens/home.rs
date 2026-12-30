@@ -1,7 +1,7 @@
 //! The start screen: begin a round, see progress, change settings.
 
 use super::{accuracy_line, correct_keys, gaps_line, map_button};
-use crate::app::{App, Done, Message, Setting};
+use crate::app::{App, Done, Message, PAGE, Setting, Show};
 use iced::widget::{column, row, scrollable};
 use iced::{Center, Element};
 use lexidrift_core::record::{Cue, Source};
@@ -14,6 +14,7 @@ pub fn view(app: &App) -> Element<'_, Message> {
         ui.main_button(ui.words.text(id::HOME_START), Message::Start),
         ui.body(ui.words.text(id::HOME_OR_ENTER)),
         map_button(ui),
+        ui.button(ui.words.text(id::REPORT_ALL), Message::Show(Show::All(PAGE))).padding([16, 24]),
     ];
     let keyboard = ui.button(ui.words.text(id::HOME_SYSTEM_KEYBOARD), Message::OpenKeyboard);
     let folder = app
@@ -21,7 +22,7 @@ pub fn view(app: &App) -> Element<'_, Message> {
         .as_ref()
         .map(|s| ui.small(ui.words.fill(id::HOME_SAVED_HERE, &[("folder", &s.dir().display())])));
     scrollable(
-        column![start.spacing(16).align_y(Center), progress(app), practice(app), keyboard, folder]
+        column![start.spacing(16).align_y(Center).wrap(), progress(app), practice(app), keyboard, folder]
             .spacing(20),
     )
     .spacing(8)

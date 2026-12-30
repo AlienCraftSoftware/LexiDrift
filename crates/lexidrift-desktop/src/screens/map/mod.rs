@@ -1,9 +1,9 @@
 //! The mistake map screen: a picture of the keyboard first, then the same facts in words.
 
 mod fixes;
-mod keyboard;
+pub mod keyboard;
 
-use super::{accuracy_line, gaps_line};
+use super::{accuracy_line, gaps_line, when};
 use crate::app::{App, MapScreen, Message, Period};
 use crate::ui::Ui;
 use iced::widget::{column, row, scrollable, space};
@@ -13,6 +13,8 @@ use lexidrift_i18n::id;
 use std::fmt::Display;
 
 const SHOWN: usize = 8;
+/// A key is coloured once it was asked for this often. Fewer tries say too little.
+pub const TRIES_FOR_COLOUR: usize = 5;
 
 pub fn view<'a>(app: &'a App, screen: &'a MapScreen) -> Element<'a, Message> {
     let (map, ui) = (&screen.map, app.ui());
@@ -35,7 +37,7 @@ pub fn view<'a>(app: &'a App, screen: &'a MapScreen) -> Element<'a, Message> {
     let fixes = app.keyboards.iter().find(|k| k.layout == layout.id).map(|k| fixes::view(ui, k));
     let content = column![
         overall(ui, map),
-        keyboard::view(ui, map, layout),
+        keyboard::view(ui, map, layout, TRIES_FOR_COLOUR),
         ui.small(words_in(id::MAP_LEGEND)),
         fixes.map(|lines| ui.section(words_in(id::FIXES_TITLE), lines)),
         ui.section(words_in(id::MAP_WORDS), words(ui, map)),
@@ -157,11 +159,7 @@ fn sessions(ui: Ui, map: &MistakeMap) -> Vec<Element<'_, Message>> {
         .rev()
         .take(SHOWN)
         .map(|s| {
-            let when = i64::try_from(s.started_ms)
-                .ok()
-                .and_then(|ms| jiff::Timestamp::from_millisecond(ms).ok())
-                .map(|t| t.to_zoned(jiff::tz::TimeZone::system()).strftime("%Y-%m-%d %H:%M").to_string())
-                .unwrap_or_default();
+            let when = when(s.started_ms);
             let lines = ui.words.count(id::COMMON_LINES, s.lines as f64);
             let right = ui.words.percent(s.accuracy);
             let gap = s.interval_ms.map(|g| ui.words.number(g.median, 0));

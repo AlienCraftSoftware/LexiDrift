@@ -15,6 +15,7 @@ pub mod plan;
 pub mod profile;
 pub mod record;
 pub mod rng;
+pub mod score;
 pub mod stats;
 pub mod text;
 pub mod theme;

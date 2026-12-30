@@ -35,6 +35,14 @@ Valitse näppäimistösi ja paina **Start** (aloita). Kirjoita, mitä näet tai 
 
 <p align="center"><img src="images/home.png" width="600" alt="Tee kierros"></p>
 
+Kierroksen jälkeen kolme mittaria näyttää, miten se sujui, verrattuna vain omiin aiempiin kierroksiisi. **See the report** luettelee jokaisen virheen. **All reports** avaa vanhemmat kierrokset.
+
+<p align="center"><img src="images/gauges.png" width="600" alt="Tee kierros"></p>
+
+<p align="center"><img src="images/report.png" width="600" alt="Report"></p>
+
+**Save as PDF** tekee raportin talteen tai tulostettavaksi, kaavioineen ja lukujen selityksineen. Siinä näkyy kirjoittamiasi sanoja, joten valitse, kuka sen näkee.
+
 ## 2. Katso virheesi
 
 Avaa **My mistake map** (virhekartta). Mitä punaisempi näppäin, sitä useammin se menee väärin. Muutaman kierroksen jälkeen **What I can fix now** (mitä jo korjataan) alkaa täyttyä.
@@ -47,11 +55,17 @@ Valitse kieli ja värit ylhäältä. **High Contrast** (suuri kontrasti) on vaal
 
 <p align="center"><img src="images/contrast.png" width="600" alt="Tee lukemisesta helppoa"></p>
 
+Kun suljet ikkunan, LexiDrift jää käyntiin kellon viereen. Lopeta se napsauttamalla sen kuvaketta hiiren oikealla ja valitsemalla **Quit LexiDrift**.
+
 ## 4. Korjaa kirjoitustasi muissa ohjelmissa
 
-Tämä osa on uusi ja kokeiltu vain testeissä. Suorita `install.cmd on`, paina Windows + välilyönti ja valitse LexiDrift. **Fix my typing in other programs** määrää, mitä se tekee.
+Tämä osa on uusi ja kokeiltu vain testeissä. Suorita `install.cmd on`, paina Windows + välilyönti ja valitse LexiDrift. Yläreunan ratas avaa asetukset.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Korjaa kirjoitustasi muissa ohjelmissa"></p>
+
+Paina asetuksissa **Try it**, kirjoita sana ja katso, mitä se tekee ja miksi.
+
+<p align="center"><img src="images/pad.png" width="600" alt="Try it"></p>
 
 Välilyönti korjaa sanan, jonka kirjoitat usein väärin. Askelpalautin heti sen jälkeen palauttaa sanasi. Tab hyväksyy ehdotuksen.
 

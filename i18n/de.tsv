@@ -9,12 +9,16 @@
 @id	howto.app_languages	Die App selbst gibt es noch nicht in dieser Sprache.
 @id	howto.round	Eine Runde machen
 @id	howto.round_text	Wähle deine Tastatur und drücke **Los**. Tippe, was du siehst oder hörst, und drücke nach jeder Zeile Enter.
+@id	howto.report	Nach einer Runde zeigen drei Anzeigen, wie es lief, nur mit deinen eigenen früheren Runden verglichen. **Bericht ansehen** listet jeden Fehler auf. **Alle Berichte** öffnet ältere Runden.
+@id	howto.pdf	**Als PDF speichern** macht einen Bericht zum Aufheben oder Drucken, mit Diagrammen und einer Erklärung der Zahlen. Er zeigt Wörter, die du getippt hast. Überlege also, wer ihn sieht.
 @id	howto.mistakes	Deine Fehler sehen
 @id	howto.mistakes_text	Öffne **Meine Fehlerkarte**. Je röter eine Taste, desto öfter triffst du sie falsch. Nach einigen Runden füllt sich **Was ich schon korrigieren kann**.
 @id	howto.look	Gut lesbar machen
 @id	howto.look_text	Sprache und Farben wählst du ganz oben. **Hoher Kontrast** gibt es hell und dunkel.
+@id	howto.close	Wenn du das Fenster schließt, läuft LexiDrift neben der Uhr weiter. Zum Beenden klicke dort mit rechts auf das Symbol und wähle **LexiDrift beenden**.
 @id	howto.keyboard	In anderen Programmen korrigieren
-@id	howto.keyboard_install	Dieser Teil ist neu und nur in Tests erprobt. Starte `install.cmd on`, drücke dann Windows + Leertaste und wähle LexiDrift. **In anderen Programmen korrigieren** legt fest, was sie tut.
+@id	howto.keyboard_install	Dieser Teil ist neu und nur in Tests erprobt. Starte `install.cmd on`, drücke dann Windows + Leertaste und wähle LexiDrift. Das Zahnrad oben öffnet die Optionen.
+@id	howto.try	Drücke in den Optionen auf **Ausprobieren**, tippe ein Wort und sieh, was sie tut und warum.
 @id	howto.keyboard_use	Die Leertaste korrigiert ein Wort, das du oft falsch schreibst. Die Rücktaste direkt danach holt dein Wort zurück. Tab übernimmt einen Vorschlag.
 @id	howto.private	Alles bleibt auf deinem Computer. Passwortfelder werden nicht angerührt.
 @id	common.both	{first}, {second}
@@ -79,6 +83,60 @@
 @id	results.keys	Enter oder Esc
 @id	results.no_mistakes	Gar keine Fehler.
 @id	results.fixed_it	{mistake} - du hast es korrigiert
+@id	results.gauge_right	Gleich richtig
+@id	results.gauge_speed	Wörter pro Minute
+@id	results.gauge_fixed	Selbst verbessert
+@id	results.of	{fixed} von {mistakes}
+@id	results.first	Deine erste dieser Art
+@id	results.new_best	Dein neuer Bestwert
+@id	results.level	So gut wie dein Bestwert
+@id	results.your_best	Dein Bestwert: {best}
+@id	results.nice_catch	Gut bemerkt
+@id	results.compared	Nur mit deinen eigenen früheren Runden verglichen: {kind}.
+@id	results.see_report	Bericht ansehen
+@id	report.title	Bericht
+@id	report.all	Alle Berichte
+@id	report.kind	{text}, {how}, {keyboard}
+@id	report.mistakes	Fehler in dieser Runde
+@id	report.keys	Je röter eine Taste, desto öfter lagst du in dieser Runde daneben.
+@id	report.star	Damals dein neuer Bestwert
+@id	report.more	Mehr zeigen
+@id	report.none	Noch keine Runden. Mach eine Runde und komm dann zurück.
+@id	print.save	Als PDF speichern
+@id	print.saving	PDF wird erstellt...
+@id	print.saved	Dein Bericht ist gespeichert: {path}
+@id	print.no_edge	Microsoft Edge ist nicht auf diesem Computer, darum ist der Bericht in deinem Browser offen. Dort kannst du ihn drucken: {path}
+@id	print.failed	Das PDF konnte nicht erstellt werden. {details}
+@id	print.made	Erstellt am {when}
+@id	print.rounds	Runden: {rounds}
+@id	print.over_time	Im Lauf der Zeit
+@id	print.over_time_about	Jeder Punkt ist eine Runde, die älteste zuerst. Ein Stern ist ein neuer Bestwert zu dieser Zeit.
+@id	print.common	Deine häufigsten Fehler
+@id	print.count	{count} von {tries}
+@id	print.all_rounds	Alle Runden
+@id	print.when	Wann
+@id	print.what	Was
+@id	print.appendix	Zu diesen Zahlen
+@id	print.collected	So wurden deine Ergebnisse gesammelt
+@id	print.collected_keys	LexiDrift hat eine Zeile gezeigt oder vorgelesen, und du hast sie getippt. Es hat jede Taste und ihre Zeit gespeichert, nur auf deinem Computer.
+@id	print.collected_right	Gleich richtig: die Buchstaben, die vor jeder Korrektur richtig waren. Auch ein gelöschter Fehler zählt hier.
+@id	print.collected_speed	Wörter pro Minute: 5 Zeichen zählen als ein Wort. Die Uhr läuft von der ersten bis zur letzten Taste einer Zeile.
+@id	print.collected_compare	Eine Runde wird nur mit deinen eigenen früheren Runden derselben Art verglichen. Runden mit weniger als {lines} Zeilen werden nicht verglichen.
+@id	print.collected_habit	Jeder vertippt sich. Ein Fehler gilt erst als Gewohnheit, wenn er oft genug und in mehr als einer Runde wiederkommt. Das folgt einer Methode von Wilson (1927).
+@id	print.science	Die Wissenschaft dahinter
+@id	print.science_fields	LexiDrift steht auf zwei Gebieten: wie Menschen lesen und schreiben, und wie sie mit Computern arbeiten.
+@id	print.science_kinds	Viele Schreibfehler sind ein falscher, fehlender oder überzähliger Buchstabe oder zwei vertauschte [2]. LexiDrift teilt Fehler in diese Arten ein.
+@id	print.science_task	In einer Studie ließen Studierende mit Lernstörungen beim Diktat mehr Buchstaben aus und tippten beim Abschreiben langsamer [1]. Darum trennen wir hier Sehen und Hören.
+@id	print.science_people	Menschen tippen sehr verschieden [3]. Darum lernt LexiDrift von dir, nicht von einem Durchschnitt.
+@id	print.science_words	Fast 20% der Fehler von Menschen mit Legasthenie sind echte Wörter, etwa "form" statt "from" [13]. LexiDrift ändert echte Wörter nicht, darum bleiben diese Fehler.
+@id	print.tested	So wurde es getestet
+@id	print.tested_made_up	Die Korrektur wurde mit erfundenem Tippen getestet, nicht mit echten Menschen. Sie verbesserte {fixed} von {mistakes} vertippten Wörtern, machte aus {wrong} ein anderes falsches Wort und verdarb {spoiled} von {right} richtigen Wörtern.
+@id	print.tested_yours	Sie wird auch mit deinen eigenen Runden getestet. Jeder Teil wird nur mit dem korrigiert, was davor gelernt wurde:
+@id	print.unknown	Was wir nicht wissen
+@id	print.unknown_help	Hilft LexiDrift? Niemand hat es mit einer Gruppe von Menschen getestet.
+@id	print.unknown_limits	Ab wann etwas als Gewohnheit oder Bestwert zählt, haben wir selbst festgelegt. Es sind keine Forschungsergebnisse.
+@id	print.unknown_papers	Wir haben nur die Kurzfassungen der Studien gelesen, nicht die ganzen Texte.
+@id	print.papers	Studien
 @id	map.title	Meine Fehlerkarte
 @id	map.all_time	Gesamte Zeit
 @id	map.last_session	Letzte Sitzung
@@ -195,10 +253,11 @@
 @id	keyboard.spelling_more	Nutzt die Wortlisten der Sprachen, die du in Windows hinzugefügt hast. Für andere lege Hunspell-Dateien wie fa.aff und fa.dic in den Ordner "dictionaries" neben deinen Runden.
 @id	home.automatic	Automatisch: {language}
 @id	options.title	Optionen
-@id	options.tray	Symbol neben der Uhr
-@id	options.tray_about	Wechsle den Modus aus jedem Programm. Wenn du das Fenster schließt, läuft LexiDrift dort weiter.
+@id	options.tray	In den Infobereich schließen
+@id	options.tray_about	Wenn du das Fenster schließt, läuft LexiDrift neben der Uhr weiter. Ein Klick auf das Symbol öffnet es. Ein Rechtsklick zeigt mehr, auch Beenden.
 @id	tray.open	LexiDrift öffnen
-@id	tray.quit	Beenden
+@id	tray.practice	Jetzt üben
+@id	tray.quit	LexiDrift beenden
 @id	notice.no_tray	Das Symbol neben der Uhr ließ sich nicht zeigen. {details}
 @id	pad.title	Ausprobieren
 @id	pad.about	Tippe hier und sieh, was die Tastatur tun würde. Hier wird nichts gespeichert.

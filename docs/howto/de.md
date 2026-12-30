@@ -35,6 +35,14 @@ Wähle deine Tastatur und drücke **Los**. Tippe, was du siehst oder hörst, und
 
 <p align="center"><img src="images/home.png" width="600" alt="Eine Runde machen"></p>
 
+Nach einer Runde zeigen drei Anzeigen, wie es lief, nur mit deinen eigenen früheren Runden verglichen. **Bericht ansehen** listet jeden Fehler auf. **Alle Berichte** öffnet ältere Runden.
+
+<p align="center"><img src="images/gauges.png" width="600" alt="Eine Runde machen"></p>
+
+<p align="center"><img src="images/report.png" width="600" alt="Bericht"></p>
+
+**Als PDF speichern** macht einen Bericht zum Aufheben oder Drucken, mit Diagrammen und einer Erklärung der Zahlen. Er zeigt Wörter, die du getippt hast. Überlege also, wer ihn sieht.
+
 ## 2. Deine Fehler sehen
 
 Öffne **Meine Fehlerkarte**. Je röter eine Taste, desto öfter triffst du sie falsch. Nach einigen Runden füllt sich **Was ich schon korrigieren kann**.
@@ -47,11 +55,17 @@ Sprache und Farben wählst du ganz oben. **Hoher Kontrast** gibt es hell und dun
 
 <p align="center"><img src="images/contrast.png" width="600" alt="Gut lesbar machen"></p>
 
+Wenn du das Fenster schließt, läuft LexiDrift neben der Uhr weiter. Zum Beenden klicke dort mit rechts auf das Symbol und wähle **LexiDrift beenden**.
+
 ## 4. In anderen Programmen korrigieren
 
-Dieser Teil ist neu und nur in Tests erprobt. Starte `install.cmd on`, drücke dann Windows + Leertaste und wähle LexiDrift. **In anderen Programmen korrigieren** legt fest, was sie tut.
+Dieser Teil ist neu und nur in Tests erprobt. Starte `install.cmd on`, drücke dann Windows + Leertaste und wähle LexiDrift. Das Zahnrad oben öffnet die Optionen.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="In anderen Programmen korrigieren"></p>
+
+Drücke in den Optionen auf **Ausprobieren**, tippe ein Wort und sieh, was sie tut und warum.
+
+<p align="center"><img src="images/pad.png" width="600" alt="Ausprobieren"></p>
 
 Die Leertaste korrigiert ein Wort, das du oft falsch schreibst. Die Rücktaste direkt danach holt dein Wort zurück. Tab übernimmt einen Vorschlag.
 

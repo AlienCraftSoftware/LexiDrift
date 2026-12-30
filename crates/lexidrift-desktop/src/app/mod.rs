@@ -1,20 +1,26 @@
 //! What the app is doing right now, and what each message changes.
 
 mod frame;
+mod go;
 mod keys;
 mod map;
 mod pad;
+mod print;
 mod profile;
+mod reports;
 mod rounds;
 mod system_keyboard;
 
 pub use frame::{Frame, Menu};
+pub use go::Place;
 pub use map::MapScreen;
 pub use pad::{Did, PAD, PadChange, PadLine, PadScreen};
+pub use reports::{PAGE, ReportScreen, ReportsScreen, RoundId, RoundScore, Show};
 pub use rounds::Round;
 pub use system_keyboard::{KeyboardChange, KeyboardScreen};
 
 use crate::outside;
+use crate::print::pdf::Saved;
 use crate::speech::Speech;
 use crate::store::{SessionFile, Settings, Store};
 use crate::tray::Tray;
@@ -38,6 +44,11 @@ pub enum Message {
     Start,
     Home,
     Map(Period),
+    /// Gauges and reports.
+    Show(Show),
+    /// Save the report on the screen as a PDF.
+    Print,
+    Printed(Result<Saved, String>),
     Set(Setting),
     /// Open this menu, or close it.
     Menu(Menu),
@@ -47,6 +58,8 @@ pub enum Message {
     OpenPad,
     Pad(PadChange),
     ShowWindow,
+    /// Show the window with this screen.
+    Go(Place),
     Quit,
     PasteBook,
     Pasted(Option<String>),
@@ -70,7 +83,7 @@ pub enum Setting {
     Mode(ModeChoice),
     Accent(Accent),
     Language(String),
-    Tray(bool),
+    CloseToTray(bool),
 }
 
 pub struct App {
@@ -85,6 +98,8 @@ pub struct App {
     /// Something the user should know, in plain words.
     pub notice: Option<String>,
     pub done: Vec<Done>,
+    /// A PDF is being made.
+    pub printing: bool,
     /// What the corrector knows, for each keyboard used.
     pub keyboards: Vec<KeyboardProfile>,
     word_lists: profile::WordLists,
@@ -101,7 +116,10 @@ pub struct App {
 pub enum Screen {
     Home,
     Typing(Box<Round>),
-    Results(Vec<Done>),
+    /// The gauges after a round.
+    Results(Box<ReportScreen>),
+    Report(Box<ReportScreen>),
+    Reports(ReportsScreen),
     Map(Box<MapScreen>),
     Keyboard(KeyboardScreen),
     Pad(Box<PadScreen>),
@@ -110,14 +128,13 @@ pub enum Screen {
 /// A finished line with its measurements.
 #[derive(Clone)]
 pub struct Done {
-    /// Unique per round across all sessions.
-    pub round: (u64, u32),
+    pub round: RoundId,
     pub trial: Trial,
     pub analysis: Analysis,
 }
 
 impl Done {
-    fn entry(&self) -> Entry<'_> {
+    pub fn entry(&self) -> Entry<'_> {
         let (session, round) = self.round;
         Entry { session, round, trial: &self.trial, analysis: &self.analysis }
     }
@@ -171,6 +188,7 @@ impl App {
             fills_screen: false,
             notice: (!notices.is_empty()).then(|| notices.join("\n")),
             done,
+            printing: false,
             session: None,
             session_id: now_ms(),
             rounds_done: 0,
@@ -241,12 +259,16 @@ impl App {
             Message::Start => self.start_round(),
             Message::Home => self.screen = Screen::Home,
             Message::Map(period) => self.show_map(period),
+            Message::Show(show) => self.show(show),
+            Message::Print => return self.print(),
+            Message::Printed(result) => self.printed(result),
             Message::OpenKeyboard => self.open_keyboard(),
             Message::Keyboard(change) => self.change_keyboard(change),
             Message::OpenPad => return self.open_pad(),
             Message::Pad(change) => return self.change_pad(change),
             Message::ShowWindow => return Self::show_window(),
-            Message::Quit => return iced::exit(),
+            Message::Go(place) => return self.go(place),
+            Message::Quit => return self.quit(),
             Message::Menu(menu) => self.toggle_menu(menu),
             Message::Frame(frame) => return self.frame(frame),
             Message::Set(setting) => {
@@ -263,8 +285,8 @@ impl App {
                         self.menu = None;
                         self.update_tray();
                     }
-                    Setting::Tray(on) => {
-                        self.settings.tray = on;
+                    Setting::CloseToTray(on) => {
+                        self.settings.close_to_tray = on;
                         self.update_tray();
                     }
                 }
@@ -291,7 +313,7 @@ fn micros(from: Instant, to: Instant) -> u64 {
     to.saturating_duration_since(from).as_micros() as u64
 }
 
-fn now_ms() -> u64 {
+pub fn now_ms() -> u64 {
     jiff::Timestamp::now().as_millisecond().unsigned_abs()
 }
 

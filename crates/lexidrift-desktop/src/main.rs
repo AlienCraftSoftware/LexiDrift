@@ -2,27 +2,35 @@
 
 mod app;
 mod outside;
+mod print;
 mod screens;
 mod speech;
 mod store;
 mod tray;
 mod ui;
 
-use app::App;
-use iced::window;
+use app::{App, Message, Place};
+use iced::{Task, window};
+use std::ffi::OsString;
 use std::path::PathBuf;
 
 /// The face alone, which stays clear at small sizes.
 pub const LOGO: &[u8] = include_bytes!("../../../docs/brand/logo/png/logo-face-64.png");
 
-const USAGE: &str = "Usage: lexidrift [--data <folder>]";
+const USAGE: &str = "Usage: lexidrift [--data <folder>] [--playground]";
 
 fn main() -> Result<(), String> {
-    let dir = data_dir()?;
-    if !outside::is_first(&dir) {
+    let Args { data, place } = Args::read(std::env::args_os().skip(1))?;
+    let dir = data.map_or_else(home_dir, Ok)?;
+    if !outside::is_first(&dir, place) {
         return Ok(());
     }
-    iced::application(move || (App::new(dir.clone()), App::ask_system_mode()), App::update, screens::view)
+    let start = move || {
+        let mut app = App::new(dir.clone());
+        let open = place.map_or_else(Task::none, |place| app.update(Message::Go(place)));
+        (app, Task::batch([App::ask_system_mode(), open]))
+    };
+    iced::application(start, App::update, screens::view)
         .title("LexiDrift")
         .subscription(App::subscription)
         .theme(App::theme)
@@ -45,13 +53,48 @@ fn window_icon() -> Option<window::Icon> {
     window::icon::from_rgba(logo.into_raw(), width, height).ok()
 }
 
-fn data_dir() -> Result<PathBuf, String> {
-    let mut args = std::env::args_os().skip(1);
-    match (args.next(), args.next(), args.next()) {
-        (None, ..) => {
-            std::env::home_dir().map(|h| h.join("LexiDrift")).ok_or_else(|| "no home folder found".to_owned())
+/// What was asked for on the command line.
+#[derive(Debug, Default, PartialEq)]
+struct Args {
+    data: Option<PathBuf>,
+    place: Option<Place>,
+}
+
+impl Args {
+    fn read(mut args: impl Iterator<Item = OsString>) -> Result<Self, String> {
+        let mut read = Self::default();
+        while let Some(arg) = args.next() {
+            if arg == "--data" {
+                read.data = Some(args.next().ok_or(USAGE)?.into());
+            } else if arg == "--playground" {
+                read.place = Some(Place::Pad);
+            } else {
+                return Err(USAGE.to_owned());
+            }
         }
-        (Some(flag), Some(dir), None) if flag == "--data" => Ok(PathBuf::from(dir)),
-        _ => Err(USAGE.to_owned()),
+        Ok(read)
+    }
+}
+
+fn home_dir() -> Result<PathBuf, String> {
+    std::env::home_dir().map(|h| h.join("LexiDrift")).ok_or_else(|| "no home folder found".to_owned())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn read(args: &[&str]) -> Result<Args, String> {
+        Args::read(args.iter().map(OsString::from))
+    }
+
+    #[test]
+    fn the_command_line_is_read_in_any_order() {
+        let both = Args { data: Some("x".into()), place: Some(Place::Pad) };
+        assert_eq!(read(&[]), Ok(Args::default()));
+        assert_eq!(read(&["--playground"]), Ok(Args { data: None, place: Some(Place::Pad) }));
+        assert_eq!(read(&["--data", "x", "--playground"]).as_ref(), Ok(&both));
+        assert_eq!(read(&["--playground", "--data", "x"]).as_ref(), Ok(&both));
+        assert!(read(&["--data"]).is_err() && read(&["--other"]).is_err());
     }
 }

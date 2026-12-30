@@ -35,6 +35,14 @@ Válaszd ki a billentyűzetedet, és nyomd meg a **Start** (indítás) gombot. G
 
 <p align="center"><img src="images/home.png" width="600" alt="Csinálj egy kört"></p>
 
+Egy kör után három mutató jelzi, hogyan sikerült, csak a saját korábbi köreidhez képest. A **See the report** minden hibát felsorol. Az **All reports** a régebbi köröket nyitja meg.
+
+<p align="center"><img src="images/gauges.png" width="600" alt="Csinálj egy kört"></p>
+
+<p align="center"><img src="images/report.png" width="600" alt="Report"></p>
+
+A **Save as PDF** megőrizhető vagy kinyomtatható jelentést készít, diagramokkal és a számok magyarázatával. Az általad gépelt szavak is látszanak benne, ezért döntsd el, ki láthatja.
+
 ## 2. Nézd meg a hibáidat
 
 Nyisd meg a **My mistake map** (hibatérkép) képernyőt. Minél pirosabb egy billentyű, annál többször hibázol rajta. Néhány kör után a **What I can fix now** (amit már javít) rész kezd megtelni.
@@ -47,11 +55,17 @@ A nyelvet és a színeket felül választhatod ki. A **High Contrast** (nagy kon
 
 <p align="center"><img src="images/contrast.png" width="600" alt="Legyen könnyen olvasható"></p>
 
+Ha bezárod az ablakot, a LexiDrift tovább fut az óra mellett. A leállításához kattints ott az ikonjára jobb gombbal, és válaszd ezt: **Quit LexiDrift**.
+
 ## 4. Javítás más programokban
 
-Ez a rész új, és csak tesztekben próbáltuk ki. Futtasd: `install.cmd on`, majd nyomd meg a Windows + szóköz billentyűket, és válaszd a LexiDriftet. A **Fix my typing in other programs** alatt állítod be, mit tegyen.
+Ez a rész új, és csak tesztekben próbáltuk ki. Futtasd: `install.cmd on`, majd nyomd meg a Windows + szóköz billentyűket, és válaszd a LexiDriftet. A felső fogaskerék nyitja meg a beállításokat.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Javítás más programokban"></p>
+
+A beállításokban nyomd meg a **Try it** gombot, írj be egy szót, és nézd meg, mit tesz és miért.
+
+<p align="center"><img src="images/pad.png" width="600" alt="Try it"></p>
 
 A szóköz kijavítja a szót, amelyet gyakran elrontasz. Az azonnal utána nyomott Backspace visszahozza a szavadat. A Tab elfogadja a javaslatot.
 

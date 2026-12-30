@@ -66,7 +66,8 @@ impl App {
     pub(super) fn update_tray(&mut self) {
         // The old one goes first, so there are never two.
         self.tray = None;
-        if self.settings.tray {
+        // Tests would put real icons by the clock.
+        if self.settings.close_to_tray && !cfg!(test) {
             match Tray::new(self.words(), &self.keyboard_settings()) {
                 Ok(tray) => self.tray = Some(tray),
                 Err(e) => self.notice = self.problem(id::NOTICE_NO_TRAY, &e),

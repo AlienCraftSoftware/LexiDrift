@@ -4,6 +4,8 @@ use lexidrift_core::analyze::MistakeKind;
 use lexidrift_core::keyboard::{KeyboardMode, Noticed};
 use std::time::Duration;
 
+mod pictures;
+
 fn send(app: &mut App, at: Instant, key: Key, code: key::Code, down: bool) {
     let physical_key = Physical::Code(code);
     let (modified_key, modifiers, location) = (key.clone(), Modifiers::empty(), Location::Standard);
@@ -55,17 +57,51 @@ fn a_whole_round_is_typed_saved_and_loaded_again() {
     }
     send(&mut app, at, enter(), key::Code::Enter, true);
 
-    let Screen::Results(lines) = &app.screen else { panic!("the round should be over") };
+    let Screen::Results(report) = &app.screen else { panic!("the round should be over") };
+    let lines = &report.lines;
     assert_eq!(lines[0].trial.typed, "do od od");
     let mistakes = &lines[0].analysis.mistakes;
     assert_eq!(mistakes.len(), 1);
     assert_eq!((mistakes[0].kind, mistakes[0].word.as_str()), (MistakeKind::Swapped, "do"));
     assert_eq!(lines[0].analysis.intervals_ms(), vec![150.0; 7]);
 
+    let trial = lines[0].trial.clone();
+    let _ = app.update(Message::Set(Setting::Language("en".to_owned())));
+    click(&mut app, "See the report");
+    let Screen::Report(report) = &app.screen else { panic!("the report should be open") };
+    assert_eq!((report.lines.len(), report.number, report.map.lines), (1, 1, 1));
+    send(&mut app, at, Key::Named(key::Named::Escape), key::Code::Escape, true);
+    assert!(matches!(app.screen, Screen::Results(_)), "back to the gauges");
+    click(&mut app, "See the report");
+    click(&mut app, "All reports");
+    assert!(matches!(&app.screen, Screen::Reports(list) if list.rounds.len() == 1));
+    click(&mut app, "My text, See it");
+    let Screen::Report(report) = &app.screen else { panic!("a line of the list should open its report") };
+    assert!(report.from_list);
+    click(&mut app, "Save as PDF");
+    assert!(app.printing, "Edge would start now");
+    assert!(app.update(Message::Print).units() == 0, "not twice at once");
+    let path = dir.join("reports/x.pdf");
+    let _ = app.update(Message::Printed(Ok(Saved::Pdf(path))));
+    assert!(!app.printing && app.notice.take().is_some_and(|n| n.contains("x.pdf")));
+    let _ = app.update(Message::Printed(Err("no room".to_owned())));
+    assert!(app.notice.take().is_some_and(|n| n.contains("no room")));
+    for words in Translator::for_app() {
+        app.settings.language = words.code().to_owned();
+        let Screen::Report(report) = &app.screen else { panic!("still the report") };
+        for page in [crate::print::round(&app, report), crate::print::all(&app)] {
+            let body = page.split_once("</style>").unwrap().1;
+            assert!(!body.contains('{'), "an empty place in {}", words.name());
+        }
+    }
+    app.settings.language = "en".to_owned();
+    click_left_of(&mut app, "Report");
+    assert!(matches!(app.screen, Screen::Reports(_)), "back to the list");
+
     let mut again = App::new(dir.clone());
     assert_eq!(again.notice, None);
     assert_eq!(again.done.len(), 1);
-    assert_eq!(again.done[0].trial, lines[0].trial);
+    assert_eq!(again.done[0].trial, trial);
     assert_eq!(again.settings, app.settings);
 
     let _ = again.update(Message::Map(Period::LastSession));
@@ -351,5 +387,30 @@ fn the_pad_hears_the_keys_it_needs() {
     let Screen::Pad(pad) = &app.screen else { panic!("the pad should be open") };
     assert!(pad.log.iter().any(|l| l.typed == "teh" && l.did == Did::Fixed));
     drop(app);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn places_open_from_outside_and_keep_a_round() {
+    let dir = std::env::temp_dir().join(format!("lexidrift-places-{}", std::process::id()));
+    let mut app = App::new(dir.clone());
+    assert!(app.settings.close_to_tray, "closing hides the window unless switched off");
+    let _ = app.update(Message::Set(Setting::Cue(Some(Cue::See))));
+    let _ = app.update(Message::Go(Place::Practice));
+    let Screen::Typing(round) = &mut app.screen else { panic!("a round should start") };
+    round.index = 1;
+    let _ = app.update(Message::Go(Place::Practice));
+    assert!(
+        matches!(&app.screen, Screen::Typing(round) if round.index == 1),
+        "it goes on with the same round"
+    );
+    let _ = app.update(Message::Go(Place::Map));
+    assert!(matches!(app.screen, Screen::Map(_)));
+    let _ = app.update(Message::Go(Place::Pad));
+    assert!(matches!(app.screen, Screen::Pad(_)));
+    let _ = app.update(Message::Go(Place::Options));
+    assert!(matches!(app.screen, Screen::Keyboard(_)));
+    let _ = app.update(Message::Set(Setting::CloseToTray(false)));
+    assert!(!App::new(dir.clone()).settings.close_to_tray, "the choice is kept");
     std::fs::remove_dir_all(dir).unwrap();
 }

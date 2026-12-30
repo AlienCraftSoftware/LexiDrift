@@ -66,6 +66,60 @@
 @id	results.keys	Enter or Esc
 @id	results.no_mistakes	No mistakes at all.
 @id	results.fixed_it	{mistake} - you fixed it
+@id	results.gauge_right	Right first time
+@id	results.gauge_speed	Words a minute
+@id	results.gauge_fixed	Mistakes you fixed
+@id	results.of	{fixed} of {mistakes}
+@id	results.first	Your first of this kind
+@id	results.new_best	Your best yet
+@id	results.level	As good as your best
+@id	results.your_best	Your best: {best}
+@id	results.nice_catch	Nice catch
+@id	results.compared	Compared only with your own earlier rounds: {kind}.
+@id	results.see_report	See the report
+@id	report.title	Report
+@id	report.all	All reports
+@id	report.kind	{text}, {how}, {keyboard}
+@id	report.mistakes	Mistakes in this round
+@id	report.keys	The redder a key, the more often you missed it in this round.
+@id	report.star	Your best yet when you typed it
+@id	report.more	Show more
+@id	report.none	No rounds yet. Do one round, then come back.
+@id	print.save	Save as PDF
+@id	print.saving	Making the PDF...
+@id	print.saved	Your report is saved: {path}
+@id	print.no_edge	Microsoft Edge is not on this computer, so the report opened in your browser. You can print it there: {path}
+@id	print.failed	The PDF could not be made. {details}
+@id	print.made	Made on {when}
+@id	print.rounds	Rounds: {rounds}
+@id	print.over_time	Over time
+@id	print.over_time_about	Each dot is one round, oldest first. A star is a new best at that time.
+@id	print.common	Your most common mistakes
+@id	print.count	{count} of {tries}
+@id	print.all_rounds	All rounds
+@id	print.when	When
+@id	print.what	What
+@id	print.appendix	About these numbers
+@id	print.collected	How your results were collected
+@id	print.collected_keys	LexiDrift showed or read out a line, and you typed it. It saved each key and its time, only on your computer.
+@id	print.collected_right	Right first time: the letters that were right before any fixing. A mistake you erased still counts here.
+@id	print.collected_speed	Words a minute: 5 characters count as one word. The clock runs from the first key of a line to the last.
+@id	print.collected_compare	A round is compared only with your own earlier rounds of the same kind. Rounds with fewer than {lines} lines are not compared.
+@id	print.collected_habit	Everybody slips. A mistake is called a habit only when it comes back often enough, in more than one round. This uses a method by Wilson (1927).
+@id	print.science	The science behind it
+@id	print.science_fields	LexiDrift stands on two fields: how people read and spell, and how people work with computers.
+@id	print.science_kinds	Many spelling mistakes are one wrong, missing or extra letter, or two swapped letters [2]. LexiDrift sorts mistakes into these kinds.
+@id	print.science_task	In one study, students with learning disorders left out more letters in dictation, and typed slower when copying [1]. So seeing and hearing are kept apart here.
+@id	print.science_people	People type very differently [3]. So LexiDrift learns from you, not from an average.
+@id	print.science_words	Nearly 20% of the mistakes people with dyslexia make are real words, such as "form" for "from" [13]. LexiDrift leaves real words alone, so it does not fix these.
+@id	print.tested	How it was tested
+@id	print.tested_made_up	The corrector was tested on made-up typing, not on real people. It fixed {fixed} of {mistakes} mistyped words, changed {wrong} into another wrong word, and spoiled {spoiled} of {right} right words.
+@id	print.tested_yours	It is also tested on your own rounds. Each part is corrected using only what was learned before it:
+@id	print.unknown	What we do not know
+@id	print.unknown_help	Does LexiDrift help? Nobody has tested it with a group of people.
+@id	print.unknown_limits	The limits for what counts as a habit or a best are our own choices, not research results.
+@id	print.unknown_papers	We read only the short summaries of the papers, not the full papers.
+@id	print.papers	Papers
 @id	map.title	My mistake map
 @id	map.all_time	All time
 @id	map.last_session	Last session
@@ -185,20 +239,25 @@
 @id	howto.app_languages	The app itself is not in this language yet.
 @id	howto.round	Do a round
 @id	howto.round_text	Choose your keyboard and press **Start**. Type what you see or hear, and press Enter after each line.
+@id	howto.report	After a round, three gauges show how it went, compared only with your own earlier rounds. **See the report** lists each mistake. **All reports** opens older rounds.
+@id	howto.pdf	**Save as PDF** makes a report to keep or print, with charts and an explanation of the numbers. It shows words you typed, so choose who sees it.
 @id	howto.mistakes	See your mistakes
 @id	howto.mistakes_text	Open **My mistake map**. The redder a key, the more often you miss it. After a few rounds, **What I can fix now** begins to fill.
 @id	howto.look	Make it easy to read
 @id	howto.look_text	Choose the language and the colours at the top. **High Contrast** comes in light and dark.
+@id	howto.close	Closing the window keeps LexiDrift running by the clock. To end it, right-click its icon there and choose **Quit LexiDrift**.
 @id	howto.keyboard	Fix your typing in other programs
-@id	howto.keyboard_install	This part is new and only tried in tests. Run `install.cmd on`, then press Windows + Space and choose LexiDrift. **Fix my typing in other programs** sets what it does.
+@id	howto.keyboard_install	This part is new and only tried in tests. Run `install.cmd on`, then press Windows + Space and choose LexiDrift. The gear at the top opens the options.
+@id	howto.try	Press **Try it** in the options to type a word and see what it does, and why.
 @id	howto.keyboard_use	Space fixes a word you often get wrong. Backspace right after it brings your word back. Tab takes a suggestion.
 @id	howto.private	Everything stays on your computer. Password boxes are left alone.
 @id	home.automatic	Automatic: {language}
 @id	options.title	Options
-@id	options.tray	Icon by the clock
-@id	options.tray_about	Switch modes from any program. Closing the window then keeps LexiDrift running there.
+@id	options.tray	Close to the system tray
+@id	options.tray_about	Closing the window keeps LexiDrift running by the clock. Click its icon to open it. Right-click for more, also to quit.
 @id	tray.open	Open LexiDrift
-@id	tray.quit	Quit
+@id	tray.practice	Practice now
+@id	tray.quit	Quit LexiDrift
 @id	notice.no_tray	The icon by the clock could not be shown. {details}
 @id	pad.title	Try it
 @id	pad.about	Type here to see what the keyboard would do. Nothing here is saved.

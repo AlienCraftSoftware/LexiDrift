@@ -66,6 +66,60 @@
 @id	results.keys	Enter أو Esc
 @id	results.no_mistakes	لا أخطاء إطلاقًا.
 @id	results.fixed_it	{mistake} - وقد صححته
+@id	results.gauge_right	صحيح من أول مرة
+@id	results.gauge_speed	كلمات في الدقيقة
+@id	results.gauge_fixed	أخطاء صححتها
+@id	results.of	{fixed} من {mistakes}
+@id	results.first	أول جولة لك من هذا النوع
+@id	results.new_best	أفضل نتيجة لك
+@id	results.level	مثل أفضل نتيجة لك
+@id	results.your_best	أفضل نتيجة لك: {best}
+@id	results.nice_catch	أحسنت
+@id	results.compared	مقارنة بجولاتك السابقة أنت فقط: {kind}.
+@id	results.see_report	اعرض التقرير
+@id	report.title	التقرير
+@id	report.all	كل التقارير
+@id	report.kind	{text}، {how}، {keyboard}
+@id	report.mistakes	أخطاء هذه الجولة
+@id	report.keys	كلما زاد احمرار المفتاح زادت مرات خطئك فيه في هذه الجولة.
+@id	report.star	كانت أفضل نتيجة لك وقتها
+@id	report.more	عرض المزيد
+@id	report.none	لا جولات بعد. أكمل جولة ثم عد إلى هنا.
+@id	print.save	حفظ بصيغة PDF
+@id	print.saving	جارٍ إنشاء ملف PDF...
+@id	print.saved	حُفظ تقريرك: {path}
+@id	print.no_edge	لا يوجد Microsoft Edge على هذا الحاسوب، لذلك فُتح التقرير في متصفحك. يمكنك طباعته من هناك: {path}
+@id	print.failed	تعذر إنشاء ملف PDF. {details}
+@id	print.made	أُنشئ في {when}
+@id	print.rounds	الجولات: {rounds}
+@id	print.over_time	مع مرور الوقت
+@id	print.over_time_about	كل نقطة جولة واحدة، من الأقدم إلى الأحدث. النجمة تعني أفضل نتيجة جديدة وقتها.
+@id	print.common	أكثر أخطائك تكرارًا
+@id	print.count	{count} من {tries}
+@id	print.all_rounds	كل الجولات
+@id	print.when	الوقت
+@id	print.what	النوع
+@id	print.appendix	حول هذه الأرقام
+@id	print.collected	كيف جُمعت نتائجك
+@id	print.collected_keys	عرض LexiDrift سطرًا أو قرأه، ثم كتبته أنت. وحفظ كل مفتاح ووقته على حاسوبك فقط.
+@id	print.collected_right	صحيح من أول مرة: الحروف التي كانت صحيحة قبل أي تصحيح. الخطأ الذي مسحته يُحسب هنا أيضًا.
+@id	print.collected_speed	كلمات في الدقيقة: كل 5 أحرف تُحسب كلمة واحدة. يبدأ الوقت من أول مفتاح في السطر وينتهي عند آخر مفتاح.
+@id	print.collected_compare	تُقارن الجولة بجولاتك السابقة أنت فقط ومن النوع نفسه. الجولات التي فيها أقل من {lines} أسطر لا تُقارن.
+@id	print.collected_habit	الجميع يخطئ أحيانًا. لا يُسمى الخطأ عادة إلا إذا تكرر بما يكفي وفي أكثر من جولة. يعتمد هذا على طريقة ويلسون (1927).
+@id	print.science	العلم وراء ذلك
+@id	print.science_fields	يقوم LexiDrift على مجالين: كيف يقرأ الناس ويتهجّون، وكيف يعملون مع الحاسوب.
+@id	print.science_kinds	كثير من أخطاء الإملاء حرف واحد خاطئ أو ناقص أو زائد، أو حرفان تبادلا المكان [2]. يصنف LexiDrift الأخطاء بهذه الأنواع.
+@id	print.science_task	في إحدى الدراسات، أسقط طلاب لديهم صعوبات تعلم حروفًا أكثر في الإملاء، وكتبوا أبطأ عند النسخ [1]. لذلك نفصل هنا بين الرؤية والسماع.
+@id	print.science_people	يكتب الناس بطرق مختلفة جدًا [3]. لذلك يتعلم LexiDrift منك أنت، لا من متوسط الناس.
+@id	print.science_words	نحو 20% من أخطاء المصابين بعسر القراءة كلمات حقيقية [13]، مثل "form" بدل "from". يترك LexiDrift الكلمات الحقيقية كما هي، فلا يصحح هذه الأخطاء.
+@id	print.tested	كيف جرى اختباره
+@id	print.tested_made_up	اختُبر المصحح على كتابة مصطنعة، لا على أشخاص حقيقيين. صحح {fixed} من {mistakes} كلمة خاطئة، وغيّر {wrong} إلى كلمة خاطئة أخرى، وأفسد {spoiled} من {right} كلمة صحيحة.
+@id	print.tested_yours	ويُختبر أيضًا على جولاتك. كل جزء يُصحح بما تعلمه قبله فقط:
+@id	print.unknown	ما لا نعرفه
+@id	print.unknown_help	هل يساعد LexiDrift؟ لم يختبره أحد مع مجموعة من الناس.
+@id	print.unknown_limits	الحدود التي تجعل الخطأ عادة أو النتيجة الأفضل هي اختيارنا نحن، وليست نتائج بحث.
+@id	print.unknown_papers	قرأنا الملخصات القصيرة للأبحاث فقط، لا الأبحاث كاملة.
+@id	print.papers	الأبحاث
 @id	map.title	خريطة أخطائي
 @id	map.all_time	كل الوقت
 @id	map.last_session	آخر جلسة
@@ -185,20 +239,25 @@
 @id	howto.app_languages	التطبيق نفسه ليس بهذه اللغة بعد.
 @id	howto.round	ابدأ جولة
 @id	howto.round_text	اختر لوحة مفاتيحك واضغط **ابدأ**. اكتب ما تراه أو تسمعه، ثم اضغط Enter بعد كل سطر.
+@id	howto.report	بعد الجولة تعرض ثلاثة عدّادات كيف سارت، مقارنة بجولاتك السابقة أنت فقط. **اعرض التقرير** يسرد كل خطأ، و**كل التقارير** يفتح الجولات الأقدم.
+@id	howto.pdf	**حفظ بصيغة PDF** ينشئ تقريرًا للحفظ أو الطباعة، فيه رسوم بيانية وشرح للأرقام. ويُظهر كلمات كتبتها، فاختر من يراه.
 @id	howto.mistakes	شاهد أخطاءك
 @id	howto.mistakes_text	افتح **خريطة أخطائي**. كلما احمرّ المفتاح زادت أخطاؤك عليه. وبعد بضع جولات يبدأ قسم **ما أستطيع تصحيحه الآن** بالامتلاء.
 @id	howto.look	اجعله سهل القراءة
 @id	howto.look_text	اختر اللغة والألوان من الأعلى. **تباين عالٍ** متاح بالفاتح والداكن.
+@id	howto.close	عند إغلاق النافذة يبقى LexiDrift يعمل بجانب الساعة. لإنهائه انقر أيقونته هناك بالزر الأيمن واختر **إنهاء LexiDrift**.
 @id	howto.keyboard	صحّح كتابتك في البرامج الأخرى
-@id	howto.keyboard_install	هذا الجزء جديد ولم يُجرَّب إلا في الاختبارات. شغّل `install.cmd on` ثم اضغط Windows + مسافة واختر LexiDrift. ومن **صحّح كتابتي في البرامج الأخرى** تحدد ما تفعله.
+@id	howto.keyboard_install	هذا الجزء جديد ولم يُجرَّب إلا في الاختبارات. شغّل `install.cmd on` ثم اضغط Windows + مسافة واختر LexiDrift. الترس في الأعلى يفتح الخيارات.
+@id	howto.try	اضغط **جرّبه** في الخيارات لتكتب كلمة وترى ما تفعله، ولماذا.
 @id	howto.keyboard_use	المسافة تصحح كلمة تخطئ فيها كثيرًا. وBackspace بعدها مباشرة يعيد كلمتك. وTab يقبل الاقتراح.
 @id	howto.private	كل شيء يبقى على جهازك. ولا تدخّل في خانات كلمات المرور.
 @id	home.automatic	تلقائي: {language}
 @id	options.title	الخيارات
-@id	options.tray	أيقونة بجانب الساعة
-@id	options.tray_about	بدّل الوضع من أي برنامج. وعند إغلاق النافذة يبقى LexiDrift يعمل هناك.
+@id	options.tray	الإغلاق إلى جانب الساعة
+@id	options.tray_about	عند إغلاق النافذة يبقى LexiDrift يعمل بجانب الساعة. انقر أيقونته لفتحه، وانقر بالزر الأيمن للمزيد، ومنه الإنهاء.
 @id	tray.open	افتح LexiDrift
-@id	tray.quit	إنهاء
+@id	tray.practice	تدرّب الآن
+@id	tray.quit	إنهاء LexiDrift
 @id	notice.no_tray	تعذر إظهار الأيقونة بجانب الساعة. {details}
 @id	pad.title	جرّبه
 @id	pad.about	اكتب هنا لترى ما ستفعله لوحة المفاتيح. لا يُحفظ شيء هنا.

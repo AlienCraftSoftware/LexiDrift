@@ -19,7 +19,7 @@ pub fn view<'a>(app: &'a App, screen: &'a KeyboardScreen) -> Element<'a, Message
     .align_y(Center);
     let modes = KeyboardMode::ALL.map(|mode| mode_line(ui, mode, screen.settings.mode == mode));
     let suggest = Message::Keyboard(KeyboardChange::Suggest);
-    let tray = Message::Set(Setting::Tray(!app.settings.tray));
+    let tray = Message::Set(Setting::CloseToTray(!app.settings.close_to_tray));
     let content = column![
         ui.section(
             words(id::KEYBOARD_TITLE),
@@ -38,7 +38,7 @@ pub fn view<'a>(app: &'a App, screen: &'a KeyboardScreen) -> Element<'a, Message
         ),
         ui.section(
             words(id::OPTIONS_TRAY),
-            vec![ui.switch(words(id::OPTIONS_TRAY_ABOUT), app.settings.tray, tray)]
+            vec![ui.switch(words(id::OPTIONS_TRAY_ABOUT), app.settings.close_to_tray, tray)]
         ),
         ui.section(words(id::KEYBOARD_OFF_IN), off_in(ui, screen)),
         ui.section(
@@ -49,7 +49,12 @@ pub fn view<'a>(app: &'a App, screen: &'a KeyboardScreen) -> Element<'a, Message
             ]
         ),
     ];
-    column![header, scrollable(content.spacing(24)).height(Fill).width(Fill).spacing(8)].spacing(20).into()
+    column![
+        header,
+        scrollable(content.spacing(24).padding(iced::padding::right(16))).height(Fill).width(Fill).spacing(8)
+    ]
+    .spacing(20)
+    .into()
 }
 
 /// A mode to choose, with what it does beside it.

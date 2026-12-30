@@ -9,12 +9,16 @@
 @id	howto.app_languages	L’application n’est pas encore dans cette langue.
 @id	howto.round	Faire une série
 @id	howto.round_text	Choisissez votre clavier et appuyez sur **Commencer**. Tapez ce que vous voyez ou entendez, puis Entrée après chaque ligne.
+@id	howto.report	Après une série, trois jauges montrent le résultat, comparé seulement à vos propres séries passées. **Voir le rapport** liste chaque erreur. **Tous les rapports** ouvre les séries plus anciennes.
+@id	howto.pdf	**Enregistrer en PDF** crée un rapport à garder ou à imprimer, avec des graphiques et une explication des chiffres. Il montre des mots que vous avez tapés : choisissez qui le voit.
 @id	howto.mistakes	Voir vos erreurs
 @id	howto.mistakes_text	Ouvrez **Ma carte des erreurs**. Plus une touche est rouge, plus vous la ratez. Après quelques séries, **Ce que je sais déjà corriger** commence à se remplir.
 @id	howto.look	Rendre la lecture facile
 @id	howto.look_text	Choisissez la langue et les couleurs en haut. **Contraste élevé** existe en clair et en sombre.
+@id	howto.close	Si vous fermez la fenêtre, LexiDrift continue près de l’horloge. Pour l’arrêter, faites un clic droit sur son icône et choisissez **Quitter LexiDrift**.
 @id	howto.keyboard	Corriger dans les autres programmes
-@id	howto.keyboard_install	Cette partie est nouvelle et n’a été essayée que dans des tests. Lancez `install.cmd on`, puis appuyez sur Windows + Espace et choisissez LexiDrift. **Corriger dans les autres programmes** règle ce qu’il fait.
+@id	howto.keyboard_install	Cette partie est nouvelle et n’a été essayée que dans des tests. Lancez `install.cmd on`, puis appuyez sur Windows + Espace et choisissez LexiDrift. La roue dentée en haut ouvre les options.
+@id	howto.try	Dans les options, appuyez sur **Essayer** pour taper un mot et voir ce qu’il fait, et pourquoi.
 @id	howto.keyboard_use	Espace corrige un mot que vous ratez souvent. Retour arrière juste après rend votre mot. Tab accepte une suggestion.
 @id	howto.private	Tout reste sur votre ordinateur. Les champs de mot de passe ne sont pas touchés.
 @id	common.both	{first}, {second}
@@ -79,6 +83,60 @@
 @id	results.keys	Entrée ou Échap
 @id	results.no_mistakes	Aucune erreur.
 @id	results.fixed_it	{mistake} - vous l’avez corrigé
+@id	results.gauge_right	Juste du premier coup
+@id	results.gauge_speed	Mots par minute
+@id	results.gauge_fixed	Erreurs corrigées
+@id	results.of	{fixed} sur {mistakes}
+@id	results.first	Votre première de ce type
+@id	results.new_best	Votre record
+@id	results.level	Égal à votre record
+@id	results.your_best	Votre record : {best}
+@id	results.nice_catch	Bien vu
+@id	results.compared	Comparé seulement à vos propres séries passées : {kind}.
+@id	results.see_report	Voir le rapport
+@id	report.title	Rapport
+@id	report.all	Tous les rapports
+@id	report.kind	{text}, {how}, {keyboard}
+@id	report.mistakes	Erreurs de cette série
+@id	report.keys	Plus une touche est rouge, plus vous l’avez manquée dans cette série.
+@id	report.star	Votre record à ce moment-là
+@id	report.more	Afficher plus
+@id	report.none	Rien pour l’instant. Faites une série, puis revenez.
+@id	print.save	Enregistrer en PDF
+@id	print.saving	Création du PDF...
+@id	print.saved	Votre rapport est enregistré : {path}
+@id	print.no_edge	Microsoft Edge n’est pas sur cet ordinateur, alors le rapport s’est ouvert dans votre navigateur. Vous pouvez l’imprimer là : {path}
+@id	print.failed	Le PDF n’a pas pu être créé. {details}
+@id	print.made	Créé le {when}
+@id	print.rounds	Séries : {rounds}
+@id	print.over_time	Au fil du temps
+@id	print.over_time_about	Chaque point est une série, la plus ancienne d’abord. Une étoile est un nouveau record à ce moment-là.
+@id	print.common	Vos erreurs les plus fréquentes
+@id	print.count	{count} sur {tries}
+@id	print.all_rounds	Toutes les séries
+@id	print.when	Quand
+@id	print.what	Quoi
+@id	print.appendix	À propos de ces chiffres
+@id	print.collected	Comment vos résultats ont été recueillis
+@id	print.collected_keys	LexiDrift a montré ou lu une ligne et vous l’avez tapée. Il a enregistré chaque touche et son temps, seulement sur votre ordinateur.
+@id	print.collected_right	Juste du premier coup : les lettres justes avant toute correction. Une erreur que vous avez effacée compte aussi ici.
+@id	print.collected_speed	Mots par minute : 5 caractères comptent pour un mot. Le temps va de la première touche de la ligne à la dernière.
+@id	print.collected_compare	Une série est comparée seulement à vos propres séries passées du même type. Les séries de moins de {lines} lignes ne sont pas comparées.
+@id	print.collected_habit	Tout le monde se trompe. Une erreur est appelée habitude seulement si elle revient assez souvent, dans plus d’une série. Cela utilise une méthode de Wilson (1927).
+@id	print.science	La science derrière
+@id	print.science_fields	LexiDrift s’appuie sur deux domaines : comment on lit et on écrit, et comment on travaille avec un ordinateur.
+@id	print.science_kinds	Beaucoup de fautes sont une lettre fausse, oubliée ou en trop, ou deux lettres inversées [2]. LexiDrift classe les erreurs ainsi.
+@id	print.science_task	Dans une étude, des étudiants avec des troubles d’apprentissage oubliaient plus de lettres en dictée et tapaient plus lentement en copiant [1]. Voir et entendre sont donc séparés ici.
+@id	print.science_people	Chacun tape très différemment [3]. LexiDrift apprend donc de vous, pas d’une moyenne.
+@id	print.science_words	Près de 20% des erreurs des personnes dyslexiques sont de vrais mots, comme "form" pour "from" [13]. LexiDrift ne touche pas aux vrais mots, donc il ne corrige pas ces erreurs.
+@id	print.tested	Comment il a été testé
+@id	print.tested_made_up	Le correcteur a été testé sur de la frappe inventée, pas sur de vraies personnes. Il a corrigé {fixed} mots mal tapés sur {mistakes}, en a changé {wrong} en un autre mot faux, et a abîmé {spoiled} mots justes sur {right}.
+@id	print.tested_yours	Il est aussi testé sur vos propres séries. Chaque partie est corrigée seulement avec ce qui a été appris avant :
+@id	print.unknown	Ce que nous ne savons pas
+@id	print.unknown_help	LexiDrift aide-t-il ? Personne ne l’a testé avec un groupe de personnes.
+@id	print.unknown_limits	Les limites pour parler d’habitude ou de record sont nos propres choix, pas des résultats de recherche.
+@id	print.unknown_papers	Nous avons lu seulement les résumés des études, pas les textes complets.
+@id	print.papers	Études
 @id	map.title	Ma carte des erreurs
 @id	map.all_time	Depuis le début
 @id	map.last_session	Dernière session
@@ -195,10 +253,11 @@
 @id	keyboard.spelling_more	Utilise les listes de mots des langues ajoutées à Windows. Pour les autres, mettez des fichiers Hunspell comme fa.aff et fa.dic dans le dossier « dictionaries », à côté de vos séries.
 @id	home.automatic	Automatique : {language}
 @id	options.title	Options
-@id	options.tray	Icône près de l’horloge
-@id	options.tray_about	Changez de mode depuis tout programme. Si vous fermez la fenêtre, LexiDrift continue de tourner là.
+@id	options.tray	Fermer dans la zone de notification
+@id	options.tray_about	Si vous fermez la fenêtre, LexiDrift continue près de l’horloge. Cliquez sur son icône pour l’ouvrir. Un clic droit montre plus, et permet de quitter.
 @id	tray.open	Ouvrir LexiDrift
-@id	tray.quit	Quitter
+@id	tray.practice	S’exercer maintenant
+@id	tray.quit	Quitter LexiDrift
 @id	notice.no_tray	L’icône près de l’horloge n’a pas pu s’afficher. {details}
 @id	pad.title	Essayer
 @id	pad.about	Tapez ici pour voir ce que ferait le clavier. Rien n’est enregistré ici.

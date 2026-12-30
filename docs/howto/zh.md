@@ -35,6 +35,14 @@
 
 <p align="center"><img src="images/home.png" width="600" alt="做一轮练习"></p>
 
+一轮结束后，三个仪表显示结果，只与你自己以前的轮次比较。**See the report** 列出每个错误，**All reports** 打开以前的轮次。
+
+<p align="center"><img src="images/gauges.png" width="600" alt="做一轮练习"></p>
+
+<p align="center"><img src="images/report.png" width="600" alt="Report"></p>
+
+**Save as PDF** 会生成可保存或打印的报告，带有图表和数字说明。报告里有你输入过的词，请自己决定给谁看。
+
 ## 2. 查看你的错误
 
 打开 **My mistake map**（错误地图）。键越红，说明你越常按错。练几轮之后，**What I can fix now**（现在能更正的）会逐渐变多。
@@ -47,11 +55,17 @@
 
 <p align="center"><img src="images/contrast.png" width="600" alt="让阅读更轻松"></p>
 
+关闭窗口后，LexiDrift 会继续在时钟旁运行。要彻底退出，请右键点击那里的图标，选择 **Quit LexiDrift**。
+
 ## 4. 在其他程序中更正输入
 
-这部分是新的，只在测试中试过。运行 `install.cmd on`，然后按 Windows + 空格，选择 LexiDrift。在 **Fix my typing in other programs** 中设置它做什么。
+这部分是新的，只在测试中试过。运行 `install.cmd on`，然后按 Windows + 空格，选择 LexiDrift。顶部的齿轮打开选项。
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="在其他程序中更正输入"></p>
+
+在选项中按 **Try it**，输入一个词，看看它做什么，以及为什么。
+
+<p align="center"><img src="images/pad.png" width="600" alt="Try it"></p>
 
 空格会更正你常打错的词。紧接着按 Backspace 可以恢复你原来的词。Tab 接受建议。
 

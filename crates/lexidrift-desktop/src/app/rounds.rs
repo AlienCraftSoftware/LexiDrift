@@ -1,6 +1,6 @@
 //! One round from the first line to the last, and the user's own text.
 
-use super::{App, Done, Screen, micros, now_ms};
+use super::{App, Done, Screen, Show, micros, now_ms};
 use crate::store::{Book, SessionFile, Store};
 use lexidrift_core::analyze::analyze;
 use lexidrift_core::plan::{Line, built_in_lines, least_practised, text_line};
@@ -137,9 +137,10 @@ impl App {
         }
         if !round.finished.is_empty() {
             self.rounds_done += 1;
-            self.done.extend(round.finished.iter().cloned());
+            let id = round.finished[0].round;
+            self.done.extend(round.finished);
             self.learn();
-            self.screen = Screen::Results(round.finished);
+            self.show(Show::Gauges(id));
         }
     }
 

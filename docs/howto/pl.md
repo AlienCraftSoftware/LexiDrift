@@ -35,6 +35,14 @@ Wybierz klawiaturę i naciśnij **Start**. Pisz to, co widzisz lub słyszysz, a 
 
 <p align="center"><img src="images/home.png" width="600" alt="Zrób rundę"></p>
 
+Po rundzie trzy wskaźniki pokazują, jak poszło, w porównaniu tylko z twoimi wcześniejszymi rundami. **See the report** wymienia każdy błąd. **All reports** otwiera starsze rundy.
+
+<p align="center"><img src="images/gauges.png" width="600" alt="Zrób rundę"></p>
+
+<p align="center"><img src="images/report.png" width="600" alt="Report"></p>
+
+**Save as PDF** tworzy raport do zachowania lub wydrukowania, z wykresami i objaśnieniem liczb. Widać w nim wpisane przez ciebie słowa, więc zdecyduj, kto go zobaczy.
+
 ## 2. Zobacz swoje błędy
 
 Otwórz **My mistake map** (mapa błędów). Im bardziej czerwony klawisz, tym częściej się na nim mylisz. Po kilku rundach zacznie się zapełniać **What I can fix now** (co już poprawia).
@@ -47,11 +55,17 @@ Język i kolory wybierzesz u góry. **High Contrast** (wysoki kontrast) jest w w
 
 <p align="center"><img src="images/contrast.png" width="600" alt="Ułatw sobie czytanie"></p>
 
+Po zamknięciu okna LexiDrift działa dalej obok zegara. Aby go zakończyć, kliknij tam jego ikonę prawym przyciskiem i wybierz **Quit LexiDrift**.
+
 ## 4. Poprawiaj pisanie w innych programach
 
-Ta część jest nowa i sprawdzona tylko w testach. Uruchom `install.cmd on`, potem naciśnij Windows + spacja i wybierz LexiDrift. W **Fix my typing in other programs** ustawisz, co ma robić.
+Ta część jest nowa i sprawdzona tylko w testach. Uruchom `install.cmd on`, potem naciśnij Windows + spacja i wybierz LexiDrift. Koło zębate u góry otwiera opcje.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Poprawiaj pisanie w innych programach"></p>
+
+W opcjach naciśnij **Try it**, wpisz słowo i zobacz, co robi i dlaczego.
+
+<p align="center"><img src="images/pad.png" width="600" alt="Try it"></p>
 
 Spacja poprawia słowo, w którym często się mylisz. Backspace zaraz po niej przywraca twoje słowo. Tab przyjmuje podpowiedź.
 

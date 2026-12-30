@@ -1,16 +1,24 @@
-//! The icon by the clock: changes what the system keyboard does without opening the window.
+//! The icon by the clock. A click brings the window back. Its menu opens a screen, changes what the system keyboard
+//! does, and ends the app.
 
-use crate::app::{KeyboardChange, Message};
+use crate::app::{KeyboardChange, Message, Place};
 use crate::outside;
 use lexidrift_core::keyboard::{KeyboardMode, KeyboardSettings};
-use lexidrift_i18n::{Translator, id};
+use lexidrift_i18n::{Text, Translator, id};
 use std::sync::{Arc, Once};
 use tray_icon::menu::{CheckMenuItem, Menu, MenuEvent, MenuItem, PredefinedMenuItem};
-use tray_icon::{Icon, TrayIcon, TrayIconBuilder};
+use tray_icon::{Icon, MouseButton, MouseButtonState, TrayIcon, TrayIconBuilder, TrayIconEvent};
 
 const OPEN: &str = "open";
 const SUGGEST: &str = "suggest";
 const QUIT: &str = "quit";
+
+const PLACES: [(Place, Text); 4] = [
+    (Place::Practice, id::TRAY_PRACTICE),
+    (Place::Map, id::MAP_TITLE),
+    (Place::Pad, id::PAD_TITLE),
+    (Place::Options, id::OPTIONS_TITLE),
+];
 
 pub struct Tray {
     icon: TrayIcon,
@@ -28,7 +36,13 @@ impl Tray {
                     outside::send(message);
                 }
             })));
+            TrayIconEvent::set_event_handler(Some(|event: TrayIconEvent| {
+                if is_click(&event) {
+                    outside::send(Message::ShowWindow);
+                }
+            }));
         });
+        let line = |name: &str, text: Text| MenuItem::with_id(name, words.text(text), true, None);
         let item = |mode: KeyboardMode| {
             CheckMenuItem::with_id(format!("{mode:?}"), words.text(mode_name(mode)), true, false, None)
         };
@@ -37,20 +51,30 @@ impl Tray {
         let suggest = CheckMenuItem::with_id(SUGGEST, suggest, true, false, None);
         let menu = Menu::new();
         let build = || -> tray_icon::menu::Result<()> {
+            menu.append(&line(OPEN, id::TRAY_OPEN))?;
+            menu.append(&PredefinedMenuItem::separator())?;
+            for (place, text) in PLACES {
+                menu.append(&line(&format!("{place:?}"), text))?;
+            }
+            menu.append(&PredefinedMenuItem::separator())?;
+            // Says what the modes below are about.
+            menu.append(&MenuItem::new(words.text(id::KEYBOARD_TITLE), false, None))?;
             for (_, item) in &modes {
                 menu.append(item)?;
             }
-            menu.append(&PredefinedMenuItem::separator())?;
             menu.append(&suggest)?;
             menu.append(&PredefinedMenuItem::separator())?;
-            menu.append(&MenuItem::with_id(OPEN, words.text(id::TRAY_OPEN), true, None))?;
-            menu.append(&MenuItem::with_id(QUIT, words.text(id::TRAY_QUIT), true, None))
+            menu.append(&line(QUIT, id::TRAY_QUIT))
         };
         build().map_err(|e| e.to_string())?;
         let logo = image::load_from_memory(crate::LOGO).map_err(|e| e.to_string())?.into_rgba8();
         let (width, height) = logo.dimensions();
         let icon = Icon::from_rgba(logo.into_raw(), width, height).map_err(|e| e.to_string())?;
-        let icon = TrayIconBuilder::new().with_icon(icon).with_menu(Box::new(menu)).build();
+        let icon = TrayIconBuilder::new()
+            .with_icon(icon)
+            .with_menu(Box::new(menu))
+            .with_menu_on_left_click(false)
+            .build();
         let tray = Self { icon: icon.map_err(|e| e.to_string())?, modes, suggest };
         tray.show(words, settings);
         Ok(tray)
@@ -67,12 +91,23 @@ impl Tray {
     }
 }
 
+/// The left button, when it is let go.
+fn is_click(event: &TrayIconEvent) -> bool {
+    matches!(
+        event,
+        TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, .. }
+    )
+}
+
 fn pressed(name: &str) -> Option<Message> {
     match name {
         OPEN => Some(Message::ShowWindow),
         QUIT => Some(Message::Quit),
         SUGGEST => Some(Message::Keyboard(KeyboardChange::Suggest)),
         _ => {
+            if let Some((place, _)) = PLACES.into_iter().find(|(p, _)| format!("{p:?}") == name) {
+                return Some(Message::Go(place));
+            }
             let mode = KeyboardMode::ALL.into_iter().find(|m| format!("{m:?}") == name)?;
             Some(Message::Keyboard(KeyboardChange::Mode(mode)))
         }
@@ -97,6 +132,10 @@ mod tests {
         for mode in KeyboardMode::ALL {
             let message = pressed(&format!("{mode:?}"));
             assert!(matches!(message, Some(Message::Keyboard(KeyboardChange::Mode(m))) if m == mode));
+        }
+        for (place, _) in PLACES {
+            let message = pressed(&format!("{place:?}"));
+            assert!(matches!(message, Some(Message::Go(p)) if p == place));
         }
         assert!(matches!(pressed(SUGGEST), Some(Message::Keyboard(KeyboardChange::Suggest))));
         assert!(matches!(pressed(OPEN), Some(Message::ShowWindow)));

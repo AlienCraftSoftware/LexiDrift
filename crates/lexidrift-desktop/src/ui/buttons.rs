@@ -70,6 +70,16 @@ impl Ui {
         self.choice(name, false, message)
     }
 
+    /// A whole line of a list to press.
+    pub fn line_button<'a, M: Clone + 'a>(
+        self,
+        content: impl Into<Element<'a, M>>,
+        message: M,
+    ) -> Button<'a, M> {
+        let look = self.quiet_look();
+        button(content).padding([10, 16]).style(move |_, status| look.style(status)).on_press(message)
+    }
+
     /// One of several options. The chosen one is tinted, with a thick edge.
     pub fn choice<'a, M: Clone + 'a>(
         self,

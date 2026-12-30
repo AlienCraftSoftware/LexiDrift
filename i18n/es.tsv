@@ -9,12 +9,16 @@
 @id	howto.app_languages	La aplicación aún no está en este idioma.
 @id	howto.round	Haz una ronda
 @id	howto.round_text	Elige tu teclado y pulsa **Empezar**. Escribe lo que ves u oyes y pulsa Intro después de cada línea.
+@id	howto.report	Tras una ronda, tres indicadores muestran cómo fue, comparada solo con tus rondas anteriores. **Ver el informe** muestra cada error. **Todos los informes** abre rondas anteriores.
+@id	howto.pdf	**Guardar como PDF** crea un informe para guardar o imprimir, con gráficos y una explicación de los números. Muestra palabras que escribiste, así que elige quién lo ve.
 @id	howto.mistakes	Mira tus errores
 @id	howto.mistakes_text	Abre **Mi mapa de errores**. Cuanto más roja es una tecla, más fallas en ella. Tras unas rondas, **Lo que ya puedo corregir** empieza a llenarse.
 @id	howto.look	Haz que sea fácil de leer
 @id	howto.look_text	Elige el idioma y los colores arriba. **Alto contraste** existe en claro y oscuro.
+@id	howto.close	Al cerrar la ventana, LexiDrift sigue funcionando junto al reloj. Para terminarlo, haz clic derecho en su icono y elige **Salir de LexiDrift**.
 @id	howto.keyboard	Corrige en otros programas
-@id	howto.keyboard_install	Esta parte es nueva y solo se ha probado en pruebas. Ejecuta `install.cmd on`, pulsa Windows + Espacio y elige LexiDrift. **Corregir en otros programas** decide lo que hace.
+@id	howto.keyboard_install	Esta parte es nueva y solo se ha probado en pruebas. Ejecuta `install.cmd on`, pulsa Windows + Espacio y elige LexiDrift. El engranaje de arriba abre las opciones.
+@id	howto.try	Pulsa **Probar** en las opciones para escribir una palabra y ver qué hace, y por qué.
 @id	howto.keyboard_use	Espacio corrige una palabra que sueles escribir mal. Retroceso justo después devuelve tu palabra. Tab acepta una sugerencia.
 @id	howto.private	Todo se queda en tu ordenador. No toca los campos de contraseña.
 @id	common.both	{first}, {second}
@@ -79,6 +83,60 @@
 @id	results.keys	Intro o Esc
 @id	results.no_mistakes	Ningún error.
 @id	results.fixed_it	{mistake} - lo corregiste
+@id	results.gauge_right	Bien a la primera
+@id	results.gauge_speed	Palabras por minuto
+@id	results.gauge_fixed	Errores que corregiste
+@id	results.of	{fixed} de {mistakes}
+@id	results.first	Tu primera de este tipo
+@id	results.new_best	Tu mejor marca
+@id	results.level	Igual que tu mejor marca
+@id	results.your_best	Tu mejor marca: {best}
+@id	results.nice_catch	Bien visto
+@id	results.compared	Comparado solo con tus rondas anteriores: {kind}.
+@id	results.see_report	Ver el informe
+@id	report.title	Informe
+@id	report.all	Todos los informes
+@id	report.kind	{text}, {how}, {keyboard}
+@id	report.mistakes	Errores de esta ronda
+@id	report.keys	Cuanto más roja es una tecla, más veces la fallaste en esta ronda.
+@id	report.star	Tu mejor marca en ese momento
+@id	report.more	Mostrar más
+@id	report.none	Aún no hay rondas. Haz una y vuelve.
+@id	print.save	Guardar como PDF
+@id	print.saving	Creando el PDF...
+@id	print.saved	Tu informe está guardado: {path}
+@id	print.no_edge	Microsoft Edge no está en este ordenador, así que el informe se abrió en tu navegador. Puedes imprimirlo allí: {path}
+@id	print.failed	No se pudo crear el PDF. {details}
+@id	print.made	Creado el {when}
+@id	print.rounds	Rondas: {rounds}
+@id	print.over_time	Con el tiempo
+@id	print.over_time_about	Cada punto es una ronda, la más antigua primero. Una estrella es una nueva mejor marca en ese momento.
+@id	print.common	Tus errores más comunes
+@id	print.count	{count} de {tries}
+@id	print.all_rounds	Todas las rondas
+@id	print.when	Cuándo
+@id	print.what	Qué
+@id	print.appendix	Sobre estos números
+@id	print.collected	Cómo se reunieron tus resultados
+@id	print.collected_keys	LexiDrift mostró o leyó una línea y tú la escribiste. Guardó cada tecla y su tiempo, solo en tu ordenador.
+@id	print.collected_right	Bien a la primera: las letras correctas antes de corregir nada. Un error que borraste también cuenta aquí.
+@id	print.collected_speed	Palabras por minuto: 5 caracteres cuentan como una palabra. El tiempo va de la primera tecla de la línea a la última.
+@id	print.collected_compare	Una ronda se compara solo con tus propias rondas anteriores del mismo tipo. Las rondas con menos de {lines} líneas no se comparan.
+@id	print.collected_habit	Todos fallamos a veces. Un error se llama hábito solo cuando vuelve bastantes veces y en más de una ronda. Usa un método de Wilson (1927).
+@id	print.science	La ciencia detrás
+@id	print.science_fields	LexiDrift se apoya en dos campos: cómo leemos y deletreamos, y cómo trabajamos con ordenadores.
+@id	print.science_kinds	Muchos errores son una letra equivocada, que falta o que sobra, o dos letras cambiadas de orden [2]. LexiDrift ordena los errores en estos tipos.
+@id	print.science_task	En un estudio, estudiantes con trastornos del aprendizaje omitieron más letras en el dictado y escribieron más despacio al copiar [1]. Por eso aquí separamos ver y oír.
+@id	print.science_people	Cada persona escribe de forma muy distinta [3]. Por eso LexiDrift aprende de ti, no de un promedio.
+@id	print.science_words	Casi el 20% de los errores de las personas con dislexia son palabras reales, como "form" por "from" [13]. LexiDrift no toca las palabras reales, así que no corrige estos.
+@id	print.tested	Cómo se probó
+@id	print.tested_made_up	El corrector se probó con escritura inventada, no con personas reales. Corrigió {fixed} de {mistakes} palabras mal escritas, cambió {wrong} por otra palabra equivocada y estropeó {spoiled} de {right} palabras correctas.
+@id	print.tested_yours	También se prueba con tus propias rondas. Cada parte se corrige solo con lo aprendido antes:
+@id	print.unknown	Lo que no sabemos
+@id	print.unknown_help	¿Ayuda LexiDrift? Nadie lo ha probado con un grupo de personas.
+@id	print.unknown_limits	Los límites de lo que es un hábito o una mejor marca los elegimos nosotros; no son resultados de investigación.
+@id	print.unknown_papers	Solo leímos los resúmenes breves de los estudios, no los textos completos.
+@id	print.papers	Estudios
 @id	map.title	Mi mapa de errores
 @id	map.all_time	Todo el tiempo
 @id	map.last_session	Última sesión
@@ -195,10 +253,11 @@
 @id	keyboard.spelling_more	Usa las listas de palabras de los idiomas que añadiste a Windows. Para otros, pon archivos Hunspell como fa.aff y fa.dic en la carpeta "dictionaries", junto a tus rondas.
 @id	home.automatic	Automático: {language}
 @id	options.title	Opciones
-@id	options.tray	Icono junto al reloj
-@id	options.tray_about	Cambia de modo desde cualquier programa. Al cerrar la ventana, LexiDrift sigue funcionando ahí.
+@id	options.tray	Cerrar a la bandeja del sistema
+@id	options.tray_about	Al cerrar la ventana, LexiDrift sigue funcionando junto al reloj. Haz clic en su icono para abrirlo, o clic derecho para ver más y para salir.
 @id	tray.open	Abrir LexiDrift
-@id	tray.quit	Salir
+@id	tray.practice	Practicar ahora
+@id	tray.quit	Salir de LexiDrift
 @id	notice.no_tray	No se pudo mostrar el icono junto al reloj. {details}
 @id	pad.title	Probar
 @id	pad.about	Escribe aquí para ver lo que haría el teclado. Aquí no se guarda nada.

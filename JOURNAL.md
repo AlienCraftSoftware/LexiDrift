@@ -2,6 +2,64 @@
 
 Newest entry first.
 
+## 2026-12-29 - Reports as PDF
+
+Asked by the owner, who said yes to the plan. **Save as PDF** is on a round's report and on All reports. The file goes to
+`reports` in the data folder and opens. Always light, in the person's own accent colour.
+The app writes one page (`print/`), and Microsoft Edge turns it into a PDF, because Edge comes with Windows and sets Arabic
+right. No new library. The page may load nothing, and its temporary folder is removed. Without Edge, the page opens in the
+browser; that path was not tried, as this computer has Edge.
+Charts: the gauges, right first time and speed over time, the keyboard, and the most common mistakes. Rounds of different
+kinds are never in one line. A mistake made once is not "common", so it is not in that chart.
+The appendix says how results are collected, the science, the tests and what is not known. A test compares its numbers
+and papers with `docs/science`. Looked at in English and Arabic; the other six languages are only checked by tests.
+
+## 2026-12-29 - Gauges after a round, reports, and slides to share
+
+Asked by the owner. A round now ends with three gauges: right first time, words a minute, and mistakes fixed. A star marks
+a new best. From there: the report of that round, and all reports, old rounds too.
+A round is compared only with the person's own earlier rounds with the same keyboard, text and way of asking
+(`core/src/score.rs`), because hearing a line is harder to compare with seeing it. Rounds under three lines neither get nor
+set a best. A star means "best when typed", so a later round never takes it away. The speed gauge is full at the
+person's own best, as there is no right speed. No streaks, no ranking, no movement, no red gauge.
+The report colours a key after one try, the map after five: one round asks for most letters only once or twice.
+The how-to guide shows both pages in every language. In the pictures, most mistakes are marked as fixed by hand,
+because the made-up typist never goes back.
+Rows of buttons now wrap, and the gauges fit, in the smallest window (720 wide), looked at in English, German and French.
+`docs/promos/20261229/intro.pdf` is eight slides for sharing. `make.py` makes it from `intro.html`; Python, as the owner asked. Its test numbers come from
+`docs/science/README.md`, with their limits beside them.
+
+## 2026-12-29 - Closing goes to the tray, a fuller menu, and a playground start
+
+Asked by the owner. Closing the window now hides it by the clock from the start; the option turns this off. The setting
+is `close_to_tray`, a new name, because old files hold `"tray": false` from the old default, not from a choice.
+Minimizing is unchanged: the taskbar. Without an icon, closing ends the app, so it can never be lost.
+The menu now opens a round, the map, Try it or the options (`app/go.rs`), and its last line really quits. A left click
+opens the window. A round on its way is finished, not thrown away, when a menu line or Quit interrupts it.
+`run.cmd --playground` opens Try it, also when LexiDrift runs already. Tests never make a real icon.
+
+## 2026-12-29 - More research, in docs/science/references
+
+Asked by the owner. 17 more papers, and the 9 old ones moved there, so the list has one home. Each has a summary in our own
+words; no copies of papers. Only abstracts were read, and each title and doi was checked.
+It shows a gap: nearly 20% of dyslexic mistakes are real words [13], which the corrector leaves alone. Two studies of
+learning to type disagree [11] [12]; both are kept.
+
+## 2026-12-29 - The two fields behind LexiDrift
+
+The owner named them: applied psycholinguistics and computational HCI. They now open `docs/science/README.md`, not a
+page of their own. Changed from the owner's text to match the app: nearby keys instead of X/Y positions, no running
+statistics (numbers are worked out again from the saved keys), and letter swaps without calling them dyslexia.
+
+## 2026-12-29 - The how-to pictures keep up with the app
+
+The owner found them old: the options and the gear were missing. They had been taken by hand with a script outside the
+repo, and nothing checked them. Now a test draws them from the real screens with made-up typing, in software, and fails
+when one no longer matches; the tests gate then stops the commit. The guides now explain the gear and Try it in all 23
+languages (machine-written). Not covered: `bubble.png`, which the Windows keyboard draws.
+The pictures leave out the data folder line, which would show a user name. The rule against words in the code now skips
+folders of tests too.
+
 ## 2026-12-29 - Try it: a test pad
 
 Asked by the owner, to tune faster. What Space and Backspace do moved from the Windows driver to the core

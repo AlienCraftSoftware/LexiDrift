@@ -9,11 +9,15 @@
 @id	howto.app_languages	Själva appen finns ännu inte på det här språket.
 @id	howto.round	Gör en omgång
 @id	howto.round_text	Välj ditt tangentbord och tryck på **Start**. Skriv det du ser eller hör och tryck på Enter efter varje rad.
+@id	howto.report	Efter en omgång visar tre mätare hur det gick, bara jämfört med dina egna tidigare omgångar. **See the report** listar varje fel. **All reports** öppnar äldre omgångar.
+@id	howto.pdf	**Save as PDF** gör en rapport att spara eller skriva ut, med diagram och en förklaring av siffrorna. Den visar ord som du har skrivit, så välj vem som får se den.
 @id	howto.mistakes	Se dina fel
 @id	howto.mistakes_text	Öppna **My mistake map** (felkartan). Ju rödare en tangent är, desto oftare blir den fel. Efter några omgångar börjar **What I can fix now** (det som redan rättas) fyllas.
 @id	howto.look	Gör det lätt att läsa
 @id	howto.look_text	Välj språk och färger högst upp. **High Contrast** (hög kontrast) finns i ljust och mörkt.
+@id	howto.close	När du stänger fönstret fortsätter LexiDrift att köra vid klockan. Avsluta genom att högerklicka på ikonen där och välja **Quit LexiDrift**.
 @id	howto.keyboard	Rätta skrivandet i andra program
-@id	howto.keyboard_install	Den här delen är ny och bara prövad i tester. Kör `install.cmd on`, tryck på Windows + blanksteg och välj LexiDrift. I **Fix my typing in other programs** väljer du vad det gör.
+@id	howto.keyboard_install	Den här delen är ny och bara prövad i tester. Kör `install.cmd on`, tryck på Windows + blanksteg och välj LexiDrift. Kugghjulet högst upp öppnar alternativen.
+@id	howto.try	Tryck på **Try it** i alternativen, skriv ett ord och se vad det gör, och varför.
 @id	howto.keyboard_use	Blanksteg rättar ett ord du ofta skriver fel. Backsteg direkt efter tar tillbaka ditt ord. Tabb godtar ett förslag.
 @id	howto.private	Allt stannar på din dator. Lösenordsfält lämnas i fred.

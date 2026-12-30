@@ -56,6 +56,10 @@ Double-click `run.cmd`, or:
 cargo run --release -p lexidrift-desktop
 ```
 
+`run.cmd --playground` opens straight on **Try it**, where you can test the corrections.
+
+Closing the window keeps LexiDrift by the clock. Right-click its icon to quit, or turn this off in the options.
+
 Windows, with Rust 1.95 or newer. Listening rounds use the voices installed in Windows.
 
 - **Enter** next line, **Tab** hear it again, **Esc** stop.

@@ -9,12 +9,16 @@
 @id	howto.app_languages	Uygulamanın kendisi henüz bu dilde değil.
 @id	howto.round	Bir tur yapın
 @id	howto.round_text	Klavyenizi seçin ve **Başla** düğmesine basın. Gördüğünüzü veya duyduğunuzu yazın, her satırdan sonra Enter’a basın.
+@id	howto.report	Bir turdan sonra üç gösterge, yalnızca kendi önceki turlarınıza göre nasıl gittiğini gösterir. **Raporu gör** her hatayı listeler. **Tüm raporlar** eski turları açar.
+@id	howto.pdf	**PDF olarak kaydet**, saklamak ya da yazdırmak için grafikli ve sayıları açıklayan bir rapor hazırlar. Yazdığınız sözcükleri gösterir, bu yüzden kimin göreceğini siz seçin.
 @id	howto.mistakes	Hatalarınızı görün
 @id	howto.mistakes_text	**Hata haritam** ekranını açın. Bir tuş ne kadar kırmızıysa onda o kadar sık hata yapıyorsunuz. Birkaç turdan sonra **Şimdi düzeltebildiklerim** dolmaya başlar.
 @id	howto.look	Okumayı kolaylaştırın
 @id	howto.look_text	Dili ve renkleri üstten seçin. **Yüksek karşıtlık** açık ve koyu olarak var.
+@id	howto.close	Pencereyi kapattığınızda LexiDrift saatin yanında çalışmayı sürdürür. Kapatmak için oradaki simgesine sağ tıklayıp **LexiDrift'ten çık** seçin.
 @id	howto.keyboard	Diğer programlarda yazınızı düzeltin
-@id	howto.keyboard_install	Bu bölüm yeni ve yalnızca testlerde denendi. `install.cmd on` dosyasını çalıştırın, sonra Windows + Boşluk’a basıp LexiDrift’i seçin. Ne yapacağını **Diğer programlarda yazımı düzelt** belirler.
+@id	howto.keyboard_install	Bu bölüm yeni ve yalnızca testlerde denendi. `install.cmd on` dosyasını çalıştırın, sonra Windows + Boşluk’a basıp LexiDrift’i seçin. Üstteki dişli seçenekleri açar.
+@id	howto.try	Seçeneklerde **Dene**’ye basın, bir sözcük yazın, ne yaptığını ve nedenini görün.
 @id	howto.keyboard_use	Boşluk, sık yanlış yazdığınız sözcüğü düzeltir. Hemen ardından Backspace sizin sözcüğünüzü geri getirir. Tab öneriyi kabul eder.
 @id	howto.private	Her şey bilgisayarınızda kalır. Parola kutularına dokunulmaz.
 @id	common.both	{first}, {second}
@@ -79,6 +83,60 @@
 @id	results.keys	Enter veya Esc
 @id	results.no_mistakes	Hiç hata yok.
 @id	results.fixed_it	{mistake} - siz düzelttiniz
+@id	results.gauge_right	İlk seferde doğru
+@id	results.gauge_speed	Dakikada sözcük
+@id	results.gauge_fixed	Düzelttiğiniz hatalar
+@id	results.of	{fixed} / {mistakes}
+@id	results.first	Bu türdeki ilk turunuz
+@id	results.new_best	En iyi sonucunuz
+@id	results.level	En iyi sonucunuz kadar iyi
+@id	results.your_best	En iyi sonucunuz: {best}
+@id	results.nice_catch	İyi yakaladınız
+@id	results.compared	Yalnızca kendi önceki turlarınızla karşılaştırıldı: {kind}.
+@id	results.see_report	Raporu gör
+@id	report.title	Rapor
+@id	report.all	Tüm raporlar
+@id	report.kind	{text}, {how}, {keyboard}
+@id	report.mistakes	Bu turdaki hatalar
+@id	report.keys	Bir tuş ne kadar kırmızıysa, bu turda onu o kadar sık kaçırdınız.
+@id	report.star	O zamanki en iyi sonucunuz
+@id	report.more	Daha fazla göster
+@id	report.none	Henüz tur yok. Bir tur yapın, sonra geri gelin.
+@id	print.save	PDF olarak kaydet
+@id	print.saving	PDF hazırlanıyor...
+@id	print.saved	Raporunuz kaydedildi: {path}
+@id	print.no_edge	Bu bilgisayarda Microsoft Edge yok, bu yüzden rapor tarayıcınızda açıldı. Oradan yazdırabilirsiniz: {path}
+@id	print.failed	PDF oluşturulamadı. {details}
+@id	print.made	Oluşturulma: {when}
+@id	print.rounds	Turlar: {rounds}
+@id	print.over_time	Zaman içinde
+@id	print.over_time_about	Her nokta bir turdur, en eskisi önce gelir. Yıldız, o zamanki yeni en iyi sonuçtur.
+@id	print.common	En sık yaptığınız hatalar
+@id	print.count	{count} / {tries}
+@id	print.all_rounds	Tüm turlar
+@id	print.when	Ne zaman
+@id	print.what	Tür
+@id	print.appendix	Bu sayılar hakkında
+@id	print.collected	Sonuçlarınız nasıl toplandı
+@id	print.collected_keys	LexiDrift bir satır gösterdi ya da okudu, siz de yazdınız. Her tuşu ve zamanını yalnızca bilgisayarınıza kaydetti.
+@id	print.collected_right	İlk seferde doğru: hiçbir düzeltme yapılmadan önce doğru olan harfler. Sildiğiniz bir hata da burada sayılır.
+@id	print.collected_speed	Dakikada sözcük: 5 karakter bir sözcük sayılır. Süre, satırın ilk tuşundan son tuşuna kadar işler.
+@id	print.collected_compare	Bir tur yalnızca aynı türdeki kendi önceki turlarınızla karşılaştırılır. {lines} satırdan kısa turlar karşılaştırılmaz.
+@id	print.collected_habit	Herkes yanılır. Bir hataya, ancak yeterince sık ve birden fazla turda tekrarlanırsa alışkanlık denir. Bunun için Wilson'ın (1927) yöntemi kullanılır.
+@id	print.science	Arkasındaki bilim
+@id	print.science_fields	LexiDrift iki alana dayanır: insanların nasıl okuyup yazdığı ve bilgisayarla nasıl çalıştığı.
+@id	print.science_kinds	Birçok yazım hatası tek bir yanlış, eksik ya da fazla harftir, ya da yer değiştirmiş iki harftir [2]. LexiDrift hataları bu türlere ayırır.
+@id	print.science_task	Bir çalışmada, öğrenme bozukluğu olan öğrenciler dikte sırasında daha çok harf atladı ve kopyalarken daha yavaş yazdı [1]. Bu yüzden burada görme ve duyma ayrı tutulur.
+@id	print.science_people	İnsanlar çok farklı biçimlerde yazar [3]. Bu yüzden LexiDrift bir ortalamadan değil, sizden öğrenir.
+@id	print.science_words	Disleksisi olan kişilerin hatalarının yaklaşık %20'si gerçek sözcüklerdir, örneğin "from" yerine "form" [13]. LexiDrift gerçek sözcüklere dokunmaz, bu yüzden bunları düzeltmez.
+@id	print.tested	Nasıl test edildi
+@id	print.tested_made_up	Düzeltici gerçek kişilerle değil, uydurma yazılarla test edildi. {mistakes} yanlış sözcükten {fixed} tanesini düzeltti, {wrong} tanesini başka bir yanlış sözcüğe çevirdi ve {right} doğru sözcükten {spoiled} tanesini bozdu.
+@id	print.tested_yours	Kendi turlarınızla da test edilir. Her bölüm yalnızca ondan önce öğrenilenlerle düzeltilir:
+@id	print.unknown	Bilmediklerimiz
+@id	print.unknown_help	LexiDrift yardımcı oluyor mu? Bunu bir grup insanla kimse test etmedi.
+@id	print.unknown_limits	Neyin alışkanlık ya da en iyi sonuç sayılacağının sınırlarını biz seçtik; bunlar araştırma sonucu değildir.
+@id	print.unknown_papers	Çalışmaların yalnızca kısa özetlerini okuduk, tam metinlerini değil.
+@id	print.papers	Çalışmalar
 @id	map.title	Hata haritam
 @id	map.all_time	Tüm zamanlar
 @id	map.last_session	Son oturum
@@ -195,10 +253,11 @@
 @id	keyboard.spelling_more	Windows'a eklediğiniz dillerin sözcük listelerini kullanır. Diğerleri için fa.aff ve fa.dic gibi Hunspell dosyalarını turlarınızın yanındaki "dictionaries" klasörüne koyun.
 @id	home.automatic	Otomatik: {language}
 @id	options.title	Seçenekler
-@id	options.tray	Saatin yanındaki simge
-@id	options.tray_about	Her programdan mod değiştirin. Pencereyi kapattığınızda LexiDrift orada çalışmayı sürdürür.
+@id	options.tray	Sistem tepsisine kapat
+@id	options.tray_about	Pencereyi kapattığınızda LexiDrift saatin yanında çalışmayı sürdürür. Açmak için simgesine tıklayın. Daha fazlası ve çıkmak için sağ tıklayın.
 @id	tray.open	LexiDrift'i aç
-@id	tray.quit	Çık
+@id	tray.practice	Şimdi alıştırma yap
+@id	tray.quit	LexiDrift'ten çık
 @id	notice.no_tray	Saatin yanındaki simge gösterilemedi. {details}
 @id	pad.title	Dene
 @id	pad.about	Klavyenin ne yapacağını görmek için buraya yazın. Burada hiçbir şey kaydedilmez.

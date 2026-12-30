@@ -35,6 +35,14 @@ Choose your keyboard and press **Start**. Type what you see or hear, and press E
 
 <p align="center"><img src="images/home.png" width="600" alt="Do a round"></p>
 
+After a round, three gauges show how it went, compared only with your own earlier rounds. **See the report** lists each mistake. **All reports** opens older rounds.
+
+<p align="center"><img src="images/gauges.png" width="600" alt="Do a round"></p>
+
+<p align="center"><img src="images/report.png" width="600" alt="Report"></p>
+
+**Save as PDF** makes a report to keep or print, with charts and an explanation of the numbers. It shows words you typed, so choose who sees it.
+
 ## 2. See your mistakes
 
 Open **My mistake map**. The redder a key, the more often you miss it. After a few rounds, **What I can fix now** begins to fill.
@@ -47,11 +55,17 @@ Choose the language and the colours at the top. **High Contrast** comes in light
 
 <p align="center"><img src="images/contrast.png" width="600" alt="Make it easy to read"></p>
 
+Closing the window keeps LexiDrift running by the clock. To end it, right-click its icon there and choose **Quit LexiDrift**.
+
 ## 4. Fix your typing in other programs
 
-This part is new and only tried in tests. Run `install.cmd on`, then press Windows + Space and choose LexiDrift. **Fix my typing in other programs** sets what it does.
+This part is new and only tried in tests. Run `install.cmd on`, then press Windows + Space and choose LexiDrift. The gear at the top opens the options.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Fix your typing in other programs"></p>
+
+Press **Try it** in the options to type a word and see what it does, and why.
+
+<p align="center"><img src="images/pad.png" width="600" alt="Try it"></p>
 
 Space fixes a word you often get wrong. Backspace right after it brings your word back. Tab takes a suggestion.
 

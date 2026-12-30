@@ -2,6 +2,7 @@
 
 mod buttons;
 mod caption;
+mod gauge;
 mod gear;
 mod language;
 mod pad;
@@ -10,6 +11,7 @@ mod theme;
 mod title;
 
 pub use caption::{Caption, HEADER_HEIGHT};
+pub use gauge::Gauge;
 pub use theme::{colour, mode_of};
 
 use iced::widget::{Column, Container, TextInput, column, container, row, text, text_input};

@@ -9,11 +9,15 @@
 @id	howto.app_languages	האפליקציה עצמה עדיין לא זמינה בשפה הזאת.
 @id	howto.round	סבב תרגול
 @id	howto.round_text	בוחרים מקלדת ולוחצים על **Start** (התחלה). מקלידים את מה שרואים או שומעים, ולוחצים Enter אחרי כל שורה.
+@id	howto.report	אחרי סבב, שלושה מדים מראים איך הלך, בהשוואה רק לסבבים הקודמים שלך. **See the report** מציג כל טעות. **All reports** פותח סבבים ישנים יותר.
+@id	howto.pdf	**Save as PDF** יוצר דוח לשמירה או להדפסה, עם תרשימים והסבר על המספרים. הוא מציג מילים שהקלדת, אז כדאי לבחור מי יראה אותו.
 @id	howto.mistakes	לראות את השגיאות
 @id	howto.mistakes_text	פותחים את **My mistake map** (מפת השגיאות). ככל שמקש אדום יותר, כך טועים בו יותר. אחרי כמה סבבים **What I can fix now** (מה שכבר מתוקן) מתחיל להתמלא.
 @id	howto.look	קריאה נוחה
 @id	howto.look_text	בוחרים שפה וצבעים למעלה. **High Contrast** (ניגודיות גבוהה) קיים בבהיר ובכהה.
+@id	howto.close	כשסוגרים את החלון, LexiDrift ממשיכה לפעול ליד השעון. כדי לסיים, לוחצים שם על הסמל בלחצן הימני ובוחרים **Quit LexiDrift**.
 @id	howto.keyboard	תיקון הקלדה בתוכנות אחרות
-@id	howto.keyboard_install	החלק הזה חדש ונוסה רק בבדיקות. מריצים את `install.cmd on`, לוחצים Windows + רווח ובוחרים LexiDrift. ב-**Fix my typing in other programs** קובעים מה היא עושה.
+@id	howto.keyboard_install	החלק הזה חדש ונוסה רק בבדיקות. מריצים את `install.cmd on`, לוחצים Windows + רווח ובוחרים LexiDrift. גלגל השיניים למעלה פותח את האפשרויות.
+@id	howto.try	באפשרויות לוחצים על **Try it**, מקלידים מילה ורואים מה היא עושה, ולמה.
 @id	howto.keyboard_use	רווח מתקן מילה שטועים בה הרבה. Backspace מיד אחריו מחזיר את המילה המקורית. Tab מקבל הצעה.
 @id	howto.private	הכול נשאר במחשב שלך. בשדות סיסמה לא נוגעים.
