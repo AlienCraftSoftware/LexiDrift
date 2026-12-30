@@ -2,6 +2,21 @@
 
 Newest entry first.
 
+## 2026-12-29 - Version 0.0.1, and packages for four systems
+
+Asked by the owner. The version went from 0.1.0 to 0.0.1; nothing had been released. `install/windows/release.cmd` makes an
+`.msi` with the app and the keyboard. Nothing is published, signed or installed yet, and the repo has no licence.
+Found on the way: the built files held folder names with the user name, and needed a Microsoft runtime that some computers
+lack. The tool now removes the first, builds in the second, and refuses a file where either is left.
+Each version puts its keyboard in a folder of its own, because every open program holds the file. For the same reason the
+installer has no "files in use" page; Windows Installer's own check (ICE20) complains about that, and only that.
+The licences of all libraries come along in `THIRD_PARTY.txt`.
+
+**Other systems.** The icon by the clock, the second start and the system keyboard are left out outside Windows
+(`HAS_KEYBOARD`), and the voice is a feature, off for FreeBSD. The `.deb` was built on Ubuntu 24.04 without a voice; the
+app from it started and kept running, but its window was not looked at. The macOS and FreeBSD parts, the Linux voice and the
+GitHub workflow itself have never run.
+
 ## 2026-12-29 - Nothing hidden, and who decides on commits
 
 Two rules from the owner are now in `AGENTS.md`: commit only when asked for that commit, and keep rules, decisions and

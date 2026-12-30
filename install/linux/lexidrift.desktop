@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=LexiDrift
+Comment=Typing practice that learns how you mistype
+Exec=lexidrift
+Icon=lexidrift
+Categories=Utility;Education;
+Terminal=false

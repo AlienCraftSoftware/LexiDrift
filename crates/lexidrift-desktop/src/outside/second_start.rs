@@ -1,37 +1,13 @@
-//! What reaches the app from outside its window: the icon by the clock, and being started a second time.
+//! Notices when LexiDrift runs already, through signals that Windows shares between programs.
 
+use super::send;
 use crate::app::{Message, Place};
-use iced::futures::channel::mpsc::{UnboundedReceiver, UnboundedSender, unbounded};
-use iced::futures::{Stream, StreamExt, stream};
-use iced::{Subscription, futures::stream::BoxStream};
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::path::Path;
-use std::sync::{LazyLock, Mutex};
 use windows::Win32::Foundation::{ERROR_ALREADY_EXISTS, GetLastError, HANDLE};
 use windows::Win32::System::Threading::{CreateEventW, INFINITE, SetEvent, WaitForSingleObject};
 use windows::Win32::UI::WindowsAndMessaging::{ASFW_ANY, AllowSetForegroundWindow};
 use windows::core::HSTRING;
-
-type Post = (UnboundedSender<Message>, Mutex<Option<UnboundedReceiver<Message>>>);
-
-static POST: LazyLock<Post> = LazyLock::new(|| {
-    let (sender, receiver) = unbounded();
-    (sender, Mutex::new(Some(receiver)))
-});
-
-/// Hands a message to the app from any thread.
-pub fn send(message: Message) {
-    let _ = POST.0.unbounded_send(message);
-}
-
-pub fn messages() -> Subscription<Message> {
-    Subscription::run(receive)
-}
-
-fn receive() -> impl Stream<Item = Message> {
-    let receiver = POST.1.lock().ok().and_then(|mut slot| slot.take());
-    receiver.map_or_else(|| stream::pending().boxed(), |r| -> BoxStream<'static, Message> { r.boxed() })
-}
 
 /// `false` when LexiDrift already runs with this data folder. That one then shows its window, or this screen.
 pub fn is_first(dir: &Path, place: Option<Place>) -> bool {

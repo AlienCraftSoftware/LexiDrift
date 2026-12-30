@@ -3,7 +3,7 @@
 use crate::app::{App, KeyboardChange, KeyboardScreen, Message, Setting};
 use crate::tray::mode_name;
 use crate::ui::Ui;
-use iced::widget::{column, row, scrollable, space};
+use iced::widget::{Column, column, row, scrollable, space};
 use iced::{Center, Element, Fill};
 use lexidrift_core::keyboard::KeyboardMode;
 use lexidrift_i18n::{Text, id};
@@ -17,10 +17,27 @@ pub fn view<'a>(app: &'a App, screen: &'a KeyboardScreen) -> Element<'a, Message
         ui.button(words(id::COMMON_HOME), Message::Home),
     ]
     .align_y(Center);
+    let content = if crate::HAS_KEYBOARD {
+        keyboard(app, screen)
+    } else {
+        column![ui.button(words(id::PAD_TITLE), Message::OpenPad)]
+    };
+    column![
+        header,
+        scrollable(content.spacing(24).padding(iced::padding::right(16))).height(Fill).width(Fill).spacing(8)
+    ]
+    .spacing(20)
+    .into()
+}
+
+/// Everything about the system keyboard, and the icon by the clock that belongs to it.
+fn keyboard<'a>(app: &'a App, screen: &'a KeyboardScreen) -> Column<'a, Message> {
+    let ui = app.ui();
+    let words = |text| ui.words.text(text);
     let modes = KeyboardMode::ALL.map(|mode| mode_line(ui, mode, screen.settings.mode == mode));
     let suggest = Message::Keyboard(KeyboardChange::Suggest);
     let tray = Message::Set(Setting::CloseToTray(!app.settings.close_to_tray));
-    let content = column![
+    column![
         ui.section(
             words(id::KEYBOARD_TITLE),
             vec![
@@ -48,13 +65,7 @@ pub fn view<'a>(app: &'a App, screen: &'a KeyboardScreen) -> Element<'a, Message
                 ui.body(words(id::KEYBOARD_PRIVACY_WORDS)).into()
             ]
         ),
-    ];
-    column![
-        header,
-        scrollable(content.spacing(24).padding(iced::padding::right(16))).height(Fill).width(Fill).spacing(8)
     ]
-    .spacing(20)
-    .into()
 }
 
 /// A mode to choose, with what it does beside it.

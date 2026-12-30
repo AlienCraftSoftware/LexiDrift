@@ -106,6 +106,17 @@ A Windows keyboard uses the same profile while you type anywhere. It is new and 
     .\install\install.cmd on
     .\install\install.cmd off
 
+### One file to install
+
+    .\install\windows\release.cmd
+
+makes `target\LexiDrift-0.0.1-x64.msi`, with the app and the keyboard. It needs [WiX 5](https://wixtoolset.org).
+The file is not signed, so Windows warns about an unknown maker. Your rounds stay when you uninstall.
+
+`cargo run -p lexidrift-release` makes a `.deb` on Linux, a `.dmg` on macOS and a `.pkg` on FreeBSD. On GitHub, the
+**Packages** workflow under Actions makes them all when you press **Run workflow**. Outside Windows there is only the
+app: no system keyboard, no icon by the clock, and on FreeBSD no voice. The macOS and FreeBSD packages are untested.
+
 What it does and its limits: [drivers/windows](drivers/windows/README.md).
 
 Press the gear at the top for the options, and **Try it** there to see what it does with a word, and why.

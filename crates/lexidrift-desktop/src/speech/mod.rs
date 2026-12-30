@@ -1,10 +1,17 @@
-//! Speaks with the voices installed in Windows, on its own thread so typing never waits for it.
+//! Speaks with the voices of the computer, on its own thread so typing never waits for it.
 
 use lexidrift_core::record::SpeechMark;
-use std::sync::mpsc::{Receiver, Sender, channel};
+use std::sync::mpsc::{Sender, channel};
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
-use tts::{Tts, UtteranceId};
+
+#[cfg(feature = "voice")]
+mod voice;
+#[cfg(not(feature = "voice"))]
+#[path = "none.rs"]
+mod voice;
+
+use voice::{Sound, run};
 
 enum Command {
     Speak { text: String, lang: String, speed: f32, line: Line },
@@ -22,7 +29,7 @@ struct Line {
 struct Log {
     line: u64,
     marks: Vec<SpeechMark>,
-    playing: Option<(UtteranceId, Line)>,
+    playing: Option<(Sound, Line)>,
     error: Option<String>,
 }
 
@@ -87,55 +94,6 @@ impl Speech {
     pub fn take_error(&self) -> Option<String> {
         self.log.lock().unwrap().error.take()
     }
-}
-
-fn run(inbox: &Receiver<Command>, ready: &Sender<Result<Vec<String>, String>>, log: &Arc<Mutex<Log>>) {
-    let (mut tts, voices) = match open(log) {
-        Ok(opened) => opened,
-        Err(e) => {
-            let _ = ready.send(Err(e.to_string()));
-            return;
-        }
-    };
-    let languages = voices.iter().map(|v| v.language().primary_language().to_owned()).collect();
-    let _ = ready.send(Ok(languages));
-
-    while let Ok(command) = inbox.recv() {
-        let result = match command {
-            Command::Stop => tts.stop().map(|_| ()),
-            Command::Speak { text, lang, speed, line } => (|| {
-                tts.stop()?;
-                if let Some(voice) = voices.iter().find(|v| v.language().primary_language() == lang) {
-                    tts.set_voice(voice)?;
-                }
-                tts.set_rate(speed)?;
-                let id = tts.speak(text, true)?;
-                let mut log = log.lock().unwrap();
-                log.playing = id.map(|id| (id, line));
-                log.mark(line, true);
-                Ok(())
-            })(),
-        };
-        if let Err(e) = result {
-            log.lock().unwrap().error = Some(e.to_string());
-        }
-    }
-}
-
-fn open(log: &Arc<Mutex<Log>>) -> Result<(Tts, Vec<tts::Voice>), tts::Error> {
-    let tts = Tts::default()?;
-    let voices = tts.voices()?;
-    let log = log.clone();
-    tts.on_utterance_end(Some(Box::new(move |ended| {
-        let mut log = log.lock().unwrap();
-        if let Some((id, line)) = log.playing
-            && id == ended
-        {
-            log.playing = None;
-            log.mark(line, false);
-        }
-    })))?;
-    Ok((tts, voices))
 }
 
 #[cfg(test)]

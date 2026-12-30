@@ -383,7 +383,8 @@ Altitude-neutral rules that apply regardless of task:
 | `crates/lexidrift-desktop` | Windows app (iced). Mobile and web get their own crates |
 | `crates/lexidrift-core/src/{profile,correct}.rs` | Learning what to correct, and correcting. A wrong correction is worse than none |
 | `crates/lexidrift-core/src/{live,keyboard}.rs` | What a system keyboard does at each key, and its settings |
-| `install` | Adds LexiDrift to a system and takes it away: `install.cmd on` or `off`, then one folder for each system. Installers, such as an `.msi`, are built into `target`, never committed |
+| `install` | Adds LexiDrift to a system and takes it away: `install.cmd on` or `off`, then one folder for each system. Packages are built into `target`, never committed |
+| `tools/release` | Makes the package for the system it runs on. Refuses files that hold folder names of this computer. `.github/workflows/packages.yml` runs it on GitHub, only by hand |
 | `drivers` | The system keyboards, one folder per system. They only pass on keys and text |
 | `crates/lexidrift-words` | Real words and spelling: the computer's own list, then Hunspell files |
 | `crates/lexidrift-correct` | The script: corrects text with `profile.json` |

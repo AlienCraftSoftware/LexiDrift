@@ -16,7 +16,8 @@ pub fn view(app: &App) -> Element<'_, Message> {
         map_button(ui),
         ui.button(ui.words.text(id::REPORT_ALL), Message::Show(Show::All(PAGE))).padding([16, 24]),
     ];
-    let keyboard = ui.button(ui.words.text(id::HOME_SYSTEM_KEYBOARD), Message::OpenKeyboard);
+    let keyboard = crate::HAS_KEYBOARD
+        .then(|| ui.button(ui.words.text(id::HOME_SYSTEM_KEYBOARD), Message::OpenKeyboard));
     let folder = app
         .store
         .as_ref()

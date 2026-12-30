@@ -67,7 +67,7 @@ impl App {
         // The old one goes first, so there are never two.
         self.tray = None;
         // Tests would put real icons by the clock.
-        if self.settings.close_to_tray && !cfg!(test) {
+        if crate::HAS_KEYBOARD && self.settings.close_to_tray && !cfg!(test) {
             match Tray::new(self.words(), &self.keyboard_settings()) {
                 Ok(tray) => self.tray = Some(tray),
                 Err(e) => self.notice = self.problem(id::NOTICE_NO_TRAY, &e),

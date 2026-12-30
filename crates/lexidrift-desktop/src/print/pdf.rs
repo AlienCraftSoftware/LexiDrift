@@ -33,17 +33,26 @@ pub fn save(store: &Store, page: &str, now: &jiff::Zoned) -> Result<Saved, Strin
     }
 }
 
-/// Opens the file with the program chosen in Windows.
+/// Opens the file with the program the person chose for it.
 pub fn open(path: &Path) -> Result<(), String> {
-    Command::new("explorer").arg(path).spawn().map(drop).map_err(|e| e.to_string())
+    let opener = if cfg!(windows) {
+        "explorer"
+    } else if cfg!(target_os = "macos") {
+        "open"
+    } else {
+        "xdg-open"
+    };
+    Command::new(opener).arg(path).spawn().map(drop).map_err(|e| e.to_string())
 }
 
 fn find_edge() -> Option<PathBuf> {
-    ["ProgramFiles(x86)", "ProgramFiles"]
+    let windows = ["ProgramFiles(x86)", "ProgramFiles"]
         .iter()
         .filter_map(std::env::var_os)
-        .map(|folder| Path::new(&folder).join("Microsoft/Edge/Application/msedge.exe"))
-        .find(|edge| edge.is_file())
+        .map(|folder| Path::new(&folder).join("Microsoft/Edge/Application/msedge.exe"));
+    let others =
+        ["/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge", "/usr/bin/microsoft-edge"];
+    windows.chain(others.map(PathBuf::from)).find(|edge| edge.is_file())
 }
 
 /// The page holds typed words, so its folder goes away again, whatever happens.

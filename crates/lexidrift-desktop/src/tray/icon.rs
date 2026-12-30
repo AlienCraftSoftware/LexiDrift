@@ -3,6 +3,7 @@
 
 use crate::app::{KeyboardChange, Message, Place};
 use crate::outside;
+use crate::tray::mode_name;
 use lexidrift_core::keyboard::{KeyboardMode, KeyboardSettings};
 use lexidrift_i18n::{Text, Translator, id};
 use std::sync::{Arc, Once};
@@ -111,15 +112,6 @@ fn pressed(name: &str) -> Option<Message> {
             let mode = KeyboardMode::ALL.into_iter().find(|m| format!("{m:?}") == name)?;
             Some(Message::Keyboard(KeyboardChange::Mode(mode)))
         }
-    }
-}
-
-pub fn mode_name(mode: KeyboardMode) -> lexidrift_i18n::Text {
-    match mode {
-        KeyboardMode::Off => id::KEYBOARD_OFF,
-        KeyboardMode::Learning => id::KEYBOARD_LEARNING,
-        KeyboardMode::Assistive => id::KEYBOARD_ASSISTIVE,
-        KeyboardMode::Both => id::KEYBOARD_BOTH,
     }
 }
 

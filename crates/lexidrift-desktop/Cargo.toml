@@ -9,6 +9,11 @@ rust-version.workspace = true
 name = "lexidrift"
 path = "src/main.rs"
 
+[features]
+default = ["voice"]
+# Reading lines out. Not every system has it; on Linux it needs speech-dispatcher.
+voice = ["dep:tts"]
+
 [dependencies]
 lexidrift-core = { path = "../lexidrift-core" }
 lexidrift-i18n = { path = "../lexidrift-i18n" }
@@ -17,14 +22,19 @@ iced = { version = "0.14", features = ["tokio", "canvas", "image-without-codecs"
 image = { version = "0.25", default-features = false, features = ["png"] }
 serde.workspace = true
 serde_json.workspace = true
-tts = "0.26"
+tts = { version = "0.26", optional = true }
 jiff = "0.2"
+
+[target.'cfg(windows)'.dependencies]
 tray-icon = { version = "0.29", default-features = false }
 windows = { version = "0.62", features = [
     "Win32_Security",
     "Win32_System_Threading",
     "Win32_UI_WindowsAndMessaging",
 ] }
+
+[build-dependencies]
+winresource = "0.1"
 
 [dev-dependencies]
 iced_test = "0.14"

@@ -1,4 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+// Some parts are only used by the icon by the clock, the system keyboard or the voice.
+#![cfg_attr(not(all(windows, feature = "voice")), allow(dead_code))]
 
 mod app;
 mod outside;
@@ -16,6 +18,9 @@ use std::path::PathBuf;
 
 /// The face alone, which stays clear at small sizes.
 pub const LOGO: &[u8] = include_bytes!("../../../docs/brand/logo/png/logo-face-64.png");
+
+/// The system keyboard and the icon by the clock are for Windows only so far.
+pub const HAS_KEYBOARD: bool = cfg!(windows);
 
 const USAGE: &str = "Usage: lexidrift [--data <folder>] [--playground]";
 

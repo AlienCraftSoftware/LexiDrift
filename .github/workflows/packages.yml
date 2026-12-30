@@ -1,0 +1,102 @@
+# Makes the packages, only when someone presses "Run workflow" under Actions. It publishes nothing: the files are
+# attached to the run. The same tool makes them on your own computer: `cargo run -p lexidrift-release`.
+name: Packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      windows:
+        description: Windows (.msi)
+        type: boolean
+        default: true
+      linux:
+        description: Linux (.deb)
+        type: boolean
+        default: true
+      macos:
+        description: macOS (.dmg)
+        type: boolean
+        default: true
+      freebsd:
+        description: FreeBSD (.pkg)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    if: inputs.windows
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+        shell: bash
+      - run: dotnet tool install --global wix --version 5.0.2
+      - run: wix extension add --global WixToolset.UI.wixext/5.0.2
+      - run: cargo test --locked -p lexidrift-core -p lexidrift-i18n -p lexidrift-words -p lexidrift-correct
+      - run: cargo run --locked -p lexidrift-release
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows
+          path: target/*.msi
+          if-no-files-found: error
+
+  linux:
+    if: inputs.linux
+    # An older one on purpose: a package made here also works on newer systems, not the other way round.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: sudo apt-get update && sudo apt-get install --yes libspeechd-dev libclang-dev dpkg-dev pkg-config
+      - run: cargo test --locked -p lexidrift-core -p lexidrift-i18n -p lexidrift-words -p lexidrift-correct
+      - run: cargo run --locked -p lexidrift-release
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux
+          path: target/*.deb
+          if-no-files-found: error
+
+  macos:
+    if: inputs.macos
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo test --locked -p lexidrift-core -p lexidrift-i18n -p lexidrift-words -p lexidrift-correct
+      - run: cargo run --locked -p lexidrift-release
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos
+          path: target/*.dmg
+          if-no-files-found: error
+
+  freebsd:
+    if: inputs.freebsd
+    # GitHub has no FreeBSD computers, so it runs in a virtual one.
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45 # v1.6.2
+        with:
+          release: "14.5"
+          usesh: true
+          prepare: pkg install -y rust pkgconf
+          run: |
+            set -e
+            cargo test --locked -p lexidrift-core -p lexidrift-i18n -p lexidrift-words -p lexidrift-correct
+            cargo run --locked -p lexidrift-release
+            mkdir -p made
+            mv target/*.pkg made/
+            rm -rf target
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: freebsd
+          path: made/*.pkg
+          if-no-files-found: error

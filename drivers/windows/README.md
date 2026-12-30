@@ -13,6 +13,9 @@ Fixes your usual mistakes in other programs.
 
 To take it away, run `.\install\install.cmd off`.
 
+The `.msi` installs it together with the app, and replaces the one `install.cmd` added. Take that one away in the
+Windows list of installed apps.
+
 ## Use it
 
 | Key | What happens |

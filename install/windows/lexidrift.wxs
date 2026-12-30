@@ -1,0 +1,87 @@
+<!-- The Windows installer. release.cmd builds it and fills in Version, Root, Work and Built. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="LexiDrift" Manufacturer="AlienCraft Software" Version="$(Version)" Language="1033"
+           Scope="perMachine" UpgradeCode="6f0b7c1e-52a9-4f0b-9c8b-3f7d6a1e84d2">
+    <SummaryInformation Description="LexiDrift $(Version)" />
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer LexiDrift is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="LexiDrift.ico" SourceFile="$(Root)\docs\brand\logo\icons\app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="LexiDrift.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/AlienCraftSoftware/LexiDrift" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <!-- Every open program holds the keyboard file. Without these two, Windows would ask to close them all.
+         Files in use are moved aside and removed at the next restart. -->
+    <Property Id="MSIRESTARTMANAGERCONTROL" Value="Disable" />
+    <Property Id="REBOOT" Value="ReallySuppress" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="LexiDrift">
+        <Component>
+          <File Id="App" Source="$(Built)\lexidrift.exe" KeyPath="yes">
+            <Shortcut Id="StartMenu" Name="LexiDrift" Directory="ProgramMenuFolder" Advertise="yes"
+                      Icon="LexiDrift.ico" />
+          </File>
+          <!-- Left by install.cmd, which puts the keyboard here. -->
+          <RemoveFile Id="ScriptKeyboard" Name="lexidrift_keyboard.dll" On="install" />
+          <RemoveFile Id="ScriptKeyboardOld" Name="lexidrift_keyboard.*.old" On="install" />
+        </Component>
+        <Component>
+          <File Source="$(Work)\THIRD_PARTY.txt" />
+        </Component>
+        <!-- A folder for each version, so a new keyboard never has to replace a file in use. -->
+        <Directory Id="KEYBOARDFOLDER" Name="keyboard-$(Version)">
+          <Component>
+            <File Id="Keyboard" Source="$(Built)\lexidrift_keyboard.dll" />
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <!-- The keyboard tells Windows about itself, and takes that back. Each step has one that undoes it. -->
+    <CustomAction Id="AddKeyboard" Directory="KEYBOARDFOLDER" Execute="deferred" Impersonate="no" Return="check"
+                  ExeCommand="&quot;[System64Folder]regsvr32.exe&quot; /s &quot;[#Keyboard]&quot;" />
+    <CustomAction Id="UndoAddKeyboard" Directory="KEYBOARDFOLDER" Execute="rollback" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]regsvr32.exe&quot; /s /u &quot;[#Keyboard]&quot;" />
+    <CustomAction Id="RemoveKeyboard" Directory="KEYBOARDFOLDER" Execute="deferred" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]regsvr32.exe&quot; /s /u &quot;[#Keyboard]&quot;" />
+    <CustomAction Id="UndoRemoveKeyboard" Directory="KEYBOARDFOLDER" Execute="rollback" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]regsvr32.exe&quot; /s &quot;[#Keyboard]&quot;" />
+    <InstallExecuteSequence>
+      <Custom Action="UndoRemoveKeyboard" Before="RemoveKeyboard" Condition="REMOVE~=&quot;ALL&quot;" />
+      <Custom Action="RemoveKeyboard" Before="RemoveFiles" Condition="REMOVE~=&quot;ALL&quot;" />
+      <Custom Action="UndoAddKeyboard" Before="AddKeyboard" Condition="NOT REMOVE" />
+      <Custom Action="AddKeyboard" After="InstallFiles" Condition="NOT REMOVE" />
+    </InstallExecuteSequence>
+
+    <!-- Welcome, Install, done. There is no page with a list of files in use, for the reason above. -->
+    <WixVariable Id="WixUIDialogBmp" Value="$(Work)\first.bmp" />
+    <WixVariable Id="WixUIBannerBmp" Value="$(Work)\top.bmp" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT"
+              Value="Open LexiDrift from the Start menu. For the keyboard: start your programs again, press Windows + Space and choose LexiDrift." />
+    <UI>
+      <TextStyle Id="WixUI_Font_Normal" FaceName="Verdana" Size="8" />
+      <TextStyle Id="WixUI_Font_Bigger" FaceName="Verdana" Size="12" />
+      <TextStyle Id="WixUI_Font_Title" FaceName="Verdana" Size="9" Bold="yes" />
+      <Property Id="DefaultUIFont" Value="WixUI_Font_Normal" />
+      <DialogRef Id="ErrorDlg" />
+      <DialogRef Id="FatalError" />
+      <DialogRef Id="PrepareDlg" />
+      <DialogRef Id="ProgressDlg" />
+      <DialogRef Id="ResumeDlg" />
+      <DialogRef Id="UserExit" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Condition="NOT Installed" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg" Condition="Installed" />
+      <Publish Dialog="MaintenanceWelcomeDlg" Control="Next" Event="NewDialog" Value="MaintenanceTypeDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="RepairButton" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="RemoveButton" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="Back" Event="NewDialog" Value="MaintenanceWelcomeDlg" />
+      <Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return" Order="999" />
+    </UI>
+    <UIRef Id="WixUI_Common" />
+  </Package>
+</Wix>

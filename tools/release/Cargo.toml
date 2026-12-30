@@ -1,0 +1,11 @@
+[package]
+name = "lexidrift-release"
+description = "Makes the package for the system it runs on, in target."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "bmp"] }
+serde_json.workspace = true
