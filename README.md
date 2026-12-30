@@ -132,6 +132,10 @@ app, Tab does not reach its buttons, and the Arabic layout is not mirrored.
 
 The research behind it, and what is not known yet: [docs/science](docs/science/README.md).
 
+## How it is built
+
+A block diagram of how it learns and corrects: [docs/systems](docs/systems/README.md).
+
 ## Languages
 
 The app is in English, Arabic, German, Spanish, French, Italian, Portuguese (Brazil) and Turkish; it follows Windows until you pick one. The words are in `i18n/`, one file for

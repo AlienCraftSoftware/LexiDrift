@@ -2,6 +2,16 @@
 
 Newest entry first.
 
+## 2026-12-29 - A place for how each system is built
+
+Asked by the owner: `docs/systems`, one page per system. The first is `correction.md`, with a block diagram of typing and
+learning as one loop. It describes only what the code does now. Why and the numbers stay in `docs/science`.
+
+**Open:** 7 of the 8 tests in `drivers/windows/tests/boxes.rs` failed for some minutes while they ran together, and
+always passed one at a time. No code had changed, and later they passed together again. The keyboard only typed, as if it
+had nothing to fix. No cause found. Not seen: a held key, or a word list that does not open. If it returns, run them with
+`--test-threads=1`, and look at what differs before changing code.
+
 ## 2026-12-29 - Version 0.0.1, and packages for four systems
 
 Asked by the owner. The version went from 0.1.0 to 0.0.1; nothing had been released. `install/windows/release.cmd` makes an

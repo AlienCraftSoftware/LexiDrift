@@ -396,6 +396,7 @@ Altitude-neutral rules that apply regardless of task:
 | `tools/readme` | Puts the product texts into `README.md` and `docs/readme`, and makes `docs/howto`. Never edit those parts by hand |
 | `docs/howto/images` | Drawn by the test in `crates/lexidrift-desktop/src/app/tests/pictures.rs`, which fails when a screen has changed and says how to take them again. `bubble.png` is the exception: it is a picture of the Windows keyboard |
 | `docs/science` | The research and the method. The papers are in `references`. A change to how it learns changes `method.md` too |
+| `docs/systems` | How each system is built, starting with a block diagram. Only what is built, no plans. A change to a block changes its page too |
 | `docs/brand/style.md` | Brand colours and rules. The skill `SKILLS/ld-style` points to it |
 | `SKILLS` | Skills for AI assistants. Each has a short pointer in `.claude/skills`, because Claude Code looks only there. The name and description stand in both: change them together |
 | `tools/logo` | Makes `docs/brand/logo` from `source.jpeg`. Never edit its outputs |
