@@ -1,0 +1,6 @@
+@id	language.name	Türkçe
+@id	product.tagline	Hatasız ve okunaklı yazın: sapmalarınızı öğrenen ve kişisel otomatik düzeltmenizi besleyen Rust dikte ölçümü.
+@id	product.short_description	LexiDrift, DEHB ve disleksi dostu, Rust ile yazılmış bir yazma alıştırma aracıdır. Farklı klavye düzenlerinde gecikmenizi, doğruluğunuzu ve konum sapmanızı sessizce öğrenir; böylece okunaklı yazarsınız.
+@id	product.description	LexiDrift, sürekli görsel ve sesli dikteyi, insanların QWERTY ve Arapça Windows gibi düzenlerde gerçekte nasıl yazdığını gösteren, zamanla büyüyen bir profile dönüştürerek hatasız ve okunaklı yazmalarına yardım eder. Konum sapmasını harf yer değiştirmelerinden ve teh → the gibi yinelenen alışkanlıklardan ayırır, ardından yalnızca yeterince güvenilir örüntüleri içeren ve sistem klavyesine bağlanmaya hazır bir JSON profili dışa aktarır.
+@id	product.status	Bugün Windows üzerinde çalışanlar: yazma testi, hata haritası ve turlarınızdan öğrenip öğrendiklerini JSON profiline kaydeden bir düzeltici. Yapım aşamasında: sistem klavyesi. Yazdığınız her şey bilgisayarınızda kalır.
+@id	readme.full_guide	Kılavuzun tamamı İngilizcedir

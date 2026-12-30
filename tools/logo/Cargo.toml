@@ -1,0 +1,12 @@
+[package]
+name = "lexidrift-logo"
+description = "Makes every logo file in docs/brand/logo from source.jpeg."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "ico"] }
+resvg = { version = "0.51", default-features = false }
+vtracer = "1.1"

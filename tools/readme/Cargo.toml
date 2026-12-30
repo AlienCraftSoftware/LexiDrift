@@ -1,0 +1,10 @@
+[package]
+name = "lexidrift-readme"
+description = "Puts the product texts from i18n into README.md and docs/readme."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+lexidrift-i18n = { path = "../../crates/lexidrift-i18n" }

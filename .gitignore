@@ -1,0 +1,26 @@
+# Build output.
+/target/
+
+# Typing data is personal and must never be published. Use one of these folders with --data.
+/data/
+/LexiDrift/
+*.jsonl
+profile.json
+map.json
+
+# Private: secrets and personal settings.
+.env
+.env.*
+!.env.example
+.personal/
+.claude/settings.local.json
+
+# Made by tools. The records hold local paths.
+/.runtime/
+/.agents/records/
+__pycache__/
+*.log
+
+# Windows.
+Thumbs.db
+desktop.ini

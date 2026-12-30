@@ -1,0 +1,24 @@
+[package]
+name = "lexidrift-desktop"
+description = "LexiDrift for Windows: the typing test as a desktop app."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "lexidrift"
+path = "src/main.rs"
+
+[dependencies]
+lexidrift-core = { path = "../lexidrift-core" }
+lexidrift-i18n = { path = "../lexidrift-i18n" }
+lexidrift-words = { path = "../lexidrift-words" }
+iced = { version = "0.14", features = ["tokio", "canvas", "image-without-codecs"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde.workspace = true
+serde_json.workspace = true
+tts = "0.26"
+jiff = "0.2"
+
+[dev-dependencies]
+iced_test = "0.14"

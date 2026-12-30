@@ -1,0 +1,16 @@
+#!/bin/sh
+# Harness-agnostic done gate: refuse a commit whose staged files owe a gate.
+# Copy to .git/hooks/pre-commit (not tracked) or install it with a script.
+root="$(git rev-parse --show-toplevel)"
+engine="$root/scripts/harness_status.py"
+[ -f "$engine" ] || engine="$root/.agents/scripts/harness_status.py"
+python "$engine" --archive-root "$root" --mode commit
+status=$?
+if [ $status -ne 0 ]; then
+  echo ""
+  echo "pre-commit: a staged file has no fresh validator PASS in the gate ledger."
+  echo "Run the commands listed above, stage the ledger, and commit again."
+  echo "A declared blocker (harness_status.py --declare-blocker <gate> --reason ...) also clears the gate, loudly."
+  exit 1
+fi
+exit 0

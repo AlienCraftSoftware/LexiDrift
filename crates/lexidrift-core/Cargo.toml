@@ -1,0 +1,10 @@
+[package]
+name = "lexidrift-core"
+description = "Keyboard layouts, practice texts, typing measurement and session records for LexiDrift."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true

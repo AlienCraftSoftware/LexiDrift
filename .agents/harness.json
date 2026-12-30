@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "ledger": ".agents/records/gate-ledger.jsonl",
+  "ledger_module": ".agents/scripts/gate_ledger.py",
+  "session_state_dir": ".runtime/harness",
+  "max_stop_blocks": 3,
+  "fallback_window_hours": 6,
+  "required_skills": [],
+  "protected_paths": [
+    {
+      "pattern": ".agents/records/gate-ledger.jsonl",
+      "reason": "written by validators through gate_ledger.py; never by hand"
+    }
+  ],
+  "docx_import_allowed_dirs": [],
+  "description": "LexiDrift enforcement policy.",
+  "triggers": [
+    {
+      "name": "code",
+      "match": [
+        "**/*.rs",
+        "**/Cargo.toml",
+        "crates/**"
+      ],
+      "requires": [
+        {
+          "gate": "tests",
+          "command_contains": [
+            "cargo",
+            "test"
+          ],
+          "fresh": "after_change",
+          "hint": "python .agents/scripts/gate_ledger.py run --ledger .agents/records/gate-ledger.jsonl --gate tests -- cargo test --workspace"
+        },
+        {
+          "gate": "web_core",
+          "command_contains": [
+            "cargo",
+            "wasm32-unknown-unknown"
+          ],
+          "fresh": "after_change",
+          "hint": "python .agents/scripts/gate_ledger.py run --ledger .agents/records/gate-ledger.jsonl --gate web_core -- cargo build -p lexidrift-core -p lexidrift-i18n --target wasm32-unknown-unknown"
+        },
+        {
+          "gate": "journal",
+          "kind": "file_touched",
+          "path_any": [
+            "JOURNAL.md"
+          ],
+          "must_contain_today": true,
+          "hint": "add a dated entry to JOURNAL.md"
+        }
+      ]
+    }
+  ]
+}

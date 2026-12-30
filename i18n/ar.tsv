@@ -1,0 +1,186 @@
+@id	language.name	العربية
+@id	product.tagline	اكتب بلا أخطاء وبوضوح: قياسات إملاء مكتوبة بلغة Rust تتعلم انحرافك وتشغّل تصحيحك التلقائي الشخصي.
+@id	product.short_description	LexiDrift أداة تدريب على الكتابة مبنية بلغة Rust ومناسبة لذوي عسر القراءة واضطراب فرط الحركة ونقص الانتباه، تتعلم بهدوء سرعة استجابتك ودقتك وانحراف أصابعك عبر لوحات المفاتيح لتكتب بوضوح.
+@id	product.description	يساعد LexiDrift الناس على الكتابة بلا أخطاء وبوضوح، إذ يحوّل الإملاء المرئي والمسموع المتواصل إلى ملف يتطور تدريجيًا ويصف كيف يكتبون فعلًا على لوحات مثل QWERTY ولوحة Windows العربية. ويفصل انحراف الموضع عن تبديل الحروف والعادات المتكررة مثل teh → the، ثم يصدّر ملف JSON لا يضم إلا ما بلغ درجة ثقة كافية، جاهزًا للربط بلوحة مفاتيح النظام.
+@id	product.status	يعمل اليوم على Windows: اختبار الكتابة وخريطة الأخطاء ومصحح يتعلم من جولاتك ويحفظ ما تعلمه في ملف JSON. قيد البناء: لوحة مفاتيح النظام. كل ما تكتبه يبقى على جهازك.
+@id	readme.full_guide	الدليل الكامل بالإنجليزية
+@id	common.both	{first}، {second}
+@id	common.home	الرئيسية
+@id	common.map_button	خريطة أخطائي (M)
+@id	common.correct_keys	المفاتيح الصحيحة في الثانية: {rate}
+@plural	{n} line|{n} lines	{n} سطر|{n} سطر|{n} سطران|{n} أسطر|{n} سطرًا|{n} سطر
+@id	home.start	ابدأ
+@id	home.or_enter	أو اضغط Enter
+@id	home.saved_here	محفوظ على هذا الكمبيوتر فقط: {folder}
+@id	home.no_rounds	لا توجد جولات بعد على هذه اللوحة. تستغرق الجولة نحو دقيقة.
+@id	home.counts	الجولات: {rounds}   الأسطر: {lines}
+@id	home.right	صحيح من أول مرة: الوسيط {median}، المتوسط {average}، التشتت {spread}
+@id	home.gaps	الزمن بين المفاتيح بالملّي ثانية: الوسيط {median}، المتوسط {average}، التشتت {spread}
+@id	home.keyboard	لوحة المفاتيح
+@id	home.text	النص
+@id	home.how	الطريقة
+@id	home.voice	الصوت
+@id	home.letters	الحروف
+@id	home.theme	المظهر
+@id	home.color	اللون
+@id	home.language	اللغة
+@id	home.paste	ألصق نصي
+@id	home.same_as_windows	مثل Windows
+@id	source.mix	منوّع
+@id	source.paragraph	فقرة
+@id	source.words	كلمات
+@id	source.letters	حروف عشوائية
+@id	source.book	نصي
+@id	cue.see	أراه
+@id	cue.hear	أسمعه
+@id	cue.both	كلاهما
+@id	speed.slow	بطيء
+@id	speed.normal	عادي
+@id	speed.fast	سريع
+@id	size.medium	متوسطة
+@id	size.large	كبيرة
+@id	size.huge	ضخمة
+@id	mode.light	فاتح
+@id	mode.dark	داكن
+@id	color.coral	مرجاني
+@id	color.contrast	تباين عالٍ
+@id	color.cream	كريمي
+@id	color.purple	بنفسجي
+@id	color.red	أحمر
+@id	color.green	أخضر
+@id	color.yellow	أصفر
+@id	color.blue	أزرق
+@id	color.gray	رمادي
+@id	typing.line	السطر {line} من {lines}
+@id	typing.paused	متوقف مؤقتًا
+@id	typing.listen	استمع ثم اكتب
+@id	typing.hint_paused	Enter: ابدأ هذا السطر من جديد     Esc: توقف
+@id	typing.hint_spoken	Enter: السطر التالي     Tab: اسمعه مجددًا     Esc: توقف
+@id	typing.hint_shown	Enter: السطر التالي     Esc: توقف
+@id	results.done	انتهت الجولة!
+@id	results.total	هذه الجولة رقم {round} إجمالًا.
+@id	results.right	{right} صحيح من أول مرة
+@id	results.mistakes	الأخطاء: {mistakes}   ما صححته: {fixed}
+@id	results.speed	السرعة بالكلمات في الدقيقة: {speed}
+@id	results.next	الجولة التالية
+@id	results.keys	Enter أو Esc
+@id	results.no_mistakes	لا أخطاء إطلاقًا.
+@id	results.fixed_it	{mistake} - وقد صححته
+@id	map.title	خريطة أخطائي
+@id	map.all_time	كل الوقت
+@id	map.last_session	آخر جلسة
+@id	map.empty	لا شيء هنا بعد للوحة {keyboard}. أكمل جولة ثم عد.
+@id	map.legend	كلما احمرّ المفتاح زادت أخطاؤه. الخط الأحمر: من المفتاح الذي قصدته إلى النقطة على المفتاح الذي تكرر ضغطه.
+@id	map.not_medical	هذه أنماط كتابة، وليست نتيجة طبية.
+@id	map.counts	الأسطر: {lines}   الجلسات: {sessions}
+@id	map.right	صحيح من أول مرة حسب الجلسة: الوسيط {median}، المتوسط {average}، التشتت {spread}
+@id	map.words	الكلمات
+@id	map.letters	الحروف
+@id	map.depends	على ماذا يعتمد
+@id	map.slow	حروف تبطئك
+@id	map.sessions	الجلسات
+@id	map.no_words	لا كلمات خاطئة بعد.
+@id	map.no_letters	لا أخطاء حروف بعد.
+@id	map.no_slow	لا شيء لافت بعد.
+@id	map.keeps_happening	{count} من {tries}، يتكرر
+@id	map.seen_so_far	{count} من {tries}، حتى الآن
+@id	map.with_clues	{times} ({clues})
+@id	map.same_place	المفتاح {pressed} بدلًا من {right} على أكثر من لوحة: يبدو أن السبب هو المكان لا الحرف.
+@id	map.slow_letter	قبل "{letter}": {time} ملّي ثانية، أي {times} ضعف زمنك المعتاد
+@id	map.session	{when}: {lines}، {right} صحيح من أول مرة
+@id	map.session_gap	{when}: {lines}، {right} صحيح من أول مرة، {time} ملّي ثانية بين المفاتيح
+@id	mistake.space	مسافة
+@id	mistake.swapped	في "{word}": كتبت {typed} بدل {expected} (تبديل)
+@id	mistake.wrong	في "{word}": كتبت {typed} بدل {expected}
+@id	mistake.wrong_at	في "{word}": كتبت {typed} بدل {expected} ({place})
+@id	mistake.capital	في "{word}": كتبت {typed} بدل {expected} (حرف كبير)
+@id	mistake.missed	في "{word}": نسيت {expected}
+@id	mistake.extra	في "{word}": زيادة {typed}
+@id	mistake.doubled	في "{word}": كتبت {typed} مرتين
+@id	mistake.skipped_word	تخطيت الكلمة {expected}
+@plural	{n} key|{n} keys	{n} مفتاح|{n} مفتاح|{n} مفتاحان|{n} مفاتيح|{n} مفتاحًا|{n} مفتاح
+@id	place.left	{keys} يسارًا
+@id	place.right	{keys} يمينًا
+@id	place.up	{keys} للأعلى
+@id	place.down	{keys} للأسفل
+@id	place.same_key	المفتاح نفسه
+@id	pattern.typed	كتبت {typed} بدل {expected}
+@id	pattern.capital	حرف كبير خاطئ في {expected}
+@id	pattern.missed	نسيت {expected}
+@id	pattern.extra	زيادة {typed}
+@id	pattern.doubled	كتبت {typed} مرتين
+@id	pattern.skipped	تخطيت {expected}
+@id	clue.next_key	المفتاحان متجاوران
+@id	clue.mirror_finger	الإصبع نفسه في اليد الأخرى
+@id	clue.looks_alike	الحرفان متشابهان شكلًا
+@id	clue.sounds_alike	الحرفان متشابهان صوتًا
+@id	depends.not_enough	{about}: {first} أم {second}؟ الكتابة غير كافية بعد.
+@id	depends.no_difference	{about}: لا فرق واضح بين {first} و{second} (الأخطاء في كل 100 حرف: {first_rate} و{second_rate}).
+@id	depends.more	{about}: أكثر مع {first} من {second} (الأخطاء في كل 100 حرف: {first_rate} و{second_rate}).
+@id	depends.fewer	{about}: أقل مع {first} من {second} (الأخطاء في كل 100 حرف: {first_rate} و{second_rate}).
+@id	about.all_mistakes	كل الأخطاء
+@id	about.wrong_letters	الحروف الخاطئة
+@id	about.missed_letters	الحروف المنسية
+@id	about.place_in_word	الموضع في الكلمة
+@id	about.side	جهة لوحة المفاتيح
+@id	side.hearing	السمع
+@id	side.seeing	النظر
+@id	side.random_letters	الحروف العشوائية
+@id	side.real_words	الكلمات الحقيقية
+@id	side.first_letter	الحرف الأول
+@id	side.middle_letters	الحروف الوسطى
+@id	side.last_letter	الحرف الأخير
+@id	side.left_hand	اليد اليسرى
+@id	side.right_hand	اليد اليمنى
+@id	notice.cannot_save	لا يمكن حفظ أي شيء. {details}
+@id	notice.settings_unread	تعذرت قراءة إعداداتك، فاستخدمت الإعدادات الأصلية. {details}
+@id	notice.session_unread	تعذرت قراءة إحدى الجلسات. {details}
+@id	notice.no_voice	لا يوجد صوت، لذا ستعمل جولات القراءة فقط. {details}
+@id	notice.no_voice_for	لا يوجد في Windows صوت للوحة {keyboard}. اختر "أراه" الآن.
+@id	notice.voice_failed	حدثت مشكلة في الصوت. {details}
+@id	notice.settings_unsaved	لم تُحفظ إعداداتك. {details}
+@id	notice.map_unsaved	لم يُحفظ ملف الخريطة. {details}
+@id	notice.line_unsaved	لم يُحفظ هذا السطر. {details}
+@id	notice.no_folder	لا يمكن استخدام مجلد البيانات.
+@id	notice.no_text	لم أجد نصًا للصقه يناسب لوحة {keyboard}. انسخ نصًا أولًا.
+@id	notice.text_ready	نصك جاهز: {lines}.
+@id	notice.text_unsaved	لم يُحفظ نصك. {details}
+@id	notice.text_unread	تعذرت قراءة نصك. {details}
+@id	notice.copy_first	انسخ نصًا ثم اضغط "ألصق نصي".
+@id	notice.text_empty	نصك فارغ.
+@id	fixes.title	ما أستطيع تصحيحه الآن
+@id	fixes.word	{typed} تصبح {word}
+@id	fixes.letters	في أي كلمة: {mistake}، إذا ناسبت كلمة حقيقية واحدة فقط
+@id	fixes.none	لا شيء بعد. يجب أن يتكرر الخطأ عدة مرات في أكثر من جولة.
+@id	fixes.real_word	{typed} بدل {word}: كلتاهما كلمة حقيقية، لذا أتركها كما هي
+@id	fixes.no_list	لا توجد في Windows قائمة كلمات لهذه اللغة، لذا لا أغيّر شيئًا.
+@id	fixes.learning	ما زلت أتعلمه: {count}
+@id	fixes.test	اختبار على كتابة لم أرها: صححت {fixed} من {mistakes} كلمات خاطئة
+@id	fixes.spoiled	كلمات ساءت في الاختبار: {count}
+@id	notice.profile_unsaved	لم تُحفظ تصحيحاتك. {details}
+@id	home.system_keyboard	صحّح كتابتي في البرامج الأخرى
+@id	keyboard.title	الكتابة في البرامج الأخرى
+@id	keyboard.about	هذه الإعدادات للوحة مفاتيح LexiDrift. بعد تثبيتها اضغط Windows + مسافة لاختيارها.
+@id	keyboard.mode	ما الذي تفعله
+@id	keyboard.off	متوقفة
+@id	keyboard.off_about	تكتب فقط.
+@id	keyboard.learning	تعلّم
+@id	keyboard.learning_about	لا تغيّر شيئًا. تتعلم من الكلمات التي ترجع إليها وتصححها.
+@id	keyboard.suggest	اقتراح
+@id	keyboard.suggest_about	تعرض التصحيح تحت الكلمة. اضغط Tab لقبوله.
+@id	keyboard.assistive	مساعدة
+@id	keyboard.assistive_about	تصحح الكلمة عند ضغط المسافة. اضغط Backspace فورًا للتراجع.
+@id	keyboard.both	كلاهما
+@id	keyboard.both_about	المساعدة والتعلم معًا.
+@id	keyboard.off_in	متوقفة دائمًا في هذه البرامج
+@id	keyboard.program	برنامج، مثل code.exe
+@id	keyboard.add	أضف
+@id	keyboard.remove	احذف
+@id	keyboard.privacy	ما الذي تحفظه
+@id	keyboard.privacy_typing	لا تُحفظ كتابتك ولا تُرسل أبدًا. ولا تتدخل في خانات كلمات المرور.
+@id	keyboard.privacy_words	في وضعي التعلم وكلاهما تُحفظ فقط أزواج الكلمات التي صححتها، مثل "teh" و"the"، على هذا الجهاز.
+@id	keyboard.spelling	الإملاء
+@id	keyboard.spelling_about	تقترح أيضًا إملاءً للكلمات الأخرى التي تبدو خاطئة. اضغط Tab لقبوله.
+@id	keyboard.spelling_on	اقترح الإملاء
+@id	keyboard.spelling_off	لا تقترح
+@id	keyboard.spelling_more	تستخدم قوائم كلمات اللغات التي أضفتها إلى Windows. وللغات الأخرى ضع ملفات Hunspell مثل fa.aff و fa.dic في مجلد "dictionaries" بجانب جولاتك.

@@ -1,0 +1,107 @@
+<!-- Made from i18n by tools/readme. Do not edit here. -->
+<p align="center">
+  <b>English</b> ·
+  <a href="docs/readme/README.ar.md">العربية</a> ·
+  <a href="docs/readme/README.de.md">Deutsch</a> ·
+  <a href="docs/readme/README.es.md">Español</a> ·
+  <a href="docs/readme/README.fa.md">فارسی</a> ·
+  <a href="docs/readme/README.fi.md">Suomi</a> ·
+  <a href="docs/readme/README.fr.md">Français</a> ·
+  <a href="docs/readme/README.he.md">עברית</a> ·
+  <a href="docs/readme/README.hi.md">हिन्दी</a> ·
+  <a href="docs/readme/README.hu.md">Magyar</a> ·
+  <a href="docs/readme/README.it.md">Italiano</a> ·
+  <a href="docs/readme/README.ja.md">日本語</a> ·
+  <a href="docs/readme/README.ka.md">ქართული</a> ·
+  <a href="docs/readme/README.ko.md">한국어</a> ·
+  <a href="docs/readme/README.nl.md">Nederlands</a> ·
+  <a href="docs/readme/README.pl.md">Polski</a> ·
+  <a href="docs/readme/README.pt-br.md">Português (Brasil)</a> ·
+  <a href="docs/readme/README.ru.md">Русский</a> ·
+  <a href="docs/readme/README.sv.md">Svenska</a> ·
+  <a href="docs/readme/README.tr.md">Türkçe</a> ·
+  <a href="docs/readme/README.uk.md">Українська</a> ·
+  <a href="docs/readme/README.ur.md">اردو</a> ·
+  <a href="docs/readme/README.zh.md">中文（简体）</a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/banner/dark.jpeg">
+    <img src="docs/brand/banner/light.jpeg" width="800" alt="LexiDrift is an ADHD- and dyslexia-friendly Rust typing runner that quietly learns your latency, accuracy, and spatial drift across layouts so you can write legibly.">
+  </picture>
+</p>
+
+<h1 align="center">LexiDrift</h1>
+
+<p align="center"><b>Write flawlessly and legibly—Rust dictation telemetry that learns your drift and powers personal autocorrect.</b></p>
+
+LexiDrift helps people write flawlessly and legibly by turning continuous visual and audio dictation into an incremental profile of how they actually type across layouts like QWERTY and Arabic Windows. It separates positional drift from letter swaps and recurring habits like teh → the, then exports a confidence-gated JSON profile ready to plug into a system keyboard.
+
+Working today, on Windows: the typing test, the mistake map, and a corrector that learns from your rounds and saves what it learned as a JSON profile. Still being built: the system keyboard. Everything you type stays on your computer.
+<!-- The end of the part made by tools/readme. -->
+
+A typing test that learns how *you* mistype. It shows or speaks a short line, you type it, and it records
+which letters you swap, miss or double, and how far your finger was from the right key.
+
+Made for people with dyslexia. It shows patterns; it is not a medical test.
+
+## Run
+
+Double-click `run.cmd`, or:
+
+```
+cargo run --release -p lexidrift-desktop
+```
+
+Windows, with Rust 1.95 or newer. Listening rounds use the voices installed in Windows.
+
+- **Enter** next line, **Tab** hear it again, **Esc** stop.
+- Keyboards: English (US QWERTY) and Arabic (Windows 101). The app maps keys itself, so you do not need to
+  switch the Windows keyboard.
+
+## Mistake map
+
+Press **M** or "My mistake map". It shows which mistakes keep happening, on which keys and words, and whether
+they depend on hearing or seeing, words or random letters, the place in the word, or the hand. It says so when
+there is not enough typing yet.
+
+## Your data
+
+Everything stays in the `LexiDrift` folder in your home folder (or the one given with `--data <folder>`).
+Each session is a text file with every key press and its time.
+`map.json` holds the mistake map for other programs. It is made again from the sessions each time.
+
+## Corrector
+
+LexiDrift learns from your rounds and saves `profile.json` in your data folder, for other programs to use. The
+mistake map shows what it can fix now. To correct text yourself:
+
+    .\correct.cmd teh dog
+
+A whole file, in Command Prompt (PowerShell has no `<`):
+
+    .\correct.cmd < letter.txt > fixed.txt
+
+It changes little on purpose, because a wrong correction is worse than none:
+
+- A word is corrected after the same mistake came back at least 4 times, in more than one round.
+- A letter habit, such as `d` for `b`, also corrects words you never practised, when exactly one real word fits.
+- A real word is never changed. `strait` for `straight` stays, because only the sentence could tell.
+- Unknown words with a capital, addresses and codes are left alone.
+
+It asks Windows which words are real, on your computer. After two rounds it also tests itself: each part of your
+typing is corrected with only what was learned before it.
+
+## Languages
+
+The app is in English and Arabic; it follows Windows until you pick one. The words are in `i18n/`, one file for
+each language. A language shows up in the app when its file has every text. Machine-written translations, not yet
+checked by fluent readers: corrections are welcome.
+
+After changing a product text, run `cargo run -p lexidrift-readme`.
+
+## Status
+
+Steps 1 to 3 of 4: the typing test, the mistake map and the corrector. Next is a system keyboard. Mobile and web
+versions will share the same core.

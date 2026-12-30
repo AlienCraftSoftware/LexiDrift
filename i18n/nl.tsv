@@ -1,0 +1,6 @@
+@id	language.name	Nederlands
+@id	product.tagline	Schrijf foutloos en leesbaar: dicteermetingen in Rust die jouw afwijkingen leren en je persoonlijke autocorrectie aandrijven.
+@id	product.short_description	LexiDrift is een typetrainer in Rust die rekening houdt met ADHD en dyslexie. Hij leert ongemerkt je reactietijd, nauwkeurigheid en ruimtelijke afwijking op verschillende toetsenbordindelingen, zodat je leesbaar schrijft.
+@id	product.description	LexiDrift helpt mensen foutloos en leesbaar te schrijven door doorlopende dictees, gezien en gehoord, om te zetten in een groeiend profiel van hoe ze echt typen op indelingen zoals QWERTY en Arabisch (Windows). Het scheidt positieafwijkingen van verwisselde letters en terugkerende gewoonten zoals teh → the en exporteert daarna een JSON-profiel met alleen patronen die zeker genoeg zijn, klaar om aan een systeemtoetsenbord te koppelen.
+@id	product.status	Werkt nu, op Windows: de typetest, de foutenkaart en een corrector die van je rondes leert en het geleerde opslaat in een JSON-profiel. Nog in de maak: het systeemtoetsenbord. Alles wat je typt blijft op je eigen computer.
+@id	readme.full_guide	De volledige handleiding is in het Engels

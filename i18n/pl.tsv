@@ -1,0 +1,6 @@
+@id	language.name	Polski
+@id	product.tagline	Pisz bezbłędnie i czytelnie: pomiary dyktand w Rust, które uczą się twoich odchyleń i napędzają osobistą autokorektę.
+@id	product.short_description	LexiDrift to napisany w Rust trener pisania, przyjazny osobom z ADHD i dysleksją. Dyskretnie uczy się twojego opóźnienia, dokładności i odchyleń położenia na różnych układach klawiatury, aby twoje pismo było czytelne.
+@id	product.description	LexiDrift pomaga pisać bezbłędnie i czytelnie, zamieniając ciągłe dyktando wzrokowe i słuchowe w stopniowo rosnący profil tego, jak ktoś naprawdę pisze na układach takich jak QWERTY i arabski Windows. Oddziela odchylenia położenia od zamiany liter i powtarzających się nawyków, takich jak teh → the, a potem eksportuje profil JSON zawierający tylko dostatecznie pewne wzorce, gotowy do podłączenia do klawiatury systemowej.
+@id	product.status	Działa już w systemie Windows: test pisania, mapa błędów i korektor, który uczy się z twoich rund i zapisuje to w profilu JSON. W budowie: klawiatura systemowa. Wszystko, co piszesz, zostaje na twoim komputerze.
+@id	readme.full_guide	Pełny przewodnik jest po angielsku

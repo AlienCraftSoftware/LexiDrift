@@ -1,0 +1,6 @@
+@id	language.name	Magyar
+@id	product.tagline	Írj hibátlanul és olvashatóan: Rustban írt diktálásmérés, amely megtanulja az eltéréseidet, és működteti a személyes automatikus javításodat.
+@id	product.short_description	A LexiDrift Rustban írt gépelésgyakorló, amely ADHD-val és diszlexiával élőknek is kényelmes. Csendben megtanulja a késleltetésedet, a pontosságodat és a térbeli eltérésedet a különböző billentyűzetkiosztásokon, hogy olvashatóan írj.
+@id	product.description	A LexiDrift segít hibátlanul és olvashatóan írni: a folyamatos látott és hallott diktálásból fokozatosan bővülő profilt készít arról, hogyan gépel valaki valójában olyan kiosztásokon, mint a QWERTY és a Windows arab kiosztása. Különválasztja a helyzeti eltérést a betűcseréktől és a visszatérő szokásoktól, mint a teh → the, majd olyan JSON-profilt exportál, amely csak a kellően biztos mintákat tartalmazza, és rendszerbillentyűzethez csatlakoztatható.
+@id	product.status	Ma működik Windowson: a gépelési teszt, a hibatérkép és egy javító, amely a köreidből tanul, és a tanultakat JSON-profilba menti. Még készül: a rendszerbillentyűzet. Minden, amit begépelsz, a saját gépeden marad.
+@id	readme.full_guide	A teljes útmutató angol nyelvű

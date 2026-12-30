@@ -1,0 +1,10 @@
+[package]
+name = "lexidrift-i18n"
+description = "Every word LexiDrift shows, in the user's language. Shared by all interfaces."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+craft-i18n = { git = "https://github.com/storytold/craft-libs", rev = "92d392cff132eaf53e13afff77f38b5c11b73aa0" }
+lexidrift-core = { path = "../lexidrift-core" }

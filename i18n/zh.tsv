@@ -1,0 +1,6 @@
+@id	language.name	中文（简体）
+@id	product.tagline	写得准确、清晰：用 Rust 编写的听写测量工具，学习你的偏移，为你的个人自动更正提供支持。
+@id	product.short_description	LexiDrift 是一款用 Rust 编写的打字练习工具，对多动症（ADHD）和阅读障碍人士友好。它默默学习你在不同键盘布局上的延迟、准确度和位置偏移，帮助你写得清晰。
+@id	product.description	LexiDrift 把持续的视觉和听觉听写逐步转化为个人档案，记录人们在 QWERTY 和 Windows 阿拉伯语等布局上的真实打字方式，帮助他们写得准确、清晰。它把位置偏移与字母调换、以及 teh → the 这类反复出现的习惯区分开来，然后导出只包含足够可信模式的 JSON 档案，可接入系统键盘。
+@id	product.status	现已在 Windows 上可用：打字测试、错误地图，以及从你的练习中学习并把结果保存为 JSON 档案的更正工具。仍在开发：系统键盘。你输入的一切都只留在自己的电脑上。
+@id	readme.full_guide	完整指南为英文

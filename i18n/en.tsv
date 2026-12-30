@@ -1,0 +1,186 @@
+@id	language.name	English
+@id	product.tagline	Write flawlessly and legibly—Rust dictation telemetry that learns your drift and powers personal autocorrect.
+@id	product.short_description	LexiDrift is an ADHD- and dyslexia-friendly Rust typing runner that quietly learns your latency, accuracy, and spatial drift across layouts so you can write legibly.
+@id	product.description	LexiDrift helps people write flawlessly and legibly by turning continuous visual and audio dictation into an incremental profile of how they actually type across layouts like QWERTY and Arabic Windows. It separates positional drift from letter swaps and recurring habits like teh → the, then exports a confidence-gated JSON profile ready to plug into a system keyboard.
+@id	product.status	Working today, on Windows: the typing test, the mistake map, and a corrector that learns from your rounds and saves what it learned as a JSON profile. Still being built: the system keyboard. Everything you type stays on your computer.
+@id	readme.full_guide	The full guide is in English
+@id	common.both	{first}, {second}
+@id	common.home	Home
+@id	common.map_button	My mistake map (M)
+@id	common.correct_keys	Correct keys a second: {rate}
+@id	common.lines	{n} line|{n} lines
+@id	home.start	Start
+@id	home.or_enter	or press Enter
+@id	home.saved_here	Saved only on this computer: {folder}
+@id	home.no_rounds	No rounds yet on this keyboard. One round takes about a minute.
+@id	home.counts	Rounds: {rounds}   Lines: {lines}
+@id	home.right	Right first time: {median} median, {average} average, spread {spread}
+@id	home.gaps	Time between keys: {median} ms median, {average} ms average, spread {spread}
+@id	home.keyboard	Keyboard
+@id	home.text	Text
+@id	home.how	How
+@id	home.voice	Voice
+@id	home.letters	Letters
+@id	home.theme	Theme
+@id	home.color	Color
+@id	home.language	Language
+@id	home.paste	Paste my text
+@id	home.same_as_windows	Same as Windows
+@id	source.mix	Mix
+@id	source.paragraph	Paragraph
+@id	source.words	Words
+@id	source.letters	Random letters
+@id	source.book	My text
+@id	cue.see	See it
+@id	cue.hear	Hear it
+@id	cue.both	Both
+@id	speed.slow	Slow
+@id	speed.normal	Normal
+@id	speed.fast	Fast
+@id	size.medium	Medium
+@id	size.large	Large
+@id	size.huge	Huge
+@id	mode.light	Light
+@id	mode.dark	Dark
+@id	color.coral	Coral
+@id	color.contrast	High Contrast
+@id	color.cream	Cream
+@id	color.purple	Purple
+@id	color.red	Red
+@id	color.green	Green
+@id	color.yellow	Yellow
+@id	color.blue	Blue
+@id	color.gray	Gray
+@id	typing.line	Line {line} of {lines}
+@id	typing.paused	Paused
+@id	typing.listen	Listen, then type
+@id	typing.hint_paused	Enter: start this line again     Esc: stop
+@id	typing.hint_spoken	Enter: next line     Tab: hear it again     Esc: stop
+@id	typing.hint_shown	Enter: next line     Esc: stop
+@id	results.done	Round done!
+@id	results.total	That is round {round} in total.
+@id	results.right	{right} right first time
+@id	results.mistakes	Mistakes: {mistakes}   Fixed by you: {fixed}
+@id	results.speed	Speed: {speed} words a minute
+@id	results.next	Next round
+@id	results.keys	Enter or Esc
+@id	results.no_mistakes	No mistakes at all.
+@id	results.fixed_it	{mistake} - you fixed it
+@id	map.title	My mistake map
+@id	map.all_time	All time
+@id	map.last_session	Last session
+@id	map.empty	Nothing here yet for {keyboard}. Do one round, then come back.
+@id	map.legend	Redder key: more mistakes on it. Red line: the key you meant, to the dot on the key you keep pressing.
+@id	map.not_medical	These are typing patterns, not a medical result.
+@id	map.counts	Lines: {lines}   Sessions: {sessions}
+@id	map.right	Right first time, by session: {median} median, {average} average, spread {spread}
+@id	map.words	Words
+@id	map.letters	Letters
+@id	map.depends	What it depends on
+@id	map.slow	Letters that slow you down
+@id	map.sessions	Sessions
+@id	map.no_words	No mistyped words yet.
+@id	map.no_letters	No letter mistakes yet.
+@id	map.no_slow	None stand out yet.
+@id	map.keeps_happening	{count} of {tries}, keeps happening
+@id	map.seen_so_far	{count} of {tries}, seen so far
+@id	map.with_clues	{times} ({clues})
+@id	map.same_place	Key {pressed} instead of {right} on more than one keyboard: this looks like the place, not the letter.
+@id	map.slow_letter	Before "{letter}": {time} ms, {times} times your usual gap
+@id	map.session	{when}: {lines}, {right} right first time
+@id	map.session_gap	{when}: {lines}, {right} right first time, {time} ms between keys
+@id	mistake.space	a space
+@id	mistake.swapped	In "{word}": typed {typed} for {expected} (swapped)
+@id	mistake.wrong	In "{word}": typed {typed} for {expected}
+@id	mistake.wrong_at	In "{word}": typed {typed} for {expected} ({place})
+@id	mistake.capital	In "{word}": typed {typed} for {expected} (capital)
+@id	mistake.missed	In "{word}": missed {expected}
+@id	mistake.extra	In "{word}": extra {typed}
+@id	mistake.doubled	In "{word}": typed {typed} twice
+@id	mistake.skipped_word	Skipped the word {expected}
+@id	place.keys	{n} key|{n} keys
+@id	place.left	{keys} left
+@id	place.right	{keys} right
+@id	place.up	{keys} up
+@id	place.down	{keys} down
+@id	place.same_key	same key
+@id	pattern.typed	Typed {typed} for {expected}
+@id	pattern.capital	Wrong capital on {expected}
+@id	pattern.missed	Missed {expected}
+@id	pattern.extra	Extra {typed}
+@id	pattern.doubled	Typed {typed} twice
+@id	pattern.skipped	Skipped {expected}
+@id	clue.next_key	keys are side by side
+@id	clue.mirror_finger	same finger, other hand
+@id	clue.looks_alike	letters look alike
+@id	clue.sounds_alike	letters sound alike
+@id	depends.not_enough	{about}: {first} or {second}? Not enough typing yet.
+@id	depends.no_difference	{about}: no clear difference between {first} and {second} ({first_rate} and {second_rate} mistakes in 100 letters).
+@id	depends.more	{about}: more with {first} than {second} ({first_rate} and {second_rate} mistakes in 100 letters).
+@id	depends.fewer	{about}: fewer with {first} than {second} ({first_rate} and {second_rate} mistakes in 100 letters).
+@id	about.all_mistakes	All mistakes
+@id	about.wrong_letters	Wrong letters
+@id	about.missed_letters	Missed letters
+@id	about.place_in_word	Place in the word
+@id	about.side	Side of the keyboard
+@id	side.hearing	hearing
+@id	side.seeing	seeing
+@id	side.random_letters	random letters
+@id	side.real_words	real words
+@id	side.first_letter	first letter
+@id	side.middle_letters	middle letters
+@id	side.last_letter	last letter
+@id	side.left_hand	left hand
+@id	side.right_hand	right hand
+@id	notice.cannot_save	Nothing can be saved. {details}
+@id	notice.settings_unread	Your settings could not be read, so I used the standard ones. {details}
+@id	notice.session_unread	A session could not be read. {details}
+@id	notice.no_voice	There is no voice, so only reading rounds will work. {details}
+@id	notice.no_voice_for	Windows has no voice for {keyboard}. Pick "See it" for now.
+@id	notice.voice_failed	The voice had a problem. {details}
+@id	notice.settings_unsaved	Your settings were not saved. {details}
+@id	notice.map_unsaved	The map file was not saved. {details}
+@id	notice.line_unsaved	This line was not saved. {details}
+@id	notice.no_folder	The data folder cannot be used.
+@id	notice.no_text	I found no {keyboard} text to paste. Copy some text first.
+@id	notice.text_ready	Your text is ready: {lines}.
+@id	notice.text_unsaved	Your text was not saved. {details}
+@id	notice.text_unread	Your text cannot be read. {details}
+@id	notice.copy_first	Copy some text, then press "Paste my text".
+@id	notice.text_empty	Your text is empty.
+@id	fixes.title	What I can fix now
+@id	fixes.word	{typed} becomes {word}
+@id	fixes.letters	In any word: {mistake}, when only one real word fits
+@id	fixes.none	Nothing yet. A mistake has to come back a few times, in more than one round.
+@id	fixes.real_word	{typed} for {word}: both are real words, so I leave it alone
+@id	fixes.no_list	Windows has no word list for this language, so I change nothing.
+@id	fixes.learning	Still learning: {count}
+@id	fixes.test	Test on typing I had not seen: fixed {fixed} of {mistakes} mistyped words
+@id	fixes.spoiled	Words made worse in the test: {count}
+@id	notice.profile_unsaved	Your corrections were not saved. {details}
+@id	home.system_keyboard	Fix my typing in other programs
+@id	keyboard.title	Typing in other programs
+@id	keyboard.about	This is for the LexiDrift keyboard. Once it is installed, press Windows + Space to choose it.
+@id	keyboard.mode	What it does
+@id	keyboard.off	Off
+@id	keyboard.off_about	Only types.
+@id	keyboard.learning	Learning
+@id	keyboard.learning_about	Changes nothing. Learns from words you go back to and fix.
+@id	keyboard.suggest	Suggest
+@id	keyboard.suggest_about	Shows the fix under the word. Press Tab to take it.
+@id	keyboard.assistive	Assistive
+@id	keyboard.assistive_about	Fixes a word when you press Space. Press Backspace right away to undo it.
+@id	keyboard.both	Both
+@id	keyboard.both_about	Assistive and Learning together.
+@id	keyboard.off_in	Always off in these programs
+@id	keyboard.program	Program, such as code.exe
+@id	keyboard.add	Add
+@id	keyboard.remove	Remove
+@id	keyboard.privacy	What it keeps
+@id	keyboard.privacy_typing	Your typing is never saved or sent. Password boxes are left alone.
+@id	keyboard.privacy_words	Learning and Both save only the word pairs you fixed, such as "teh" and "the", on this computer.
+@id	keyboard.spelling	Spelling
+@id	keyboard.spelling_about	Also suggests a spelling for other words that look wrong. Press Tab to take it.
+@id	keyboard.spelling_on	Suggest spelling
+@id	keyboard.spelling_off	Do not suggest
+@id	keyboard.spelling_more	Uses the word lists of the languages you added to Windows. For others, put Hunspell files such as fa.aff and fa.dic in the "dictionaries" folder beside your rounds.

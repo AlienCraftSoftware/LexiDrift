@@ -1,0 +1,13 @@
+[package]
+name = "lexidrift-words"
+description = "Real words and spelling suggestions, from the computer's own list or a Hunspell one."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+lexidrift-core = { path = "../lexidrift-core" }
+spellbook = "0.4"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Win32_Globalization", "Win32_System_Com"] }

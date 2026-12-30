@@ -1,0 +1,10 @@
+[package]
+name = "lexidrift-correct"
+description = "Corrects text with your own LexiDrift profile."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+lexidrift-core = { path = "../lexidrift-core" }
+lexidrift-words = { path = "../lexidrift-words" }

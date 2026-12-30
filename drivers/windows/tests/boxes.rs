@@ -1,0 +1,262 @@
+//! Types into real Windows text boxes, old and new, with the keyboard connected by hand. Nothing is
+//! installed, and no window is shown except the small bubble.
+#![cfg(windows)]
+
+use lexidrift_core::keyboard::{KeyboardMode, KeyboardSettings, Noticed};
+use lexidrift_core::profile::{KeyboardProfile, Profile, WordFix};
+use lexidrift_keyboard::service::Service;
+use std::path::{Path, PathBuf};
+use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
+use windows::Win32::System::Com::{
+    CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx,
+};
+use windows::Win32::System::LibraryLoader::LoadLibraryW;
+use windows::Win32::UI::Controls::EM_SETSEL;
+use windows::Win32::UI::Controls::RichEdit::{EM_SETEDITSTYLE, SES_USECTF};
+use windows::Win32::UI::Input::KeyboardAndMouse::SetFocus;
+use windows::Win32::UI::TextServices::{
+    CLSID_TF_ThreadMgr, ITfContext, ITfKeyEventSink, ITfTextInputProcessorEx, ITfThreadMgr,
+};
+use windows::Win32::UI::WindowsAndMessaging::{
+    CreateWindowExW, DestroyWindow, DispatchMessageW, ES_MULTILINE, ES_PASSWORD, GetWindowTextW, MSG,
+    PM_REMOVE, PeekMessageW, SendMessageW, WINDOW_EX_STYLE, WINDOW_STYLE, WM_CHAR, WM_KEYDOWN,
+    WS_OVERLAPPEDWINDOW, WS_POPUP,
+};
+use windows::core::{HSTRING, Interface, w};
+
+/// A folder with a profile that corrects `teh` and `becuse`.
+fn folder(name: &str, mode: KeyboardMode) -> PathBuf {
+    let dir = std::env::temp_dir().join(format!("lexidrift-keyboard-{name}-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let fix = |typed: &str, word: &str| WordFix {
+        typed: typed.into(),
+        word: word.into(),
+        count: 9,
+        confidence: 0.7,
+    };
+    let keyboard = KeyboardProfile {
+        layout: "en-us-qwerty".into(),
+        lang: "en".into(),
+        lines: 9,
+        words: vec![fix("teh", "the"), fix("becuse", "because")],
+        letters: vec![],
+        waiting: vec![],
+        test: None,
+    };
+    let profile = serde_json::to_string(&Profile::new(vec![keyboard])).unwrap();
+    std::fs::write(dir.join("profile.json"), profile).unwrap();
+    choose(&dir, &KeyboardSettings { mode, spelling: false, off_in: vec![] });
+    dir
+}
+
+fn choose(dir: &Path, settings: &KeyboardSettings) {
+    std::fs::write(dir.join("keyboard.json"), serde_json::to_string(settings).unwrap()).unwrap();
+}
+
+struct Typist {
+    class: String,
+    window: HWND,
+    parent: HWND,
+    sink: ITfKeyEventSink,
+    manager: ITfThreadMgr,
+    dir: PathBuf,
+}
+
+impl Typist {
+    fn new(class: &str, style: i32, dir: PathBuf) -> Self {
+        unsafe {
+            let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
+            LoadLibraryW(w!("msftedit.dll")).unwrap();
+            let manager: ITfThreadMgr =
+                CoCreateInstance(&CLSID_TF_ThreadMgr, None, CLSCTX_INPROC_SERVER).unwrap();
+            let client = manager.Activate().unwrap();
+            let window = |class: &str, style, parent| {
+                let class = HSTRING::from(class);
+                let none = WINDOW_EX_STYLE(0);
+                CreateWindowExW(none, &class, None, style, 0, 0, 600, 200, parent, None, None, None).unwrap()
+            };
+            let parent = window("Static", WS_OVERLAPPEDWINDOW | WS_POPUP, None);
+            let child = windows::Win32::UI::WindowsAndMessaging::WS_CHILD | WINDOW_STYLE(style as u32);
+            let window = window(class, child, Some(parent));
+            SendMessageW(
+                window,
+                EM_SETEDITSTYLE,
+                Some(WPARAM(SES_USECTF as usize)),
+                Some(LPARAM(SES_USECTF as isize)),
+            );
+            SetFocus(Some(window)).unwrap();
+            let service: ITfTextInputProcessorEx =
+                Service::with_folder(dir.clone(), Some("en-US".into())).into();
+            // Windows only lets installed keyboards listen for keys, so the test passes them on itself.
+            let _ = service.ActivateEx(&manager, client, 0);
+            let typist =
+                Self { class: class.to_owned(), window, parent, sink: service.cast().unwrap(), manager, dir };
+            typist.settle();
+            typist
+        }
+    }
+
+    fn settle(&self) {
+        let mut message = MSG::default();
+        unsafe {
+            while PeekMessageW(&mut message, None, 0, 0, PM_REMOVE).as_bool() {
+                DispatchMessageW(&message);
+            }
+        }
+    }
+
+    fn context(&self) -> Option<ITfContext> {
+        unsafe { self.manager.GetFocus().ok()?.GetTop().ok() }
+    }
+
+    /// Presses a key the way a program does: ask first, then act, else type it.
+    fn press(&self, c: char) {
+        let key = WPARAM(match c {
+            '\t' => 0x09,
+            '\u{8}' => 0x08,
+            ' ' => 0x20,
+            c => c.to_ascii_uppercase() as usize,
+        });
+        let context = self.context();
+        let (context, none) = (context.as_ref(), LPARAM(0));
+        let eaten = unsafe {
+            self.sink.OnTestKeyDown(context, key, none).unwrap().as_bool()
+                && self.sink.OnKeyDown(context, key, none).unwrap().as_bool()
+        };
+        if !eaten && c != '\t' {
+            // The new box erases when the key goes down, the old one when the character arrives.
+            let erases_early = self.class == "RICHEDIT50W" && c == '\u{8}';
+            let message = if erases_early { WM_KEYDOWN } else { WM_CHAR };
+            unsafe { SendMessageW(self.window, message, Some(WPARAM(c as usize)), Some(LPARAM(1))) };
+        }
+        self.settle();
+    }
+
+    /// Types this text; `<` is Backspace and `>` is Tab.
+    fn types(&self, text: &str) -> String {
+        for c in text.chars() {
+            self.press(match c {
+                '<' => '\u{8}',
+                '>' => '\t',
+                c => c,
+            });
+        }
+        let mut buffer = [0; 512];
+        let length = unsafe { GetWindowTextW(self.window, &mut buffer) } as usize;
+        String::from_utf16_lossy(&buffer[..length]).replace("\r\n", "\n")
+    }
+
+    fn noticed(&self) -> Vec<(String, String, usize)> {
+        let Ok(json) = std::fs::read_to_string(self.dir.join("noticed.json")) else { return vec![] };
+        let noticed: Noticed = serde_json::from_str(&json).unwrap();
+        noticed.words.into_iter().map(|w| (w.typed, w.word, w.count)).collect()
+    }
+}
+
+impl Drop for Typist {
+    fn drop(&mut self) {
+        unsafe {
+            let _ = DestroyWindow(self.parent);
+            let _ = self.manager.Deactivate();
+        }
+        let _ = std::fs::remove_dir_all(&self.dir);
+    }
+}
+
+/// The box of Notepad and most dialogs, and the one of WordPad, which shares its text the new way.
+const BOXES: [(&str, i32); 3] = [("Edit", 0), ("Edit", ES_MULTILINE), ("RICHEDIT50W", ES_MULTILINE)];
+
+fn each_box(name: &str, mode: KeyboardMode, check: impl Fn(&Typist)) {
+    for (i, (class, style)) in BOXES.into_iter().enumerate() {
+        println!("{class} {style}");
+        check(&Typist::new(class, style, folder(&format!("{name}{i}"), mode)));
+    }
+}
+
+#[test]
+fn assistive_fixes_and_backspace_brings_it_back() {
+    each_box("assistive", KeyboardMode::Assistive, |typist| {
+        assert_eq!(typist.types("Teh dog, becuse "), "The dog, because ");
+        assert_eq!(typist.types("<"), "The dog, becuse ");
+        assert_eq!(typist.types("<< "), "The dog, becus ", "then it erases as always");
+        assert_eq!(typist.types("teh cat< "), "The dog, becus the ca ");
+        assert_eq!(typist.noticed(), [], "this mode does not learn");
+    });
+}
+
+#[test]
+fn a_fix_in_the_middle_leaves_the_rest_alone() {
+    each_box("middle", KeyboardMode::Assistive, |typist| {
+        typist.types("see  dog");
+        unsafe { SendMessageW(typist.window, EM_SETSEL, Some(WPARAM(4)), Some(LPARAM(4))) };
+        assert_eq!(typist.types("teh "), "see the  dog");
+        assert_eq!(typist.types("a"), "see the a dog", "the cursor is behind the space");
+        unsafe { SendMessageW(typist.window, EM_SETSEL, Some(WPARAM(0)), Some(LPARAM(3))) };
+        assert_eq!(typist.types(" "), "  the a dog", "a selection is replaced as always");
+    });
+}
+
+#[test]
+fn learning_only_notices() {
+    each_box("learning", KeyboardMode::Learning, |typist| {
+        assert_eq!(typist.types("teh <<<he "), "the ");
+        assert_eq!(typist.types("teh cat "), "the teh cat ");
+        assert_eq!(typist.noticed(), [("teh".into(), "the".into(), 1)]);
+        let files: Vec<_> = std::fs::read_dir(&typist.dir).unwrap().map(|f| f.unwrap().file_name()).collect();
+        assert_eq!(files.len(), 4, "two files to read, the word pairs and their lock: {files:?}");
+    });
+}
+
+#[test]
+fn both_fixes_and_notices() {
+    each_box("both", KeyboardMode::Both, |typist| {
+        assert_eq!(typist.types("teh cta <<<at "), "the cat ");
+        assert_eq!(typist.noticed(), [("cta".into(), "cat".into(), 1)]);
+    });
+}
+
+#[test]
+fn suggest_waits_for_tab() {
+    each_box("suggest", KeyboardMode::Suggest, |typist| {
+        assert_eq!(typist.types("teh "), "teh ");
+        assert_eq!(typist.types(">"), "the ");
+        assert_eq!(typist.types("<"), "teh ", "Backspace brings it back here too");
+        assert_eq!(typist.types("becuse a>"), "teh becuse a", "typing on is a no");
+    });
+}
+
+/// `recieve` is not in the profile, so it is only offered, also in the mode that fixes.
+#[test]
+fn spelling_waits_for_tab_in_every_mode() {
+    for (i, mode) in [KeyboardMode::Suggest, KeyboardMode::Assistive].into_iter().enumerate() {
+        let dir = folder(&format!("spelling{i}"), mode);
+        choose(&dir, &KeyboardSettings { mode, ..KeyboardSettings::default() });
+        let typist = Typist::new("RICHEDIT50W", ES_MULTILINE, dir);
+        assert_eq!(typist.types("recieve "), "recieve ");
+        assert_eq!(typist.types(">"), "receive ");
+        assert_eq!(typist.types("Recieve >"), "receive Recieve ", "a capital may be a name");
+    }
+}
+
+#[test]
+fn off_and_skipped_programs_only_type() {
+    let dir = folder("off", KeyboardMode::Off);
+    let typist = Typist::new("Edit", 0, dir.clone());
+    assert_eq!(typist.types("teh "), "teh ");
+    let this = std::env::current_exe().unwrap().file_name().unwrap().to_string_lossy().to_lowercase();
+    choose(&dir, &KeyboardSettings { mode: KeyboardMode::Both, spelling: true, off_in: vec![this] });
+    assert_eq!(typist.types("teh cta <<<at "), "teh teh cat ");
+    assert_eq!(typist.noticed(), []);
+    // A change in the app counts at once.
+    choose(&dir, &KeyboardSettings { mode: KeyboardMode::Assistive, spelling: true, off_in: vec![] });
+    assert_eq!(typist.types("teh "), "teh teh cat the ");
+}
+
+#[test]
+fn passwords_are_never_touched() {
+    for (i, class) in ["Edit", "RICHEDIT50W"].into_iter().enumerate() {
+        let typist = Typist::new(class, ES_PASSWORD, folder(&format!("password{i}"), KeyboardMode::Both));
+        assert_eq!(typist.types("teh cta <<<at "), "teh cat ", "{class}");
+        assert_eq!(typist.noticed(), []);
+    }
+}
