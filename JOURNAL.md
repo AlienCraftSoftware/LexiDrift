@@ -2,6 +2,12 @@
 
 Newest entry first.
 
+## 2026-12-29 - `install.cmd` works in the main folder again
+
+After the move to `install`, typing `install.cmd off` in the main folder ran the `install.cmd` of another program, found through
+the PATH. That one asks for a path and tries to change system settings; Windows refused. A small `install.cmd` in the main folder
+now starts the real one. The scripts themselves did not change.
+
 ## 2026-12-29 - The keyboard counts, beside the rounds
 
 Asked by the owner: speed, typos, and corrections by the person or by the keyboard, to stand beside the results of the app.
