@@ -157,8 +157,8 @@ def bare_text(sentence: str) -> str:
 
 
 def training(words: Words) -> list[str]:
-    """Tatoeba without any test sentence and without the kept-out words."""
-    tests = {bare_text(s) for s in sentences("en")[2]}
+    """Tatoeba without the kept-out words, and without any sentence that sets a gate or is in a test."""
+    tests = {bare_text(s) for part in sentences("en")[1:] for s in part}
     for file in text("ewt").glob("*.conllu"):
         tests |= {bare_text(line[9:]) for line in file.read_text("utf-8").split("\n") if line.startswith("# text = ")}
     out, found = kept_out(words), {}

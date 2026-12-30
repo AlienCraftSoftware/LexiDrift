@@ -16,6 +16,7 @@ from .download import base
 from .evaluate import NONE, Gate, Score, Swaps, decide, nearest, nearest_gate, score, set_gate
 from .model import load, save
 from .places import RELEASED, SYNTHETIC, recipe, sha256, version
+from .texts import sources
 from .train import checking
 
 WEIGHTS, ABOUT = "model.safetensors", "model.toml"
@@ -85,10 +86,12 @@ def write(model, gate: Gate, about: dict, folder: Path, vocab_from: Path) -> Non
         if vocab_from.resolve() != folder.resolve():
             shutil.copyfile(vocab_from / name, folder / name)
     made = about["recipe"]
+    texts = made["data"].get("texts")
     tables = {
         "": {"version": version(), "recipe": made["name"], "lang": made["lang"], "made": date.today().isoformat()},
         "base": {k: made["base"][k] for k in ("from", "revision", "licence")},
         "model": made["model"],
+        **({"trained_on": {"sentences": made["data"]["sentences"], "credit": sources()[texts]["credit"]}} if texts else {}),
         "gate": asdict(gate),
         **{k: v for k, v in about.items() if k != "recipe"},
         "files": {name: sha256(folder / name) for name in (WEIGHTS, *NEEDED)},

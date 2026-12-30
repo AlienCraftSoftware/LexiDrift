@@ -9,6 +9,7 @@ import torch
 from .data import Example, Maker, examples, rows, sentences
 from .download import base
 from .evaluate import decide, score, set_gate
+from .fair import bare_text, kept_out, training
 from .model import new, save
 from .places import CHECKPOINTS
 from .ways import WAYS
@@ -24,6 +25,20 @@ def checking(recipe: dict) -> list[Example]:
     return examples([r for r in rows(recipe["lang"]) if r["meant"] in check], after=0)
 
 
+def learning(recipe: dict, words) -> tuple[list[str], set[str]]:
+    """The sentences to learn from, and the words that are kept out of them for the fair test."""
+    own, wanted = sentences(recipe["lang"])[0], recipe["data"]
+    if "texts" not in wanted:
+        return own, set()
+    if wanted["texts"] != "tatoeba":
+        raise SystemExit(f"There is no training text named {wanted['texts']}.")
+    out, found = kept_out(words), training(words)
+    if len(found) < wanted["sentences"]:
+        raise SystemExit(f"There are only {len(found)} sentences to learn from.")
+    own = [s for s in own if out.isdisjoint(bare_text(s).split(" "))]
+    return own + random.Random(recipe["train"]["seed"]).sample(found, wanted["sentences"]), out
+
+
 def train(recipe: dict, again: bool = False, steps: int | None = None) -> None:
     options, folder = recipe["train"], CHECKPOINTS / recipe["name"]
     folder.mkdir(parents=True, exist_ok=True)
@@ -32,9 +47,9 @@ def train(recipe: dict, again: bool = False, steps: int | None = None) -> None:
     model = new(recipe, base(recipe)).to(device())
     learner = torch.optim.AdamW(model.parameters(), lr=options["rate"], weight_decay=0.01)
     slower = torch.optim.lr_scheduler.LambdaLR(learner, lambda s: min((s + 1) / 100, 1 - 0.95 * min(s / steps, 1)))
-    maker = Maker(
-        sentences(recipe["lang"])[0], model.words, recipe["data"], model.most, random.Random(options["seed"])
-    )
+    texts, out = learning(recipe, model.words)
+    print(f"learning from {len(texts)} sentences")
+    maker = Maker(texts, model.words, recipe["data"], model.most, random.Random(options["seed"]), out)
     done = 0
     if last.is_file() and not again:
         saved = torch.load(last, map_location=device(), weights_only=False)

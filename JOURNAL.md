@@ -2,6 +2,18 @@
 
 Newest entry first.
 
+## 2026-12-30 - Fairer words for the same results
+
+The owner found "not better yet" and "no gain shown" harsh. The slides, charts and `ML/README.md` now also say what the model does well: about as
+many real typos fixed, with half the wrong changes. No number changed.
+
+## 2026-12-30 - Training can use Tatoeba
+
+New recipe `bert-tiny-tatoeba`: 100,000 more sentences and ten times the steps, nothing else different. `learning()` in `train.py` leaves out
+sentences that set a gate or are in a test, and the words that the fair test keeps out, also where words are taught without a sentence.
+Checked on the real text: none of either is left. Tried for 1,000 steps only (about 35 a second). Not trained for real, and the test is not
+locked yet. The model released now did learn single words that are kept out, so "kept out" only counts for models from the new recipe.
+
 ## 2026-12-30 - A fair test, on typos of real people
 
 `ML/lexidrift_ml/fair.py` and `python ML/lexi.py fair`. The treebank marks 757 usable typos: 260 to practise on, 497 locked away.

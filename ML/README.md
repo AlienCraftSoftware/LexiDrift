@@ -24,6 +24,15 @@ flowchart LR
 large graphics card, about 40 on a processor. `bench` measures that on your computer. Learning from corrections:
 [RLHF](RLHF/README.md).
 
+**With more sentences:** the recipe `bert-tiny-tatoeba` learns from 100,000 sentences of [Tatoeba](texts/README.md) and our own. No
+model from it is released.
+
+    python ML/lexi.py --recipe bert-tiny-tatoeba train
+    python ML/lexi.py --recipe bert-tiny-tatoeba fair --checkpoint
+
+It takes about 20 minutes on a large graphics card. It never learns from a sentence that sets a gate or is in a test, nor the 2,205
+words that `fair` keeps out.
+
 After `deploy`, build the app again and run `cargo test -p lexidrift-model`: it checks that Rust gives the same answers.
 
 ## How it works
@@ -41,7 +50,7 @@ Tested 2026-12-29 on the made-up typing in `data/synthetic`, English, on sentenc
 | Simple fixer: the closest common word, if it is close enough | 194 of 368 | 25 | 0 of 2728 |
 | With this model | 164 of 368 | 21 | 0 of 2728 |
 
-**So the model is not shown to be the better choice.** `eval` prints all three. More on 2026-12-30:
+**So the simple fixer is ahead in this test.** `eval` prints all three. More on 2026-12-30:
 
 | | Simple fixer | Model |
 |---|---|---|
@@ -64,7 +73,7 @@ the same number of right words. Practice part, 2026-12-30:
 | It, and this model | 86 | 9 | 55 |
 | This model alone | 72 | 18 | 55 |
 
-**The model does not fix more here either.** It made fewer wrong changes. 129 of the 260 are real words in the wrong place, and hardly any
+**With the model it fixes about as many, and makes half as many wrong changes.** 129 of the 260 are real words in the wrong place, and hardly any
 of those is fixed by any way. These numbers are for trying things out: the settings were chosen on the same part. Another part, twice as big, stays
 locked for one final test: `fair --lock` before training, `fair --final` after it. This simple fixer is stronger than the one above,
 because it also uses how common a word is. Needs Rust and an English word list on the computer, like the app.

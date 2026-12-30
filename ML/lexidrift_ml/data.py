@@ -116,11 +116,12 @@ def slips(texts: list[str], words: Words, most: int, how_many: int) -> list[Exam
 class Maker:
     """Makes an endless stream of examples."""
 
-    def __init__(self, texts: list[str], words: Words, options: dict, most: int, rng: random.Random):
-        self.places = [(t.split(" "), i) for t in texts for i, w in enumerate(t.split(" ")) if bare(w)]
+    def __init__(self, texts: list[str], words: Words, options: dict, most: int, rng: random.Random, out: set[str] = frozenset()):
+        """`out`: words that may never be the right answer. The texts must not have them either."""
+        self.places = [(split, i) for split in (t.split(" ") for t in texts) for i, w in enumerate(split) if bare(w)]
         self.words, self.options, self.most, self.rng = words, options, most, rng
-        self.rare = rare(words, 0)
-        self.weights = list(accumulate(1 / (rank + 20) for rank in range(len(words.order))))
+        self.rare = [e for e in rare(words, 0) if e.right not in out]
+        self.weights = list(accumulate(0 if w in out else 1 / (rank + 20) for rank, w in enumerate(words.order)))
 
     def one(self) -> Example:
         while True:

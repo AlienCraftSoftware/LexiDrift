@@ -11,7 +11,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from lexidrift_ml import deploy, fair, places, texts  # noqa: E402
+from lexidrift_ml import deploy, fair, places, texts, train  # noqa: E402
 from lexidrift_ml.data import Example, Maker, examples, rare, rare_unused, rows, sentences  # noqa: E402
 from lexidrift_ml.evaluate import Gate, nearest, score  # noqa: E402
 from lexidrift_ml.model import load, new, save  # noqa: E402
@@ -252,3 +252,23 @@ def test_the_locked_part_needs_the_lock(tmp_path, monkeypatch):
     monkeypatch.setattr(fair, "LOCK", tmp_path / "none.json")
     with pytest.raises(SystemExit, match="Lock the test first"):
         fair.final(None, "")
+
+
+def test_words_kept_out_are_never_taught(words, monkeypatch):
+    out = fair.kept_out(words)
+    known, hidden = "the dog sat on the old chair", f"we saw a {sorted(out)[0]} over there"
+    monkeypatch.setattr(train, "training", lambda _: [known] * 3)
+    monkeypatch.setattr(train, "sentences", lambda _: ([known, hidden], [], []))
+    many = recipe("bert-tiny-tatoeba")
+    many["data"]["sentences"] = 3
+    texts_, kept = train.learning(many, words)
+    assert kept == out and texts_ == [known] * 4
+    maker = Maker(texts_, words, many["data"], 12, random.Random(1), kept)
+    assert not {maker.one().right for _ in range(3000)} & out
+    many["data"]["sentences"] = 4
+    with pytest.raises(SystemExit, match="only 3 sentences"):
+        train.learning(many, words)
+
+
+def test_the_first_recipe_still_learns_from_our_own_sentences(words):
+    assert train.learning(RECIPE, words) == (sentences("en")[0], set())

@@ -23,9 +23,14 @@ def fetch(url: str, to: Path, expected: str = "", why: str = "") -> str:
     return str(parsedate_to_datetime(made).date()) if made else ""
 
 
+def folder_of(recipe: dict) -> Path:
+    """Recipes with the same base model can share one folder."""
+    return DOWNLOAD / recipe["base"].get("folder", recipe["name"])
+
+
 def base(recipe: dict) -> Path:
     """The folder with the base model. Does not download."""
-    folder = DOWNLOAD / recipe["name"]
+    folder = folder_of(recipe)
     for name, expected in recipe["base"]["files"].items():
         if not (folder / name).is_file():
             raise SystemExit(f"{name} is missing. First run: python ML/lexi.py download")
@@ -35,7 +40,7 @@ def base(recipe: dict) -> Path:
 
 
 def download(recipe: dict) -> Path:
-    source, folder = recipe["base"], DOWNLOAD / recipe["name"]
+    source, folder = recipe["base"], folder_of(recipe)
     for name, expected in source["files"].items():
         if (folder / name).is_file() and sha256(folder / name) == expected:
             continue

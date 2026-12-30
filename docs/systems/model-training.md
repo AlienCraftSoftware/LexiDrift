@@ -33,7 +33,8 @@ flowchart TB
 
 **1. Download.** The exact version and the hash of every file stand in `ML/recipes/bert-tiny.toml`. Another file is refused.
 
-**2. Sentences.** From `data/synthetic/en.tsv` and `ML/sentences-en.txt`. No sentence is in two parts:
+**2. Sentences.** From `data/synthetic/en.tsv` and `ML/sentences-en.txt`. The recipe `bert-tiny-tatoeba` adds 100,000 from
+[Tatoeba](../../ML/texts/README.md) to the learning part. No sentence is in two parts:
 
 | Part | For |
 |---|---|
