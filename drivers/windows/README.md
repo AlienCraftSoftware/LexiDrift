@@ -7,11 +7,11 @@ Fixes your usual mistakes in other programs.
 
 ## Add it
 
-1. In the main LexiDrift folder, run `.\install.cmd on`. It builds the keyboard and asks for an administrator.
+1. In the main LexiDrift folder, run `.\install\install.cmd on`. It builds the keyboard and asks for an administrator.
 2. Start your programs again.
 3. Press **Windows + Space** and choose LexiDrift.
 
-To take it away, run `.\install.cmd off`.
+To take it away, run `.\install\install.cmd off`.
 
 ## Use it
 

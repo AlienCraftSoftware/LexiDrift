@@ -59,7 +59,7 @@
 
 ## 4. 在其他程序中更正输入
 
-这部分是新的，只在测试中试过。运行 `install.cmd on`，然后按 Windows + 空格，选择 LexiDrift。顶部的齿轮打开选项。
+这部分是新的，只在测试中试过。运行 `install\install.cmd on`，然后按 Windows + 空格，选择 LexiDrift。顶部的齿轮打开选项。
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="在其他程序中更正输入"></p>
 

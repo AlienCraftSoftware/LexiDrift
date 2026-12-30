@@ -59,7 +59,7 @@ Se chiudi la finestra, LexiDrift resta attivo accanto all'orologio. Per terminar
 
 ## 4. Correggi negli altri programmi
 
-Questa parte è nuova ed è stata provata solo nei test. Esegui `install.cmd on`, poi premi Windows + Spazio e scegli LexiDrift. L'ingranaggio in alto apre le opzioni.
+Questa parte è nuova ed è stata provata solo nei test. Esegui `install\install.cmd on`, poi premi Windows + Spazio e scegli LexiDrift. L'ingranaggio in alto apre le opzioni.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Correggi negli altri programmi"></p>
 

@@ -59,7 +59,7 @@
 
 ## 4. 다른 프로그램에서 고치기
 
-이 부분은 새로 만들어 테스트에서만 확인했습니다. `install.cmd on`를 실행한 뒤 Windows + Space를 눌러 LexiDrift를 고르세요. 위쪽 톱니바퀴를 누르면 옵션이 열립니다.
+이 부분은 새로 만들어 테스트에서만 확인했습니다. `install\install.cmd on`를 실행한 뒤 Windows + Space를 눌러 LexiDrift를 고르세요. 위쪽 톱니바퀴를 누르면 옵션이 열립니다.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="다른 프로그램에서 고치기"></p>
 

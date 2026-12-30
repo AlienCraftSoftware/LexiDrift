@@ -370,7 +370,10 @@ Altitude-neutral rules that apply regardless of task:
 - This repo is **public**. No names, emails, private paths, typing data or ideas from the private host.
 - Rust by default. Another language needs a stated reason.
 - Never call a result a diagnosis of dyslexia.
-- Do not push until the owner names the remote.
+- Do not push until the owner says so.
+- Commit only when the owner asks for that commit. An earlier yes does not cover the next one.
+- Nothing hidden: rules, decisions and open work live in `AGENTS.md`, `JOURNAL.md`, `MEMORY.md` and the docs. `.claude`
+  holds only hooks, settings and short pointers. An assistant's private memory is no place for them either.
 
 ### Layout
 
@@ -380,6 +383,7 @@ Altitude-neutral rules that apply regardless of task:
 | `crates/lexidrift-desktop` | Windows app (iced). Mobile and web get their own crates |
 | `crates/lexidrift-core/src/{profile,correct}.rs` | Learning what to correct, and correcting. A wrong correction is worse than none |
 | `crates/lexidrift-core/src/{live,keyboard}.rs` | What a system keyboard does at each key, and its settings |
+| `install` | Adds LexiDrift to a system and takes it away: `install.cmd on` or `off`, then one folder for each system. Installers, such as an `.msi`, are built into `target`, never committed |
 | `drivers` | The system keyboards, one folder per system. They only pass on keys and text |
 | `crates/lexidrift-words` | Real words and spelling: the computer's own list, then Hunspell files |
 | `crates/lexidrift-correct` | The script: corrects text with `profile.json` |
@@ -391,7 +395,8 @@ Altitude-neutral rules that apply regardless of task:
 | `tools/readme` | Puts the product texts into `README.md` and `docs/readme`, and makes `docs/howto`. Never edit those parts by hand |
 | `docs/howto/images` | Drawn by the test in `crates/lexidrift-desktop/src/app/tests/pictures.rs`, which fails when a screen has changed and says how to take them again. `bubble.png` is the exception: it is a picture of the Windows keyboard |
 | `docs/science` | The research and the method. The papers are in `references`. A change to how it learns changes `method.md` too |
-| `docs/brand/style.md` | Brand colours and rules. The skill `.claude/skills/ld-style` points to it |
+| `docs/brand/style.md` | Brand colours and rules. The skill `SKILLS/ld-style` points to it |
+| `SKILLS` | Skills for AI assistants. Each has a short pointer in `.claude/skills`, because Claude Code looks only there. The name and description stand in both: change them together |
 | `tools/logo` | Makes `docs/brand/logo` from `source.jpeg`. Never edit its outputs |
 | `crates/lexidrift-core/layouts` | Keyboard layouts, read out of Windows with `ToUnicodeEx` |
 | `crates/lexidrift-core/texts` | Practice texts written for this project |
@@ -404,6 +409,6 @@ Policy: `.agents/harness.json`. The ledger is git-ignored because it records loc
 
 | Gate | Command | Status |
 |---|---|---|
-| Tests, web build of the core, journal | `.git/hooks/pre-commit` (per machine; copy from `.agents/scripts/pre-commit`) | Installed; not yet seen on a real commit |
+| Tests, web build of the core, journal | `.git/hooks/pre-commit` (per machine; copy from `.agents/scripts/pre-commit`) | Installed. Commits were made since; nobody checked whether it ran |
 | Same, at end of turn | `.claude/hooks/stop_gate.py` | Installed; not yet seen in a live session |
 | Look at the real window after a screen change, in English and Arabic | none | ADVISORY |

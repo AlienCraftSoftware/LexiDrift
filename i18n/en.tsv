@@ -247,7 +247,7 @@
 @id	howto.look_text	Choose the language and the colours at the top. **High Contrast** comes in light and dark.
 @id	howto.close	Closing the window keeps LexiDrift running by the clock. To end it, right-click its icon there and choose **Quit LexiDrift**.
 @id	howto.keyboard	Fix your typing in other programs
-@id	howto.keyboard_install	This part is new and only tried in tests. Run `install.cmd on`, then press Windows + Space and choose LexiDrift. The gear at the top opens the options.
+@id	howto.keyboard_install	This part is new and only tried in tests. Run `install\\install.cmd on`, then press Windows + Space and choose LexiDrift. The gear at the top opens the options.
 @id	howto.try	Press **Try it** in the options to type a word and see what it does, and why.
 @id	howto.keyboard_use	Space fixes a word you often get wrong. Backspace right after it brings your word back. Tab takes a suggestion.
 @id	howto.private	Everything stays on your computer. Password boxes are left alone.

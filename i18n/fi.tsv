@@ -17,7 +17,7 @@
 @id	howto.look_text	Valitse kieli ja värit ylhäältä. **High Contrast** (suuri kontrasti) on vaaleana ja tummana.
 @id	howto.close	Kun suljet ikkunan, LexiDrift jää käyntiin kellon viereen. Lopeta se napsauttamalla sen kuvaketta hiiren oikealla ja valitsemalla **Quit LexiDrift**.
 @id	howto.keyboard	Korjaa kirjoitustasi muissa ohjelmissa
-@id	howto.keyboard_install	Tämä osa on uusi ja kokeiltu vain testeissä. Suorita `install.cmd on`, paina Windows + välilyönti ja valitse LexiDrift. Yläreunan ratas avaa asetukset.
+@id	howto.keyboard_install	Tämä osa on uusi ja kokeiltu vain testeissä. Suorita `install\\install.cmd on`, paina Windows + välilyönti ja valitse LexiDrift. Yläreunan ratas avaa asetukset.
 @id	howto.try	Paina asetuksissa **Try it**, kirjoita sana ja katso, mitä se tekee ja miksi.
 @id	howto.keyboard_use	Välilyönti korjaa sanan, jonka kirjoitat usein väärin. Askelpalautin heti sen jälkeen palauttaa sanasi. Tab hyväksyy ehdotuksen.
 @id	howto.private	Kaikki pysyy omalla tietokoneellasi. Salasanakenttiin ei kosketa.

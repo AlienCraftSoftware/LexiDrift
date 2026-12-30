@@ -17,7 +17,7 @@
 @id	howto.look_text	Scegli lingua e colori in alto. **Contrasto elevato** esiste chiaro e scuro.
 @id	howto.close	Se chiudi la finestra, LexiDrift resta attivo accanto all'orologio. Per terminarlo, fai clic destro sulla sua icona e scegli **Esci da LexiDrift**.
 @id	howto.keyboard	Correggi negli altri programmi
-@id	howto.keyboard_install	Questa parte è nuova ed è stata provata solo nei test. Esegui `install.cmd on`, poi premi Windows + Spazio e scegli LexiDrift. L'ingranaggio in alto apre le opzioni.
+@id	howto.keyboard_install	Questa parte è nuova ed è stata provata solo nei test. Esegui `install\\install.cmd on`, poi premi Windows + Spazio e scegli LexiDrift. L'ingranaggio in alto apre le opzioni.
 @id	howto.try	Premi **Prova** nelle opzioni per scrivere una parola e vedere che cosa fa, e perché.
 @id	howto.keyboard_use	Spazio corregge una parola che sbagli spesso. Backspace subito dopo riporta la tua parola. Tab accetta un suggerimento.
 @id	howto.private	Tutto resta sul tuo computer. I campi delle password non vengono toccati.

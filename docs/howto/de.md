@@ -59,7 +59,7 @@ Wenn du das Fenster schließt, läuft LexiDrift neben der Uhr weiter. Zum Beende
 
 ## 4. In anderen Programmen korrigieren
 
-Dieser Teil ist neu und nur in Tests erprobt. Starte `install.cmd on`, drücke dann Windows + Leertaste und wähle LexiDrift. Das Zahnrad oben öffnet die Optionen.
+Dieser Teil ist neu und nur in Tests erprobt. Starte `install\install.cmd on`, drücke dann Windows + Leertaste und wähle LexiDrift. Das Zahnrad oben öffnet die Optionen.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="In anderen Programmen korrigieren"></p>
 

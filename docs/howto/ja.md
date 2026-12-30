@@ -59,7 +59,7 @@
 
 ## 4. ほかのプログラムでも直す
 
-この部分は新しく、テストでしか試していません。`install.cmd on` を実行し、Windows + Space を押して LexiDrift を選びます。上の歯車でオプションが開きます。
+この部分は新しく、テストでしか試していません。`install\install.cmd on` を実行し、Windows + Space を押して LexiDrift を選びます。上の歯車でオプションが開きます。
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="ほかのプログラムでも直す"></p>
 

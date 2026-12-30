@@ -17,7 +17,7 @@
 @id	howto.look_text	בוחרים שפה וצבעים למעלה. **High Contrast** (ניגודיות גבוהה) קיים בבהיר ובכהה.
 @id	howto.close	כשסוגרים את החלון, LexiDrift ממשיכה לפעול ליד השעון. כדי לסיים, לוחצים שם על הסמל בלחצן הימני ובוחרים **Quit LexiDrift**.
 @id	howto.keyboard	תיקון הקלדה בתוכנות אחרות
-@id	howto.keyboard_install	החלק הזה חדש ונוסה רק בבדיקות. מריצים את `install.cmd on`, לוחצים Windows + רווח ובוחרים LexiDrift. גלגל השיניים למעלה פותח את האפשרויות.
+@id	howto.keyboard_install	החלק הזה חדש ונוסה רק בבדיקות. מריצים את `install\\install.cmd on`, לוחצים Windows + רווח ובוחרים LexiDrift. גלגל השיניים למעלה פותח את האפשרויות.
 @id	howto.try	באפשרויות לוחצים על **Try it**, מקלידים מילה ורואים מה היא עושה, ולמה.
 @id	howto.keyboard_use	רווח מתקן מילה שטועים בה הרבה. Backspace מיד אחריו מחזיר את המילה המקורית. Tab מקבל הצעה.
 @id	howto.private	הכול נשאר במחשב שלך. בשדות סיסמה לא נוגעים.

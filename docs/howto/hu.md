@@ -59,7 +59,7 @@ Ha bezárod az ablakot, a LexiDrift tovább fut az óra mellett. A leállítás�
 
 ## 4. Javítás más programokban
 
-Ez a rész új, és csak tesztekben próbáltuk ki. Futtasd: `install.cmd on`, majd nyomd meg a Windows + szóköz billentyűket, és válaszd a LexiDriftet. A felső fogaskerék nyitja meg a beállításokat.
+Ez a rész új, és csak tesztekben próbáltuk ki. Futtasd: `install\install.cmd on`, majd nyomd meg a Windows + szóköz billentyűket, és válaszd a LexiDriftet. A felső fogaskerék nyitja meg a beállításokat.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Javítás más programokban"></p>
 

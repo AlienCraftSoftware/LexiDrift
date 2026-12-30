@@ -59,7 +59,7 @@ Ao fechar a janela, o LexiDrift continua rodando perto do relógio. Para encerra
 
 ## 4. Corrija em outros programas
 
-Esta parte é nova e só foi experimentada em testes. Execute `install.cmd on`, aperte Windows + Espaço e escolha LexiDrift. A engrenagem no topo abre as opções.
+Esta parte é nova e só foi experimentada em testes. Execute `install\install.cmd on`, aperte Windows + Espaço e escolha LexiDrift. A engrenagem no topo abre as opções.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Corrija em outros programas"></p>
 

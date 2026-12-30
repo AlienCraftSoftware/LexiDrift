@@ -17,7 +17,7 @@
 @id	howto.look_text	Kies bovenaan de taal en de kleuren. **High Contrast** (hoog contrast) is er licht en donker.
 @id	howto.close	Als je het venster sluit, blijft LexiDrift bij de klok draaien. Klik daar met rechts op het pictogram en kies **Quit LexiDrift** om het te stoppen.
 @id	howto.keyboard	Verbeter je typwerk in andere programma’s
-@id	howto.keyboard_install	Dit deel is nieuw en alleen in tests geprobeerd. Start `install.cmd on`, druk op Windows + spatie en kies LexiDrift. Het tandwiel bovenaan opent de opties.
+@id	howto.keyboard_install	Dit deel is nieuw en alleen in tests geprobeerd. Start `install\\install.cmd on`, druk op Windows + spatie en kies LexiDrift. Het tandwiel bovenaan opent de opties.
 @id	howto.try	Druk in de opties op **Try it**, typ een woord en zie wat het doet, en waarom.
 @id	howto.keyboard_use	De spatiebalk verbetert een woord dat je vaak fout typt. Backspace direct daarna haalt je eigen woord terug. Tab neemt een voorstel over.
 @id	howto.private	Alles blijft op je eigen computer. Wachtwoordvelden blijven ongemoeid.

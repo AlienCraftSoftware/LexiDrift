@@ -17,7 +17,7 @@
 @id	howto.look_text	Sprache und Farben wählst du ganz oben. **Hoher Kontrast** gibt es hell und dunkel.
 @id	howto.close	Wenn du das Fenster schließt, läuft LexiDrift neben der Uhr weiter. Zum Beenden klicke dort mit rechts auf das Symbol und wähle **LexiDrift beenden**.
 @id	howto.keyboard	In anderen Programmen korrigieren
-@id	howto.keyboard_install	Dieser Teil ist neu und nur in Tests erprobt. Starte `install.cmd on`, drücke dann Windows + Leertaste und wähle LexiDrift. Das Zahnrad oben öffnet die Optionen.
+@id	howto.keyboard_install	Dieser Teil ist neu und nur in Tests erprobt. Starte `install\\install.cmd on`, drücke dann Windows + Leertaste und wähle LexiDrift. Das Zahnrad oben öffnet die Optionen.
 @id	howto.try	Drücke in den Optionen auf **Ausprobieren**, tippe ein Wort und sieh, was sie tut und warum.
 @id	howto.keyboard_use	Die Leertaste korrigiert ein Wort, das du oft falsch schreibst. Die Rücktaste direkt danach holt dein Wort zurück. Tab übernimmt einen Vorschlag.
 @id	howto.private	Alles bleibt auf deinem Computer. Passwortfelder werden nicht angerührt.

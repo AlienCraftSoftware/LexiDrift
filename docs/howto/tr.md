@@ -59,7 +59,7 @@ Pencereyi kapattığınızda LexiDrift saatin yanında çalışmayı sürdürür
 
 ## 4. Diğer programlarda yazınızı düzeltin
 
-Bu bölüm yeni ve yalnızca testlerde denendi. `install.cmd on` dosyasını çalıştırın, sonra Windows + Boşluk’a basıp LexiDrift’i seçin. Üstteki dişli seçenekleri açar.
+Bu bölüm yeni ve yalnızca testlerde denendi. `install\install.cmd on` dosyasını çalıştırın, sonra Windows + Boşluk’a basıp LexiDrift’i seçin. Üstteki dişli seçenekleri açar.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Diğer programlarda yazınızı düzeltin"></p>
 

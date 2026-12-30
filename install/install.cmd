@@ -4,11 +4,11 @@ rem   install.cmd on
 rem   install.cmd off
 setlocal
 if /i "%~1"=="on" (
-    call "%~dp0drivers\windows\install.cmd"
+    call "%~dp0windows\install.cmd"
     exit /b
 )
 if /i "%~1"=="off" (
-    call "%~dp0drivers\windows\uninstall.cmd"
+    call "%~dp0windows\uninstall.cmd"
     exit /b
 )
 echo install.cmd on     adds the LexiDrift keyboard to Windows

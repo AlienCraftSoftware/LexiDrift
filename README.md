@@ -103,8 +103,8 @@ typing is corrected with only what was learned before it.
 
 A Windows keyboard uses the same profile while you type anywhere. It is new and only tried in tests.
 
-    .\install.cmd on
-    .\install.cmd off
+    .\install\install.cmd on
+    .\install\install.cmd off
 
 What it does and its limits: [drivers/windows](drivers/windows/README.md).
 

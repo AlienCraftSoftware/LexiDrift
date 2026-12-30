@@ -59,7 +59,7 @@ Po zamknięciu okna LexiDrift działa dalej obok zegara. Aby go zakończyć, kli
 
 ## 4. Poprawiaj pisanie w innych programach
 
-Ta część jest nowa i sprawdzona tylko w testach. Uruchom `install.cmd on`, potem naciśnij Windows + spacja i wybierz LexiDrift. Koło zębate u góry otwiera opcje.
+Ta część jest nowa i sprawdzona tylko w testach. Uruchom `install\install.cmd on`, potem naciśnij Windows + spacja i wybierz LexiDrift. Koło zębate u góry otwiera opcje.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Poprawiaj pisanie w innych programach"></p>
 

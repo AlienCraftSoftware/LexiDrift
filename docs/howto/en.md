@@ -59,7 +59,7 @@ Closing the window keeps LexiDrift running by the clock. To end it, right-click 
 
 ## 4. Fix your typing in other programs
 
-This part is new and only tried in tests. Run `install.cmd on`, then press Windows + Space and choose LexiDrift. The gear at the top opens the options.
+This part is new and only tried in tests. Run `install\\install.cmd on`, then press Windows + Space and choose LexiDrift. The gear at the top opens the options.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Fix your typing in other programs"></p>
 

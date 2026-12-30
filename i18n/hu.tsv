@@ -17,7 +17,7 @@
 @id	howto.look_text	A nyelvet és a színeket felül választhatod ki. A **High Contrast** (nagy kontraszt) világos és sötét változatban is van.
 @id	howto.close	Ha bezárod az ablakot, a LexiDrift tovább fut az óra mellett. A leállításához kattints ott az ikonjára jobb gombbal, és válaszd ezt: **Quit LexiDrift**.
 @id	howto.keyboard	Javítás más programokban
-@id	howto.keyboard_install	Ez a rész új, és csak tesztekben próbáltuk ki. Futtasd: `install.cmd on`, majd nyomd meg a Windows + szóköz billentyűket, és válaszd a LexiDriftet. A felső fogaskerék nyitja meg a beállításokat.
+@id	howto.keyboard_install	Ez a rész új, és csak tesztekben próbáltuk ki. Futtasd: `install\\install.cmd on`, majd nyomd meg a Windows + szóköz billentyűket, és válaszd a LexiDriftet. A felső fogaskerék nyitja meg a beállításokat.
 @id	howto.try	A beállításokban nyomd meg a **Try it** gombot, írj be egy szót, és nézd meg, mit tesz és miért.
 @id	howto.keyboard_use	A szóköz kijavítja a szót, amelyet gyakran elrontasz. Az azonnal utána nyomott Backspace visszahozza a szavadat. A Tab elfogadja a javaslatot.
 @id	howto.private	Minden a saját gépeden marad. A jelszómezőkhöz nem nyúl.

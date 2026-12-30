@@ -1,5 +1,17 @@
-# Build output.
+# Build output. Installers are made in target too; these lines catch a copy put anywhere else.
 /target/
+*.msi
+*.msix
+*.appx
+*[Ss]etup.exe
+*.dmg
+*.pkg
+*.deb
+*.rpm
+*.AppImage
+*.apk
+*.aab
+*.ipa
 
 # Typing data is personal and must never be published. Use one of these folders with --data.
 /data/

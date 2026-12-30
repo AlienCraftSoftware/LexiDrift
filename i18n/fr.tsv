@@ -17,7 +17,7 @@
 @id	howto.look_text	Choisissez la langue et les couleurs en haut. **Contraste élevé** existe en clair et en sombre.
 @id	howto.close	Si vous fermez la fenêtre, LexiDrift continue près de l’horloge. Pour l’arrêter, faites un clic droit sur son icône et choisissez **Quitter LexiDrift**.
 @id	howto.keyboard	Corriger dans les autres programmes
-@id	howto.keyboard_install	Cette partie est nouvelle et n’a été essayée que dans des tests. Lancez `install.cmd on`, puis appuyez sur Windows + Espace et choisissez LexiDrift. La roue dentée en haut ouvre les options.
+@id	howto.keyboard_install	Cette partie est nouvelle et n’a été essayée que dans des tests. Lancez `install\\install.cmd on`, puis appuyez sur Windows + Espace et choisissez LexiDrift. La roue dentée en haut ouvre les options.
 @id	howto.try	Dans les options, appuyez sur **Essayer** pour taper un mot et voir ce qu’il fait, et pourquoi.
 @id	howto.keyboard_use	Espace corrige un mot que vous ratez souvent. Retour arrière juste après rend votre mot. Tab accepte une suggestion.
 @id	howto.private	Tout reste sur votre ordinateur. Les champs de mot de passe ne sont pas touchés.

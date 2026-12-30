@@ -59,7 +59,7 @@ Als je het venster sluit, blijft LexiDrift bij de klok draaien. Klik daar met re
 
 ## 4. Verbeter je typwerk in andere programma’s
 
-Dit deel is nieuw en alleen in tests geprobeerd. Start `install.cmd on`, druk op Windows + spatie en kies LexiDrift. Het tandwiel bovenaan opent de opties.
+Dit deel is nieuw en alleen in tests geprobeerd. Start `install\install.cmd on`, druk op Windows + spatie en kies LexiDrift. Het tandwiel bovenaan opent de opties.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Verbeter je typwerk in andere programma’s"></p>
 

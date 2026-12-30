@@ -17,7 +17,7 @@
 @id	howto.look_text	上で言語と色を選びます。**High Contrast**（ハイコントラスト）には明るい色と暗い色があります。
 @id	howto.close	ウィンドウを閉じても、LexiDrift は時計の横で動き続けます。終了するには、そのアイコンを右クリックして **Quit LexiDrift** を選びます。
 @id	howto.keyboard	ほかのプログラムでも直す
-@id	howto.keyboard_install	この部分は新しく、テストでしか試していません。`install.cmd on` を実行し、Windows + Space を押して LexiDrift を選びます。上の歯車でオプションが開きます。
+@id	howto.keyboard_install	この部分は新しく、テストでしか試していません。`install\\install.cmd on` を実行し、Windows + Space を押して LexiDrift を選びます。上の歯車でオプションが開きます。
 @id	howto.try	オプションの **Try it** を押して単語を入力すると、何をするか、なぜそうするかが見えます。
 @id	howto.keyboard_use	Space でよく間違える単語を直します。直後の Backspace で元の単語に戻ります。Tab で提案を受け入れます。
 @id	howto.private	すべて自分のコンピューターに残ります。パスワード欄には触れません。

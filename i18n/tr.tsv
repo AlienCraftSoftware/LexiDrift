@@ -17,7 +17,7 @@
 @id	howto.look_text	Dili ve renkleri üstten seçin. **Yüksek karşıtlık** açık ve koyu olarak var.
 @id	howto.close	Pencereyi kapattığınızda LexiDrift saatin yanında çalışmayı sürdürür. Kapatmak için oradaki simgesine sağ tıklayıp **LexiDrift'ten çık** seçin.
 @id	howto.keyboard	Diğer programlarda yazınızı düzeltin
-@id	howto.keyboard_install	Bu bölüm yeni ve yalnızca testlerde denendi. `install.cmd on` dosyasını çalıştırın, sonra Windows + Boşluk’a basıp LexiDrift’i seçin. Üstteki dişli seçenekleri açar.
+@id	howto.keyboard_install	Bu bölüm yeni ve yalnızca testlerde denendi. `install\\install.cmd on` dosyasını çalıştırın, sonra Windows + Boşluk’a basıp LexiDrift’i seçin. Üstteki dişli seçenekleri açar.
 @id	howto.try	Seçeneklerde **Dene**’ye basın, bir sözcük yazın, ne yaptığını ve nedenini görün.
 @id	howto.keyboard_use	Boşluk, sık yanlış yazdığınız sözcüğü düzeltir. Hemen ardından Backspace sizin sözcüğünüzü geri getirir. Tab öneriyi kabul eder.
 @id	howto.private	Her şey bilgisayarınızda kalır. Parola kutularına dokunulmaz.

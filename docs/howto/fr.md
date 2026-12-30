@@ -59,7 +59,7 @@ Si vous fermez la fenêtre, LexiDrift continue près de l’horloge. Pour l’ar
 
 ## 4. Corriger dans les autres programmes
 
-Cette partie est nouvelle et n’a été essayée que dans des tests. Lancez `install.cmd on`, puis appuyez sur Windows + Espace et choisissez LexiDrift. La roue dentée en haut ouvre les options.
+Cette partie est nouvelle et n’a été essayée que dans des tests. Lancez `install\install.cmd on`, puis appuyez sur Windows + Espace et choisissez LexiDrift. La roue dentée en haut ouvre les options.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Corriger dans les autres programmes"></p>
 

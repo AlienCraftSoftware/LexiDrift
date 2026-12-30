@@ -17,7 +17,7 @@
 @id	howto.look_text	زبان اور رنگ اوپر سے چنیں۔ **High Contrast** (زیادہ کنٹراسٹ) ہلکے اور گہرے دونوں میں ہے۔
 @id	howto.close	ونڈو بند کرنے پر LexiDrift گھڑی کے پاس چلتا رہتا ہے۔ اسے مکمل بند کرنے کے لیے وہاں اس کے آئیکن پر رائٹ کلک کریں اور **Quit LexiDrift** چنیں۔
 @id	howto.keyboard	دوسرے پروگراموں میں ٹائپنگ درست کریں
-@id	howto.keyboard_install	یہ حصہ نیا ہے اور صرف ٹیسٹوں میں آزمایا گیا ہے۔ `install.cmd on` چلائیں، پھر Windows + Space دبا کر LexiDrift چنیں۔ اوپر کا گیئر اختیارات کھولتا ہے۔
+@id	howto.keyboard_install	یہ حصہ نیا ہے اور صرف ٹیسٹوں میں آزمایا گیا ہے۔ `install\\install.cmd on` چلائیں، پھر Windows + Space دبا کر LexiDrift چنیں۔ اوپر کا گیئر اختیارات کھولتا ہے۔
 @id	howto.try	اختیارات میں **Try it** دبائیں، ایک لفظ لکھیں اور دیکھیں کہ یہ کیا کرتا ہے، اور کیوں۔
 @id	howto.keyboard_use	Space وہ لفظ درست کرتا ہے جو آپ سے اکثر غلط ہوتا ہے۔ فوراً بعد Backspace آپ کا لفظ واپس لاتا ہے۔ Tab تجویز قبول کرتا ہے۔
 @id	howto.private	سب کچھ آپ کے کمپیوٹر پر رہتا ہے۔ پاس ورڈ کے خانوں کو نہیں چھیڑا جاتا۔

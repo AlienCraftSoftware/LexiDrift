@@ -59,7 +59,7 @@ När du stänger fönstret fortsätter LexiDrift att köra vid klockan. Avsluta 
 
 ## 4. Rätta skrivandet i andra program
 
-Den här delen är ny och bara prövad i tester. Kör `install.cmd on`, tryck på Windows + blanksteg och välj LexiDrift. Kugghjulet högst upp öppnar alternativen.
+Den här delen är ny och bara prövad i tester. Kör `install\install.cmd on`, tryck på Windows + blanksteg och välj LexiDrift. Kugghjulet högst upp öppnar alternativen.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Rätta skrivandet i andra program"></p>
 

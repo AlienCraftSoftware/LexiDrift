@@ -17,7 +17,7 @@
 @id	howto.look_text	Język i kolory wybierzesz u góry. **High Contrast** (wysoki kontrast) jest w wersji jasnej i ciemnej.
 @id	howto.close	Po zamknięciu okna LexiDrift działa dalej obok zegara. Aby go zakończyć, kliknij tam jego ikonę prawym przyciskiem i wybierz **Quit LexiDrift**.
 @id	howto.keyboard	Poprawiaj pisanie w innych programach
-@id	howto.keyboard_install	Ta część jest nowa i sprawdzona tylko w testach. Uruchom `install.cmd on`, potem naciśnij Windows + spacja i wybierz LexiDrift. Koło zębate u góry otwiera opcje.
+@id	howto.keyboard_install	Ta część jest nowa i sprawdzona tylko w testach. Uruchom `install\\install.cmd on`, potem naciśnij Windows + spacja i wybierz LexiDrift. Koło zębate u góry otwiera opcje.
 @id	howto.try	W opcjach naciśnij **Try it**, wpisz słowo i zobacz, co robi i dlaczego.
 @id	howto.keyboard_use	Spacja poprawia słowo, w którym często się mylisz. Backspace zaraz po niej przywraca twoje słowo. Tab przyjmuje podpowiedź.
 @id	howto.private	Wszystko zostaje na twoim komputerze. Pola haseł są pomijane.

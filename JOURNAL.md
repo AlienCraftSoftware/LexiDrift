@@ -2,6 +2,23 @@
 
 Newest entry first.
 
+## 2026-12-29 - Nothing hidden, and who decides on commits
+
+Two rules from the owner are now in `AGENTS.md`: commit only when asked for that commit, and keep rules, decisions and
+open work in the shared files, not in `.claude` or an assistant's private memory.
+
+## 2026-12-29 - ld-style lives in SKILLS
+
+The owner looked for the skill in `SKILLS` and found that folder empty. The skill moved there. `.claude/skills/ld-style`
+keeps a pointer with the same name and description, so Claude Code still finds it by itself.
+
+## 2026-12-29 - The install scripts have their own folder
+
+Asked by the owner. `install.cmd` moved from the main folder to `install`, and the two Windows scripts it calls moved from
+`drivers/windows` to `install/windows`. The command is now `install\install.cmd on` or `off`; the guides say so in every
+language. An installed keyboard is not affected: it sits in the same place in Windows.
+Installers belong in `target`, which git already ignored. `.gitignore` now names their file types too. None is built yet.
+
 ## 2026-12-29 - The intro says it is a real keyboard
 
 Asked by the owner. The keyboard is installed and was seen in the Windows list, for English and for Arabic. The README intro

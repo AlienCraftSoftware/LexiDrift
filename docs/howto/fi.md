@@ -59,7 +59,7 @@ Kun suljet ikkunan, LexiDrift jää käyntiin kellon viereen. Lopeta se napsautt
 
 ## 4. Korjaa kirjoitustasi muissa ohjelmissa
 
-Tämä osa on uusi ja kokeiltu vain testeissä. Suorita `install.cmd on`, paina Windows + välilyönti ja valitse LexiDrift. Yläreunan ratas avaa asetukset.
+Tämä osa on uusi ja kokeiltu vain testeissä. Suorita `install\install.cmd on`, paina Windows + välilyönti ja valitse LexiDrift. Yläreunan ratas avaa asetukset.
 
 <p align="center"><img src="images/keyboard.png" width="600" alt="Korjaa kirjoitustasi muissa ohjelmissa"></p>
 
