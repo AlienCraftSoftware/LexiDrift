@@ -2,6 +2,24 @@
 
 Newest entry first.
 
+## 2026-12-30 - Charts on the model
+
+`docs/promos/20261230/charts/ml_results.embedded.html`: eight interactive charts in one file, beside the slides and not in them, as
+the owner asked. Made with the skill visual-analytics, but without D3: that would have to be loaded from the internet, and the
+page should work without. All numbers are measured again from the released model, and must match `model.toml`.
+Learned from it: the model puts the right word first for 292 of 368 mistakes, and the gate holds 128 of those back. For real words in
+the wrong place the sentence alone reaches an AUC of 0.94, the slip alone 0.78. The test has only 22 different sentences.
+
+## 2026-12-30 - Taken away means quiet, and slides on the model
+
+The owner took the keyboard away with `install.cmd off` and still saw suggestions. Programs that were open kept the loaded
+keyboard, and it went on working. Now it looks at its own registry entry before it does anything, and only types once that is
+gone (`setup.rs`, `is_gone`). Tested in a text box with a stand-in for the registry, not yet with the installed keyboard.
+
+`docs/promos/20261230/ml.pdf` is eleven slides on why there is a model, its shape, the training data, RLHF, the times and the
+outcome. They also say what is not shown yet: refining has brought no gain, and all tests are on made-up typing. The picture of the
+options was cut off at the bottom, so it is taller now.
+
 ## 2026-12-30 - The ML model goes to GitHub
 
 The owner asked to commit and push the work of 2026-12-29: the entries below on the model, the speed counters and the tests.

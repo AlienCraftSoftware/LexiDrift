@@ -16,7 +16,7 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
-echo LexiDrift is taken away. Programs that are open now let go of it when you close them.
+echo LexiDrift is taken away. It stops at once, also in programs that are open now.
 pause
 exit /b 0
 

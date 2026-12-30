@@ -51,8 +51,8 @@ const PICTURES: [Picture; 15] = [
     Picture { name: "map", lang: "en", height: 860.0, show: map },
     Picture { name: "map-ar", lang: "ar", height: 860.0, show: map },
     Picture { name: "contrast", lang: "en", height: 760.0, show: contrast },
-    Picture { name: "keyboard", lang: "en", height: 1580.0, show: options },
-    Picture { name: "keyboard-ar", lang: "ar", height: 1580.0, show: options },
+    Picture { name: "keyboard", lang: "en", height: 1660.0, show: options },
+    Picture { name: "keyboard-ar", lang: "ar", height: 1660.0, show: options },
     Picture { name: "pad", lang: "en", height: 760.0, show: |app| pad(app, "teh hoe recieve ") },
     Picture {
         name: "pad-ar", lang: "ar", height: 760.0, show: |app| pad(app, "هدا كتاب مدرصة ")

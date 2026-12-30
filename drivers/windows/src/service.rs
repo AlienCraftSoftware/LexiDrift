@@ -4,6 +4,7 @@ use crate::bubble::Bubble;
 use crate::counter::Counter;
 use crate::files::{Files, standard_folder};
 use crate::model::App;
+use crate::setup::is_gone;
 use crate::text::TextBox;
 use lexidrift_core::correct::{Dictionary, spelling};
 use lexidrift_core::keyboard::KeyboardMode;
@@ -36,6 +37,8 @@ pub struct Service {
     /// `None` follows the keyboard in use.
     lang: Option<String>,
     state: RefCell<State>,
+    /// Whether it was taken away from Windows.
+    is_gone: fn() -> bool,
 }
 
 struct State {
@@ -58,10 +61,10 @@ enum Key {
 
 impl Service {
     pub fn new() -> Self {
-        Self::with_folder(standard_folder(), None)
+        Self::with_folder(standard_folder(), None, is_gone)
     }
 
-    pub fn with_folder(folder: PathBuf, lang: Option<String>) -> Self {
+    pub fn with_folder(folder: PathBuf, lang: Option<String>, is_gone: fn() -> bool) -> Self {
         let program = std::env::current_exe().ok();
         let program = program.as_deref().and_then(|p| p.file_name()).unwrap_or_default();
         let state = State {
@@ -78,11 +81,16 @@ impl Service {
             program: program.to_string_lossy().into_owned(),
             lang,
             state: RefCell::new(state),
+            is_gone,
         }
     }
 
     /// The change this key should make instead of what it normally does.
     fn change(&self, key: Key, text: &TextBox) -> Option<Change> {
+        // Open programs keep it loaded after it was taken away from Windows. Then it only types.
+        if (self.is_gone)() {
+            return None;
+        }
         // Asking Windows about a word can let another key in. That one just types.
         let mut state = self.state.try_borrow_mut().ok()?;
         let State { live, files, lists, bubble, counter, model } = &mut *state;

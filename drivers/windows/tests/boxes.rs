@@ -9,6 +9,7 @@ use lexidrift_core::speed::{Part, Speed};
 use lexidrift_core::usage::Usage;
 use lexidrift_keyboard::service::Service;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant};
 use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
@@ -99,6 +100,10 @@ struct Typist {
 
 impl Typist {
     fn new(class: &str, style: i32, dir: PathBuf) -> Self {
+        Self::with(class, style, dir, || false)
+    }
+
+    fn with(class: &str, style: i32, dir: PathBuf, is_gone: fn() -> bool) -> Self {
         let turn = TURN.lock().unwrap_or_else(PoisonError::into_inner);
         unsafe {
             let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
@@ -122,7 +127,7 @@ impl Typist {
             );
             focus(parent, window);
             let service: ITfTextInputProcessorEx =
-                Service::with_folder(dir.clone(), Some("en-US".into())).into();
+                Service::with_folder(dir.clone(), Some("en-US".into()), is_gone).into();
             // Windows only lets installed keyboards listen for keys, so the test passes them on itself.
             let _ = service.ActivateEx(&manager, client, 0);
             let typist = Self {
@@ -416,6 +421,18 @@ fn off_and_skipped_programs_only_type() {
     // A change in the app counts at once.
     choose(&dir, &KeyboardSettings::default());
     assert_eq!(typist.types("teh "), "teh teh cat the ");
+}
+
+#[test]
+fn it_stops_at_once_when_it_is_taken_away() {
+    static GONE: AtomicBool = AtomicBool::new(false);
+    let dir = folder("gone", KeyboardMode::Both);
+    choose(&dir, &KeyboardSettings { mode: KeyboardMode::Both, ..KeyboardSettings::default() });
+    let typist = Typist::with("Edit", 0, dir, || GONE.load(Ordering::Relaxed));
+    assert_eq!(typist.types("teh "), "the ");
+    GONE.store(true, Ordering::Relaxed);
+    assert_eq!(typist.types("teh cta <<<at recieve >"), "the teh cat recieve ", "no fix and no suggestion");
+    assert_eq!(typist.noticed(), [], "and it learns nothing");
 }
 
 #[test]

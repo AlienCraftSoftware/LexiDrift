@@ -6,7 +6,9 @@ use windows::Win32::System::Com::{
     CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx,
 };
 use windows::Win32::System::LibraryLoader::GetModuleFileNameW;
-use windows::Win32::System::Registry::{HKEY_LOCAL_MACHINE, REG_SZ, RegDeleteTreeW, RegSetKeyValueW};
+use windows::Win32::System::Registry::{
+    HKEY_LOCAL_MACHINE, REG_SZ, RRF_RT_REG_SZ, RegDeleteTreeW, RegGetValueW, RegSetKeyValueW,
+};
 use windows::Win32::UI::Input::KeyboardAndMouse::HKL;
 use windows::Win32::UI::TextServices::{
     CLSID_TF_CategoryMgr, CLSID_TF_InputProcessorProfiles, GUID_TFCAT_TIP_KEYBOARD,
@@ -103,6 +105,18 @@ pub fn install() -> Result<()> {
     Ok(())
 }
 
+/// Whether it was taken away while a program still has it loaded. Any other trouble with the registry does not
+/// count.
+pub fn is_gone() -> bool {
+    is_missing(&format!("{}\\InprocServer32", class_key().to_string_lossy()).into())
+}
+
+fn is_missing(key: &HSTRING) -> bool {
+    // SAFETY: only asks whether the value is there.
+    let found = unsafe { RegGetValueW(HKEY_LOCAL_MACHINE, key, None, RRF_RT_REG_SZ, None, None, None) };
+    found == ERROR_FILE_NOT_FOUND
+}
+
 /// Takes away as much as it can, then reports the registry's answer.
 pub fn uninstall() -> Result<()> {
     if let Ok((profiles, categories)) = managers() {
@@ -122,7 +136,6 @@ pub fn uninstall() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use windows::Win32::System::Registry::{RRF_RT_REG_SZ, RegGetValueW};
     use windows::core::w;
 
     #[test]
@@ -137,6 +150,13 @@ mod tests {
             };
             assert!(found.is_ok(), "{language:04x}");
         }
+    }
+
+    #[test]
+    fn only_a_missing_key_means_gone() {
+        let id = |id| HSTRING::from(format!("Software\\Classes\\CLSID\\{{{id}}}\\InprocServer32"));
+        assert!(!is_missing(&id("33c53a50-f456-4884-b049-85fd643ecfed")), "a part of Windows itself");
+        assert!(is_missing(&id("00000000-1111-2222-3333-444444444444")));
     }
 
     /// Uninstalling deletes this key, so it must never be a shorter one.
