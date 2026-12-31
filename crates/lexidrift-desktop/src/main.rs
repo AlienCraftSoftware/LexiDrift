@@ -20,6 +20,9 @@ use std::path::PathBuf;
 /// The face alone, which stays clear at small sizes.
 pub const LOGO: &[u8] = include_bytes!("../../../docs/brand/logo/png/logo-face-64.png");
 
+/// The name, the version and the commit it was built from: `LexiDrift 0.0.2 (#b173041)`.
+pub const BUILD: &str = concat!("LexiDrift ", env!("LEXIDRIFT_VERSION"));
+
 /// The system keyboard and the icon by the clock are for Windows only so far.
 pub const HAS_KEYBOARD: bool = cfg!(windows);
 

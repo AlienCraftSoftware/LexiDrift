@@ -2,6 +2,12 @@
 
 Newest entry first.
 
+## 2026-12-30 - The home screen shows which build is running
+
+Asked by the owner: two setups of 0.0.2 looked the same. The version is now `0.0.2 (#b173041)`, the version and the commit it was built from, at the bottom of the
+home screen and in `last-problem.txt`. A `+` marks changes that were not committed, so build the setup after the commit. `build.rs` of the desktop app asks git.
+The version itself stays plain in the setup and the model: Windows Installer takes only numbers.
+
 ## 2026-12-30 - Setup: desktop shortcut and start, and a message when the app has to stop
 
 Asked by the owner after the first try of 0.0.2, on a Windows 11 test computer. The keyboard was installed; the app seemed not to start, and then opened after about 10 minutes. A later start took one second. The cause is **not known**: perhaps Windows checking a new, unsigned program, or a busy computer.

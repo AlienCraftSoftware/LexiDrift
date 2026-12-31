@@ -28,8 +28,8 @@ pub fn tell(folder: Option<&PathBuf>, details: &str) {
 }
 
 fn report(details: &str) -> String {
-    let (version, system, chip) = (env!("CARGO_PKG_VERSION"), std::env::consts::OS, std::env::consts::ARCH);
-    format!("LexiDrift {version}, {system} {chip}\n{details}\n")
+    let (build, system, chip) = (crate::BUILD, std::env::consts::OS, std::env::consts::ARCH);
+    format!("{build}, {system} {chip}\n{details}\n")
 }
 
 #[cfg(windows)]
@@ -53,7 +53,7 @@ mod tests {
     #[test]
     fn the_report_names_the_version_and_the_problem() {
         let text = report("no window");
-        assert!(text.starts_with(&format!("LexiDrift {}", env!("CARGO_PKG_VERSION"))));
+        assert!(text.starts_with(crate::BUILD));
         assert!(text.ends_with("\nno window\n"));
     }
 }

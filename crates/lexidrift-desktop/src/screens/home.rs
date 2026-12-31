@@ -18,12 +18,12 @@ pub fn view(app: &App) -> Element<'_, Message> {
     ];
     let keyboard = crate::HAS_KEYBOARD
         .then(|| ui.button(ui.words.text(id::HOME_SYSTEM_KEYBOARD), Message::OpenKeyboard));
-    let folder = app
-        .store
-        .as_ref()
-        .map(|s| ui.small(ui.words.fill(id::HOME_SAVED_HERE, &[("folder", &s.dir().display())])));
+    let about = app.store.as_ref().map(|s| {
+        let folder = ui.small(ui.words.fill(id::HOME_SAVED_HERE, &[("folder", &s.dir().display())]));
+        column![folder, ui.small(crate::BUILD)].spacing(4)
+    });
     scrollable(
-        column![start.spacing(16).align_y(Center).wrap(), progress(app), practice(app), keyboard, folder]
+        column![start.spacing(16).align_y(Center).wrap(), progress(app), practice(app), keyboard, about]
             .spacing(20),
     )
     .spacing(8)

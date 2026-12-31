@@ -118,6 +118,9 @@ makes `target\LexiDrift-0.0.2-x64.msi`, with the app and the keyboard. It needs 
 The file is not signed, so Windows warns about an unknown maker. Your rounds stay when you uninstall.
 The setup can put a shortcut on the desktop and start LexiDrift when it is done. Both are on; untick what you do not want.
 
+The home screen shows which build is running, such as `0.0.2 (#b173041)`: the version and the commit. A `+` after it
+means changes that were not committed.
+
 If LexiDrift cannot start, it says why and writes `last-problem.txt` in your data folder.
 
 `cargo run -p lexidrift-release` makes a `.deb` on Linux, a `.dmg` on macOS and a `.pkg` on FreeBSD. On GitHub, the
