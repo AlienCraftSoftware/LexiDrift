@@ -1,6 +1,6 @@
 <!-- The Windows installer. release.cmd builds it and fills in Version, Root, Work and Built. -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <Package Name="LexiDrift" Manufacturer="AlienCraft Software" Version="$(Version)" Language="1033"
+  <Package Name="LexiDrift" Manufacturer="AlienTech Software" Version="$(Version)" Language="1033"
            Scope="perMachine" UpgradeCode="6f0b7c1e-52a9-4f0b-9c8b-3f7d6a1e84d2">
     <SummaryInformation Description="LexiDrift $(Version)" />
     <MajorUpgrade AllowSameVersionUpgrades="yes"

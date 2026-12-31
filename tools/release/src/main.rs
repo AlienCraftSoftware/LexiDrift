@@ -25,7 +25,7 @@ use std::{env, fs};
 pub type Done<T = ()> = Result<T, Box<dyn Error>>;
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
-pub const MAKER: &str = "AlienCraft Software";
+pub const MAKER: &str = "AlienTech Software";
 pub const WEB: &str = "https://github.com/AlienTechSoftware/LexiDrift";
 pub const ABOUT: &str = "Typing practice that learns how you mistype";
 

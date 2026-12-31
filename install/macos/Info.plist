@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
   <key>CFBundleName</key><string>LexiDrift</string>
-  <key>CFBundleIdentifier</key><string>io.github.aliencraftsoftware.lexidrift</string>
+  <key>CFBundleIdentifier</key><string>io.github.alientechsoftware.lexidrift</string>
   <key>CFBundleExecutable</key><string>lexidrift</string>
   <key>CFBundleIconFile</key><string>lexidrift</string>
   <key>CFBundlePackageType</key><string>APPL</string>

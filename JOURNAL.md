@@ -2,6 +2,16 @@
 
 Newest entry first.
 
+## 2026-12-31 - The maker in the installers is AlienTech Software
+
+Asked by the owner. It was "AlienCraft Software". Changed for the Windows setup, the Linux, macOS and FreeBSD packages, and the macOS identifier. A test setup shows the
+new name. The upgrade code stays, so Windows should still replace an older LexiDrift; an update was not tried. The released 0.0.2 keeps the old name.
+
+## 2026-12-30 - Version 0.0.2 is released
+
+Asked by the owner. The Windows setup of `aabcc00` is the first GitHub release, `v0.0.2`. The public download was compared with the file: the same SHA-256.
+The setup is not signed.
+
 ## 2026-12-30 - The home screen shows which build is running
 
 Asked by the owner: two setups of 0.0.2 looked the same. The version is now `0.0.2 (#b173041)`, the version and the commit it was built from, at the bottom of the
