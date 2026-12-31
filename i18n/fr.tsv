@@ -306,6 +306,7 @@
 @id	tray.practice	S’exercer maintenant
 @id	tray.quit	Quitter LexiDrift
 @id	notice.no_tray	L’icône près de l’horloge n’a pas pu s’afficher. {details}
+@id	notice.stopped	LexiDrift a dû s’arrêter. {details}
 @id	pad.title	Essayer
 @id	pad.about	Tapez ici pour voir ce que ferait le clavier. Rien n’est enregistré ici.
 @id	pad.hint	Tapez un mot, puis Espace

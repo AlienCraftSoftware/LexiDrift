@@ -306,6 +306,7 @@
 @id	tray.practice	Practicar ahora
 @id	tray.quit	Salir de LexiDrift
 @id	notice.no_tray	No se pudo mostrar el icono junto al reloj. {details}
+@id	notice.stopped	LexiDrift tuvo que cerrarse. {details}
 @id	pad.title	Probar
 @id	pad.about	Escribe aquí para ver lo que haría el teclado. Aquí no se guarda nada.
 @id	pad.hint	Escribe una palabra y pulsa Espacio

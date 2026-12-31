@@ -306,6 +306,7 @@
 @id	tray.practice	Praticar agora
 @id	tray.quit	Sair do LexiDrift
 @id	notice.no_tray	Não foi possível mostrar o ícone perto do relógio. {details}
+@id	notice.stopped	O LexiDrift precisou parar. {details}
 @id	pad.title	Testar
 @id	pad.about	Digite aqui para ver o que o teclado faria. Nada aqui é salvo.
 @id	pad.hint	Digite uma palavra e aperte Espaço

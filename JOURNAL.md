@@ -2,6 +2,16 @@
 
 Newest entry first.
 
+## 2026-12-30 - Setup: desktop shortcut and start, and a message when the app has to stop
+
+Asked by the owner after the first try of 0.0.2, on a Windows 11 test computer. The keyboard was installed; the app seemed not to start, and then opened after about 10 minutes. A later start took one second. The cause is **not known**: perhaps Windows checking a new, unsigned program, or a busy computer.
+
+- The setup has two boxes, both ticked: a shortcut on the desktop, and "Start LexiDrift now" on the last page. Before, nothing started the app after the setup.
+- A box without its tick has no value, and Windows Installer then uses the default again. So the default is set by an action, not in `Property`.
+- An app that could not start closed without a word. Now it shows a message and writes `last-problem.txt` (`outside/trouble.rs`). A crash inside a graphics driver still leaves none.
+- Ruled out: a missing Windows file. On the development computer the app starts with DirectX, Vulkan, OpenGL, and without a graphics card.
+- Tried: the page with the first box, and the message. Not checked one by one: the shortcut and the start after a whole setup. The version stays 0.0.2, which is not published.
+
 ## 2026-12-30 - The README tells the ML result
 
 Asked by the owner: the front page did not mention the second locked test (97 to 62 harmful changes) or link to the slides. Now it does, with what is not shown.

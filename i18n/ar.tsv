@@ -306,6 +306,7 @@
 @id	tray.practice	تدرّب الآن
 @id	tray.quit	إنهاء LexiDrift
 @id	notice.no_tray	تعذر إظهار الأيقونة بجانب الساعة. {details}
+@id	notice.stopped	اضطر LexiDrift إلى التوقف. {details}
 @id	pad.title	جرّبه
 @id	pad.about	اكتب هنا لترى ما ستفعله لوحة المفاتيح. لا يُحفظ شيء هنا.
 @id	pad.hint	اكتب كلمة ثم مسافة

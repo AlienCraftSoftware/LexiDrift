@@ -13,6 +13,7 @@ mod ui;
 
 use app::{App, Message, Place};
 use iced::{Task, window};
+use outside::trouble;
 use std::ffi::OsString;
 use std::path::PathBuf;
 
@@ -25,8 +26,16 @@ pub const HAS_KEYBOARD: bool = cfg!(windows);
 const USAGE: &str = "Usage: lexidrift [--data <folder>] [--playground]";
 
 fn main() -> Result<(), String> {
+    let mut folder = None;
+    start(&mut folder).inspect_err(|e| trouble::tell(folder.as_ref(), e))
+}
+
+/// Notes the data folder as soon as it is known, for a report when something goes wrong.
+fn start(folder: &mut Option<PathBuf>) -> Result<(), String> {
     let Args { data, place } = Args::read(std::env::args_os().skip(1))?;
     let dir = data.map_or_else(home_dir, Ok)?;
+    *folder = Some(dir.clone());
+    trouble::watch(dir.clone());
     if !outside::is_first(&dir, place) {
         return Ok(());
     }

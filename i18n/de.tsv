@@ -306,6 +306,7 @@
 @id	tray.practice	Jetzt üben
 @id	tray.quit	LexiDrift beenden
 @id	notice.no_tray	Das Symbol neben der Uhr ließ sich nicht zeigen. {details}
+@id	notice.stopped	LexiDrift musste aufhören. {details}
 @id	pad.title	Ausprobieren
 @id	pad.about	Tippe hier und sieh, was die Tastatur tun würde. Hier wird nichts gespeichert.
 @id	pad.hint	Ein Wort tippen, dann Leertaste

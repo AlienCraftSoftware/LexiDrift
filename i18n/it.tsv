@@ -306,6 +306,7 @@
 @id	tray.practice	Esercitati ora
 @id	tray.quit	Esci da LexiDrift
 @id	notice.no_tray	Non è stato possibile mostrare l'icona accanto all'orologio. {details}
+@id	notice.stopped	LexiDrift ha dovuto chiudersi. {details}
 @id	pad.title	Prova
 @id	pad.about	Scrivi qui per vedere cosa farebbe la tastiera. Qui non si salva nulla.
 @id	pad.hint	Scrivi una parola, poi Spazio

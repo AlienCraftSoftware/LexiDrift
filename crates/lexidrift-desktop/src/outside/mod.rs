@@ -1,9 +1,12 @@
-//! What reaches the app from outside its window: the icon by the clock, and being started a second time.
+//! What passes between the app and the world outside its window: the icon by the clock, being started a second time,
+//! and the message when it has to stop.
 
 #[cfg(windows)]
 mod second_start;
 #[cfg(windows)]
 pub use second_start::is_first;
+
+pub mod trouble;
 
 use crate::app::Message;
 use iced::futures::channel::mpsc::{UnboundedReceiver, UnboundedSender, unbounded};

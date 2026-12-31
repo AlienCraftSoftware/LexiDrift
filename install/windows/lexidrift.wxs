@@ -40,6 +40,27 @@
       </Directory>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Condition="DESKTOPSHORTCUT = 1">
+        <Shortcut Id="Desktop" Name="LexiDrift" Target="[#App]" WorkingDirectory="INSTALLFOLDER"
+                  Icon="LexiDrift.ico" />
+        <RegistryValue Root="HKLM" Key="Software\LexiDrift" Name="DesktopShortcut" Type="integer" Value="1"
+                       KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+
+    <!-- On by default. A box without its tick has no value, and Windows Installer would then fall back to a default
+         written in Property. So the default is set by hand: before the pages, or here when there are no pages
+         (msiexec /quiet, where DESKTOPSHORTCUT=0 leaves the shortcut out). -->
+    <Property Id="DESKTOPSHORTCUT" Secure="yes" />
+    <Property Id="PAGESSHOWN" Secure="yes" />
+    <CustomAction Id="PagesShown" Property="PAGESSHOWN" Value="1" />
+    <CustomAction Id="ShortcutOnPage" Property="DESKTOPSHORTCUT" Value="1" />
+    <CustomAction Id="ShortcutWithoutPages" Property="DESKTOPSHORTCUT" Value="1" />
+    <InstallUISequence>
+      <Custom Action="PagesShown" Before="ShortcutOnPage" />
+      <Custom Action="ShortcutOnPage" Before="CostInitialize" Condition="NOT DESKTOPSHORTCUT" />
+    </InstallUISequence>
 
     <!-- The keyboard tells Windows about itself, and takes that back. Each step has one that undoes it. -->
     <CustomAction Id="AddKeyboard" Directory="KEYBOARDFOLDER" Execute="deferred" Impersonate="no" Return="check"
@@ -51,17 +72,24 @@
     <CustomAction Id="UndoRemoveKeyboard" Directory="KEYBOARDFOLDER" Execute="rollback" Impersonate="no" Return="ignore"
                   ExeCommand="&quot;[System64Folder]regsvr32.exe&quot; /s &quot;[#Keyboard]&quot;" />
     <InstallExecuteSequence>
+      <Custom Action="ShortcutWithoutPages" Before="CostInitialize"
+              Condition="NOT PAGESSHOWN AND NOT DESKTOPSHORTCUT" />
       <Custom Action="UndoRemoveKeyboard" Before="RemoveKeyboard" Condition="REMOVE~=&quot;ALL&quot;" />
       <Custom Action="RemoveKeyboard" Before="RemoveFiles" Condition="REMOVE~=&quot;ALL&quot;" />
       <Custom Action="UndoAddKeyboard" Before="AddKeyboard" Condition="NOT REMOVE" />
       <Custom Action="AddKeyboard" After="InstallFiles" Condition="NOT REMOVE" />
     </InstallExecuteSequence>
 
+    <!-- Started by the last page, so as the person who runs the setup and not as administrator. -->
+    <CustomAction Id="StartApp" FileRef="App" ExeCommand="" Return="asyncNoWait" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Start LexiDrift now" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+
     <!-- Welcome, Install, done. There is no page with a list of files in use, for the reason above. -->
     <WixVariable Id="WixUIDialogBmp" Value="$(Work)\first.bmp" />
     <WixVariable Id="WixUIBannerBmp" Value="$(Work)\top.bmp" />
     <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT"
-              Value="Open LexiDrift from the Start menu. For the keyboard: start your programs again, press Windows + Space and choose LexiDrift." />
+              Value="LexiDrift is in the Start menu. For the keyboard: start your programs again, press Windows + Space and choose LexiDrift." />
     <UI>
       <TextStyle Id="WixUI_Font_Normal" FaceName="Verdana" Size="8" />
       <TextStyle Id="WixUI_Font_Bigger" FaceName="Verdana" Size="12" />
@@ -73,13 +101,36 @@
       <DialogRef Id="ProgressDlg" />
       <DialogRef Id="ResumeDlg" />
       <DialogRef Id="UserExit" />
-      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" />
-      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Condition="NOT Installed" />
-      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg" Condition="Installed" />
+      <Dialog Id="InstallDlg" Width="370" Height="270" Title="LexiDrift Setup">
+        <Control Id="Shortcut" Type="CheckBox" X="25" Y="70" Width="320" Height="18" CheckBoxValue="1"
+                 Property="DESKTOPSHORTCUT" Text="Put a &amp;shortcut on the desktop" />
+        <Control Id="Install" Type="PushButton" X="236" Y="243" Width="56" Height="17" Default="yes"
+                 ElevationShield="yes" Text="&amp;Install">
+          <Publish Event="SpawnDialog" Value="OutOfDiskDlg" Condition="OutOfDiskSpace = 1" />
+          <Publish Event="EndDialog" Value="Return" Condition="OutOfDiskSpace &lt;&gt; 1" />
+        </Control>
+        <Control Id="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" Text="&amp;Back">
+          <Publish Event="NewDialog" Value="WelcomeDlg" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Cancel="yes" Text="Cancel">
+          <Publish Event="SpawnDialog" Value="CancelDlg" />
+        </Control>
+        <Control Id="Banner" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="WixUI_Bmp_Banner" />
+        <Control Id="BannerLine" Type="Line" X="0" Y="44" Width="370" Height="0" />
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
+        <Control Id="Title" Type="Text" X="15" Y="6" Width="260" Height="15" Transparent="yes" NoPrefix="yes"
+                 Text="{\WixUI_Font_Title}Ready to install" />
+        <Control Id="About" Type="Text" X="25" Y="100" Width="320" Height="40" NoPrefix="yes"
+                 Text="Press Install to begin. Windows will ask if you allow it." />
+      </Dialog>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDlg" Condition="NOT Installed" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg" />
       <Publish Dialog="MaintenanceWelcomeDlg" Control="Next" Event="NewDialog" Value="MaintenanceTypeDlg" />
       <Publish Dialog="MaintenanceTypeDlg" Control="RepairButton" Event="NewDialog" Value="VerifyReadyDlg" />
       <Publish Dialog="MaintenanceTypeDlg" Control="RemoveButton" Event="NewDialog" Value="VerifyReadyDlg" />
       <Publish Dialog="MaintenanceTypeDlg" Control="Back" Event="NewDialog" Value="MaintenanceWelcomeDlg" />
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="StartApp" Order="1"
+               Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed" />
       <Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return" Order="999" />
     </UI>
     <UIRef Id="WixUI_Common" />

@@ -306,6 +306,7 @@
 @id	tray.practice	Şimdi alıştırma yap
 @id	tray.quit	LexiDrift'ten çık
 @id	notice.no_tray	Saatin yanındaki simge gösterilemedi. {details}
+@id	notice.stopped	LexiDrift durmak zorunda kaldı. {details}
 @id	pad.title	Dene
 @id	pad.about	Klavyenin ne yapacağını görmek için buraya yazın. Burada hiçbir şey kaydedilmez.
 @id	pad.hint	Bir sözcük yazıp Boşluk'a basın

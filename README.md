@@ -116,6 +116,9 @@ A Windows keyboard uses the same profile while you type anywhere. It is new and 
 
 makes `target\LexiDrift-0.0.2-x64.msi`, with the app and the keyboard. It needs [WiX 5](https://wixtoolset.org).
 The file is not signed, so Windows warns about an unknown maker. Your rounds stay when you uninstall.
+The setup can put a shortcut on the desktop and start LexiDrift when it is done. Both are on; untick what you do not want.
+
+If LexiDrift cannot start, it says why and writes `last-problem.txt` in your data folder.
 
 `cargo run -p lexidrift-release` makes a `.deb` on Linux, a `.dmg` on macOS and a `.pkg` on FreeBSD. On GitHub, the
 **Packages** workflow under Actions makes them all when you press **Run workflow**. Outside Windows there is only the

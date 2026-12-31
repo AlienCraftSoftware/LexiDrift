@@ -306,6 +306,7 @@
 @id	tray.practice	Practice now
 @id	tray.quit	Quit LexiDrift
 @id	notice.no_tray	The icon by the clock could not be shown. {details}
+@id	notice.stopped	LexiDrift had to stop. {details}
 @id	pad.title	Try it
 @id	pad.about	Type here to see what the keyboard would do. Nothing here is saved.
 @id	pad.hint	Type a word, then Space
