@@ -13,10 +13,14 @@ In Rust, on the processor, one thread, no graphics card. 3,096 words of the made
 | Asking the app over the pipe, without the model | 1.5 ms | 2.0 ms | 2.5 ms |
 | **Asking the app, with the model** | **5.2 ms** | **8.7 ms** | **13.5 ms** |
 | Loading the model, once | 90 ms | 135 ms | 157 ms |
+| The simple rule, one misspelled word, measured on 2026-12-31 | 0.15 ms | 0.3 ms | 0.7 ms |
+
+The simple rule was timed on the 368 mistakes in them. It needs 6 to 8 ms for the first word, because it reads its word list then. On typos of real people it
+needed 0.24 ms in the middle and 0.94 ms at most.
 
 The keyboard waits at most 40 ms. The same model in Python needs 16 to 26 ms for a word.
 
-Rust gives the same result as Python: 220 of 368 mistakes fixed, 19 changed to a wrong word, 0 of 2,728 right words spoiled. What
+Rust gives the same result as Python: 232 of 368 mistakes fixed, 24 changed to a wrong word, 0 of 2,728 right words spoiled. What
 that does and does not prove: [ML](../../ML/README.md#results).
 
     cargo run --release -p lexidrift-bench

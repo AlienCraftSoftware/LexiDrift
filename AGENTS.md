@@ -372,6 +372,8 @@ Altitude-neutral rules that apply regardless of task:
 - Never call a result a diagnosis of dyslexia.
 - Do not push until the owner says so.
 - Commit only when the owner asks for that commit. An earlier yes does not cover the next one.
+- No leftovers: before a new task starts, `git status` is clean, or the owner was asked to commit what is there. Changes by another agent count too
+  (owner, 2026-12-31).
 - Nothing hidden: rules, decisions and open work live in `AGENTS.md`, `JOURNAL.md`, `MEMORY.md` and the docs. `.claude`
   holds only hooks, settings and short pointers. An assistant's private memory is no place for them either.
 

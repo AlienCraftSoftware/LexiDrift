@@ -53,7 +53,7 @@ Tested 2026-12-29 on the made-up typing in `data/synthetic`, English, on sentenc
 | Corrector without a model | 46 of 368 | 0 | 0 of 2728 |
 | Simple fixer: the closest common word, if it is close enough | 194 of 368 | 25 | 0 of 2728 |
 | First model, BERT-Tiny | 164 of 368 | 21 | 0 of 2728 |
-| **Model in the app, BERT-Mini**, 2026-12-30 | 220 of 368 | 19 | 0 of 2728 |
+| **Model in the app, BERT-Mini**, with the fixer, 2026-12-30 | 232 of 368 | 24 | 0 of 2728 |
 
 `eval` prints them. Made-up mistakes say little about real ones: see [below](#on-mistakes-of-real-people). More on the first model:
 

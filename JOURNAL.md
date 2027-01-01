@@ -2,6 +2,22 @@
 
 Newest entry first.
 
+## 2026-12-31 - Where five numbers on the round 2 slides come from
+
+A reviewer called them unverified. Checked against the data:
+
+- **212 sentences**: right. `sentences("en")` gives 212 for learning, 16 for checking, 22 for testing.
+- **22 MB**: right. The file has 22,413,322 bytes.
+- **Eleven charts**: right, counted in the page.
+- **100, 99, 107 of 260**: right, and each is the best save of its try, so a bit too good. The slide does not say "best save".
+- **0.24 ms** for the simple rule: measured once, with a test that was not kept. Now `lexidrift-bench` times it: 0.14 to 0.16 ms in the middle and 0.7 ms at most, on made-up
+  mistakes. The 0.24 was on real typos, so it is not the same test. "Under 1 ms" holds for both.
+
+`benchmarks.md` still had the made-up score from before the rule and the model decide together: now 232 of 368, 24 wrong.
+
+Another agent changed slide 9: "31 right words spoiled" is now "31 real words changed", with a note that 28 other right words changed too, 59 in all. Checked: the
+practice run of 2026-12-30 gave 31 and 28. The owner also asked for no more leftovers: finished work had waited here without a commit. The rule is in `AGENTS.md`.
+
 ## 2026-12-31 - The maker in the installers is AlienTech Software
 
 Asked by the owner. It was "AlienCraft Software". Changed for the Windows setup, the Linux, macOS and FreeBSD packages, and the macOS identifier. A test setup shows the

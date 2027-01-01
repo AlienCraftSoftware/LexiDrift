@@ -3,7 +3,7 @@
 
 use lexidrift_core::feedback::Swaps;
 use lexidrift_core::live::{Answer, Question};
-use lexidrift_model::Model;
+use lexidrift_model::{CommonTypos, Model};
 use std::path::Path;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -27,6 +27,11 @@ fn main() -> Done<()> {
     row("Loading the model", loads);
     let model = Arc::new(Model::built_in()?);
     row("The model, one word", times(&cases, |case| drop(model.fix(&case.question, &none))));
+    // Only slips: for a right word the app does not ask it. The first one also reads its word list.
+    let slips: Vec<&Case> = cases.iter().filter(|case| case.question.typed != case.meant).collect();
+    let simple = |case: &Case| drop(lexidrift_core::live::Model::fix(&CommonTypos, &case.question));
+    row("The simple rule, the first word", times(&slips[..1], |case| simple(case)));
+    row("The simple rule, one word", times(slips, simple));
     row("The word list of the computer, one word", times(&cases, |c| _ = list.knows(&c.question.typed)));
     #[cfg(windows)]
     {
