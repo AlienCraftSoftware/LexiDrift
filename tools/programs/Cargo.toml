@@ -1,0 +1,21 @@
+[package]
+name = "lexidrift-programs"
+description = "Types in real programs through the installed LexiDrift keyboard, checks the text and films it."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[target.'cfg(windows)'.dependencies]
+lexidrift-core = { path = "../../crates/lexidrift-core" }
+lexidrift-windows = { path = "../../drivers/windows" }
+uiautomation = "0.26"
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_TextServices",
+    "Win32_UI_WindowsAndMessaging",
+] }
+windows-capture = "2.1"

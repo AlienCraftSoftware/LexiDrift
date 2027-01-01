@@ -2,6 +2,14 @@
 
 Newest entry first.
 
+## 2027-01-01 - A test that types in Notepad and films it
+
+Asked by the owner: the keyboard has to be proven in real programs, with pictures and video. `tools/programs` presses real keys, first with the plain
+keyboard, where `becuase` must stay, then with LexiDrift. `uiautomation` reads the text and `windows-capture` films.
+
+Tried on Windows 10 without the keyboard installed: Notepad opened, its text was read and its window filmed. **Not tried:** the whole test, so also not
+whether choosing the keyboard from another program works. If it does not, the test asks for Windows + Space. Next: run it on Windows 11 with LexiDrift.
+
 ## 2026-12-31 - Where five numbers on the round 2 slides come from
 
 A reviewer called them unverified. Checked against the data:

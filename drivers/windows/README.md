@@ -95,3 +95,4 @@ saved yet.
 | `server.rs`, `setup.rs` | Loading, adding and removing it |
 
 `tests/boxes.rs` types into real Windows text boxes without installing anything.
+[`tools/programs`](../../tools/programs/README.md) tests the installed keyboard in Notepad, with a film.

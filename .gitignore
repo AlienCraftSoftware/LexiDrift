@@ -19,6 +19,8 @@
 # Made up by tools/synthetic, so nobody's typing.
 !/data/synthetic/
 /LexiDrift/
+# Films of a screen, made by tools/programs.
+/lexidrift-tests/
 *.jsonl
 profile.json
 map.json

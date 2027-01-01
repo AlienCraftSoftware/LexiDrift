@@ -392,6 +392,7 @@ Altitude-neutral rules that apply regardless of task:
 | `crates/lexidrift-model/src/typos.rs` | Fixes common typos without a model. Its two numbers come from `ML/lexidrift_ml/fair.py` |
 | `crates/lexidrift-link` | How the keyboard asks the app about a word. It may never keep anyone waiting |
 | `tools/bench` | Speed of the model and the pipe, for `docs/systems/benchmarks.md`. Run it with `--release` |
+| `tools/programs` | Types in real programs through the installed keyboard, checks the text and films it. Takes over the keyboard: use a test computer. Keys are pressed by their place, never as finished letters |
 | `crates/lexidrift-words` | Real words and spelling: the computer's own list, then Hunspell files |
 | `crates/lexidrift-correct` | The script: corrects text with `profile.json` |
 | `crates/lexidrift-core/src/theme` | All colours. Nothing else names one |

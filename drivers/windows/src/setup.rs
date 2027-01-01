@@ -18,7 +18,7 @@ use windows::Win32::UI::TextServices::{
 use windows::core::{GUID, HSTRING, Interface, Result};
 
 pub const SERVICE: GUID = GUID::from_u128(0xe342653f_523d_4e66_8715_7dd6b534fea2);
-const PROFILE: GUID = GUID::from_u128(0x3a8da49e_3aa6_4cac_86f3_70db3d39e003);
+pub const PROFILE: GUID = GUID::from_u128(0x3a8da49e_3aa6_4cac_86f3_70db3d39e003);
 const NAME: &str = "LexiDrift";
 /// The languages it is offered in, by Windows' number for language and country: English and Arabic. Windows
 /// lists every one of these by the clock, also languages the person never added, so keep to those needed.

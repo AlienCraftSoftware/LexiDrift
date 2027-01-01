@@ -13,5 +13,7 @@ mod files;
 mod model;
 mod server;
 pub mod service;
-mod setup;
+pub mod setup;
 mod text;
+
+pub use files::standard_folder;
