@@ -2,6 +2,15 @@
 
 Newest entry first.
 
+## 2027-01-01 - The film failed on a virtual machine
+
+First run on Windows 11 in a virtual machine: error 0xC00D6D60 before any key was pressed. `windows-capture` makes HEVC unless told otherwise, and Windows
+has no HEVC encoder without a graphics card (counted: 0, and 1 for H.264). Now it makes H.264, and a film that fails no longer stops the test.
+
+Run again the same day by the owner, on the same virtual machine: **PASS**. The plain keyboard left `becuase`, LexiDrift made it `because`, and Backspace
+brought it back. So pressed keys reach the installed keyboard, and the test can choose it without help. No trouble with the film was reported; nobody here has
+looked at it. Which build of LexiDrift was installed was not written down. Next: browsers.
+
 ## 2027-01-01 - A test that types in Notepad and films it
 
 Asked by the owner: the keyboard has to be proven in real programs, with pictures and video. `tools/programs` presses real keys, first with the plain

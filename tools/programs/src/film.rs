@@ -7,7 +7,7 @@ use windows::Win32::Foundation::HWND;
 use windows_capture::capture::{CaptureControl, Context, GraphicsCaptureApiHandler};
 use windows_capture::encoder::{
     AudioSettingsBuilder, ContainerSettingsBuilder, ImageFormat, VideoEncoder, VideoRateControl,
-    VideoSettingsBuilder,
+    VideoSettingsBuilder, VideoSettingsSubType,
 };
 use windows_capture::frame::Frame;
 use windows_capture::graphics_capture_api::{GraphicsCaptureApi, InternalCaptureControl};
@@ -22,6 +22,8 @@ type Trouble = Box<dyn Error + Send + Sync>;
 
 /// From 0 to 100. Letters stay sharp.
 const QUALITY: u32 = 70;
+/// For encoders that cannot hold a quality.
+const BITRATE: u32 = 5_000_000;
 
 struct Camera {
     film: Option<VideoEncoder>,
@@ -35,14 +37,20 @@ impl GraphicsCaptureApiHandler for Camera {
 
     fn new(context: Context<Self::Flags>) -> Result<Self, Trouble> {
         let (folder, width, height) = context.flags;
-        let film = VideoEncoder::new(
+        // H.264, because Windows can make it without a graphics card, as on a virtual machine. HEVC it cannot.
+        let plain = || {
             VideoSettingsBuilder::new(width, height)
+                .sub_type(VideoSettingsSubType::H264)
                 .frame_rate(30)
-                .rate_control(VideoRateControl::Quality(QUALITY)),
-            AudioSettingsBuilder::new().disabled(true),
-            ContainerSettingsBuilder::new(),
-            folder.join("film.mp4"),
-        )?;
+                .bitrate(BITRATE)
+        };
+        let start = |video| {
+            let (sound, file) = (AudioSettingsBuilder::new().disabled(true), ContainerSettingsBuilder::new());
+            VideoEncoder::new(video, sound, file, folder.join("film.mp4"))
+        };
+        // Not every encoder can hold a quality.
+        let film =
+            start(plain().rate_control(VideoRateControl::Quality(QUALITY))).or_else(|_| start(plain()))?;
         Ok(Self { film: Some(film), picture: folder.join("film.png"), wants_picture: true })
     }
 

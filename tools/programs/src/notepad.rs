@@ -56,10 +56,10 @@ impl Notepad {
     /// Never uses a window that was open already, because that may hold somebody's own text. To press keys
     /// `in_front`, no other Notepad may be open at all.
     pub fn open(text: &str, in_front: bool) -> Done<Self> {
-        let others = windows();
-        if in_front && !others.is_empty() {
-            return Err("Notepad is open. Close it first, so the test cannot touch your own text".into());
+        if in_front {
+            Self::must_be_closed()?;
         }
+        let others = windows();
         // Notepad corrects by itself in `.txt` files on Windows 11, but not in `.log` files.
         let name = format!("lexidrift-test-{}", std::process::id());
         let file = std::env::temp_dir().join(format!("{name}.log"));
@@ -86,6 +86,13 @@ impl Notepad {
             }
         }
         Ok(notepad)
+    }
+
+    pub fn must_be_closed() -> Done {
+        if windows().is_empty() {
+            return Ok(());
+        }
+        Err("Notepad is open. Close it first, so the test cannot touch your own text".into())
     }
 
     pub fn window(&self) -> HWND {

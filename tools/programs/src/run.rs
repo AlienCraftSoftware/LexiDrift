@@ -93,6 +93,7 @@ fn test(report: &mut Report, folder: &Path) -> Done {
         return Err("the LexiDrift keyboard is not installed on this computer".into());
     }
     would_fix("notepad.exe")?;
+    Notepad::must_be_closed()?;
     println!("This types in Notepad and films the WHOLE SCREEN. Close anything private.");
     println!("Do not touch the mouse or keyboard until it says PASS or FAIL. Ctrl+C now stops it.");
     for left in (1..=8).rev() {
@@ -102,11 +103,14 @@ fn test(report: &mut Report, folder: &Path) -> Done {
     }
     println!();
     let notepad = Notepad::open("", true)?;
-    let film = Film::of_screen(folder)?;
+    let film = Film::of_screen(folder);
     let typed = type_twice(report, &keyboards, &notepad);
     // Also after a failure: that is when the film is needed most.
     sleep(PAUSE);
-    let filmed = film.finish();
+    // The text is the test. Without a film it still counts.
+    if let Err(why) = film.and_then(Film::finish) {
+        report.say(format!("NOTE  no film: {why}"));
+    }
     drop(keyboards);
     if typed.is_ok() {
         notepad.save()?;
@@ -114,7 +118,7 @@ fn test(report: &mut Report, folder: &Path) -> Done {
     } else {
         println!("Notepad stays open, so you can look at it.");
     }
-    typed.and(filmed)
+    typed
 }
 
 fn type_twice(report: &mut Report, keyboards: &Keyboards, notepad: &Notepad) -> Done {

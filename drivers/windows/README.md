@@ -3,7 +3,7 @@
 Fixes your usual mistakes in other programs.
 
 > [!WARNING]
-> New. Tried in tests with real Windows text boxes, and installed once, but not yet used day to day.
+> New. Tested in real Windows text boxes, and installed in Notepad on Windows 11, but not yet used day to day.
 
 ## Add it
 
@@ -78,7 +78,7 @@ saved yet.
 ## Limits
 
 - 64-bit programs only.
-- Not tried yet: browsers, Word, terminals and Microsoft Store apps. In Store apps it may only type.
+- Not tested yet: browsers, Word, terminals and Microsoft Store apps. In Store apps it may only type.
 - The suggestion always has light colours, and screen readers do not read it out.
 - English and Arabic only. More languages: `LANGUAGES` in `src/setup.rs`.
 

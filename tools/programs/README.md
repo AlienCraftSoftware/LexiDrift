@@ -2,8 +2,9 @@
 
 Types in a real program through the **installed** LexiDrift keyboard, checks the text, and films it. So far: Notepad.
 
-> [!WARNING]
-> Not yet run with the keyboard installed. Only `--check` was: it opens Notepad, reads the text and films the window.
+| Program | Result | Where |
+|---|---|---|
+| Notepad | PASS, 2027-01-01 | Windows 11, in a virtual machine |
 
 ## Run it
 
@@ -28,7 +29,7 @@ Keep the screen unlocked. A virtual machine often locks when you close its Remot
 | Presses Backspace | `i stay becuase`, the typed word is back |
 
 The results are in `lexidrift-tests`, in the folder you started it from: `film.mp4`, `film.png` and `result.txt`. They
-stay when a test fails.
+stay when a test fails. Without a film the test still counts, and `result.txt` says why there is none.
 
 ## Good to know
 
